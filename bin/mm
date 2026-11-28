@@ -25,7 +25,7 @@ import mmcore  # noqa: E402
 
 RESOURCE_JSON_DEPTH_MAX = 128
 
-HELP = """mm - machine-manager. Global: --profile FILE|NAME, --data DIR, --json.
+HELP = """mm - machine-manager. Global: --profile FILE|NAME, --data DIR, --json. VERB -h|--help: this text.
 Agents:
   mm status                 state, slots, memory, disk, alerts (at most 5 lines)
   mm alerts                 active alerts, one line each
@@ -52,9 +52,9 @@ Owner:
   mm notify grant NAME [--max-level L] [--per-hour N] | revoke NAME | grants | test | status | run
 Setup:
   mm init --profile NAME [--dir DIR] | mm check [--online] | mm install [--settings FILE]
-  mm stop | mm start | mm restart [--clear-safe] | mm rollback | mm selftest
+  mm stop [--reason TEXT] | mm start | mm restart [--clear-safe] | mm rollback | mm selftest
 Internal (launchd and hooks): mm run [--dry-run] | mm watchdog | mm hook --event EVENT
-Exit: 0 ok, 1 none or problems, 2 error, 3 stale, 10 POOL, 20 WAIT."""
+Exit: 0 ok, 1 none or problems, 2 error (also an unknown word), 3 stale, 10 POOL, 20 WAIT."""
 
 
 def err(code, what, fix, rc=2):
@@ -89,17 +89,57 @@ def emit(as_json, obj, lines):
             print(line)
 
 
-def opt(args, name, default=None, cast=str):
+class ArgWords(list):
+    """Words and their original positions, kept together through slicing and option removal."""
+
+    def __init__(self, original, positions):
+        self.original, self.positions = original, positions
+        super().__init__(original[i] for i in positions)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return ArgWords(self.original, self.positions[index])
+        return super().__getitem__(index)
+
+    def __delitem__(self, index):
+        super().__delitem__(index)
+        del self.positions[index]
+
+    def pop(self, index=-1):
+        word = self[index]
+        del self[index]
+        return word
+
+    def remove(self, word):
+        del self[self.index(word)]
+
+
+def shown_args(words, selection=None):
+    if isinstance(words, ArgWords):
+        positions = words.positions if selection is None else [words.positions[i] for i in selection]
+        return mmcore.mmtext.shown_words(words.original, positions)
+    return mmcore.mmtext.shown_words(words, selection)
+
+
+def take_opt(args, name):
+    """Take an option and keep its value as a one-word slice."""
     if name in args:
         i = args.index(name)
         if i + 1 >= len(args):
             raise mmcore.MMError("E_USAGE", "%s needs a value" % name, "mm help")
-        v = args[i + 1]
+        value = args[i + 1:i + 2]
         del args[i:i + 2]
+        return value
+    return []
+
+
+def opt(args, name, default=None, cast=str):
+    value = take_opt(args, name)
+    if value:
         try:
-            return cast(v)
+            return cast(value[0])
         except ValueError:
-            raise mmcore.MMError("E_USAGE", "%s %r is not valid" % (name, v), "mm help")
+            raise mmcore.MMError("E_USAGE", "%s %s is not valid" % (name, shown_args(value)), "mm help")
     return default
 
 
@@ -108,6 +148,226 @@ def flag(args, name):
         args.remove(name)
         return True
     return False
+
+
+# ------------------------------------------------------------------------------------------- the argument table
+
+# Per verb (and per sub-command, "subs"): "flags"; "values" (option -> its type: str, int or float); "many" (the value
+# options that may repeat; any other option may appear once); "pos" (the least and the most positional words); "need"
+# (the error when fewer are given); "bad" (the error for a word the table does not allow; %s: the words); "missing"
+# (the error for an option without its value; default `OPTION needs a value`); "sub_need" (the error when a required
+# sub-command is missing or unknown; without it the sub-command is optional); "check" (a function of the given values,
+# for the bounds of a value). A word that starts with `-` is an option. No verb takes a free tail or a `--` delimiter.
+# `hook` is not in the table: its words go to the delivery adapter as they are, and it never exits 2 (Claude Code
+# reads exit 2 as "block the call"). `help` is always a help request.
+HELP_WORDS = ("-h", "--help")
+GLOBAL_VALUES = ("--data", "--profile")  # with --json: anywhere, each at most once (mmcore.take_data_arg)
+
+
+def usage(what, fix="mm help"):
+    return "E_USAGE %s; fix: %s" % (what, fix)
+
+
+def place_bounds(got):
+    """The request schema's bounds (schemas/placement-request.schema.json); the defaults: other, 1, 0."""
+    if got.get("--kind", "other") == "":
+        return usage("--kind must not be empty")
+    if int(got.get("--shards", "1")) < 1:
+        return usage("--shards must be 1 or more")
+    if int(got.get("--agents", "0")) < 0:
+        return usage("--agents must be 0 or more")
+    return None
+
+
+NO_WORDS = {}
+STORAGE_USAGE = ("storage accepts repeated --include PATH and --exclude PATH", "see STORAGE.md")
+STORAGE_PAIRS = ("storage accepts up to 256 --include PATH and --exclude PATH pairs each", "see STORAGE.md")
+STORAGE_RECORD = ("storage record accepts --include PATH, --exclude PATH and one --interval SECONDS", "see STORAGE.md")
+STORAGE_IO = ("storage io accepts --interval SECONDS", "see STORAGE.md")
+ARGS = {
+    "status": NO_WORDS, "alerts": NO_WORDS, "cleanup": NO_WORDS, "on": NO_WORDS, "start": NO_WORDS,
+    "rollback": NO_WORDS, "selftest": NO_WORDS, "recover-paused": NO_WORDS,
+    "explain": {"pos": (1, 1), "need": ("explain needs an alert id", "mm alerts, then mm explain ID")},
+    "ack": {"pos": (1, 1), "need": ("ack needs an alert id", "mm alerts, then mm ack ID")},
+    "snapshot": {"pos": (1, 1), "need": ("snapshot needs an alert id", "mm alerts")},
+    "place": {"flags": ("--wide", "--race"),
+              "values": {"--kind": str, "--shards": int, "--agents": int, "--crate": str, "--diff-base": str,
+                         "--packages": str, "--sha": str, "--branch": str},
+              "bad": ("unknown words: %s", "mm help"), "check": place_bounds},
+    "wait": {"values": {"--min-level": str, "--poll": float, "--max-seconds": float, "--session": str}},
+    "resources": {"bad": ("unknown words: %s", "mm help")},
+    "collect": {"bad": ("unknown words: %s", "mm collect [--json]")},
+    "metrics": {"bad": ("metrics accepts no arguments or --json", "mm metrics [--profile FILE] [--data DIR]")},
+    "serve": {"values": {"--bind": str, "--port": int}, "bad": ("serve accepts only --bind and --port", "mm help")},
+    "storage": {"values": {"--include": str, "--exclude": str}, "many": ("--include", "--exclude"),
+                "bad": STORAGE_USAGE, "missing": STORAGE_PAIRS,
+                "subs": {"io": {"values": {"--interval": str}, "bad": STORAGE_IO, "missing": STORAGE_IO},
+                         "record": {"values": {"--include": str, "--exclude": str, "--interval": str},
+                                    "many": ("--include", "--exclude"), "bad": STORAGE_RECORD,
+                                    "missing": STORAGE_RECORD}}},
+    "tailscale": {"flags": ("--dry-run",), "values": {"--peer": str, "--user": str, "--port": int},
+                  "bad": ("tailscale accepts --peer, --user, --port and --dry-run; --json needs --dry-run",
+                          "see TAILSCALE.md")},
+    "settings": {"sub_need": ("settings show [KEY|SECTION]", "mm help"),
+                 "subs": {"show": {"pos": (0, 1), "bad": ("settings show [KEY|SECTION]", "mm help")}}},
+    "notify": {"sub_need": ("mm notify needs send, grant, revoke, grants, test, status or run", "mm help"),
+               "subs": {"send": {"values": {"--key-file": str, "--level": str, "--title": str, "--text": str,
+                                            "--tag": str}, "many": ("--tag",)},
+                        "grant": {"pos": (1, 1), "values": {"--max-level": str, "--per-hour": int},
+                                  "need": ("notify grant needs a NAME",
+                                           "mm notify grant NAME [--max-level normal] [--per-hour 5]")},
+                        "revoke": {"pos": (1, 1), "need": ("notify revoke needs a NAME",
+                                                           "mm notify grants, then mm notify revoke NAME")},
+                        "grants": NO_WORDS, "test": {"values": {"--level": str}}, "status": NO_WORDS,
+                        "run": NO_WORDS}},
+    "off": {"values": {"--reason": str}},
+    "stop": {"values": {"--reason": str}},
+    "install": {"values": {"--settings": str}},
+    "restart": {"flags": ("--clear-safe",)},
+    "slots": {"sub_need": ("slots pin N --minutes M | slots unpin", "mm help"),
+              "subs": {"pin": {"pos": (1, 1), "values": {"--minutes": float, "--reason": str},
+                               "need": ("slots pin N --minutes M | slots unpin", "mm help")},
+                       "unpin": NO_WORDS}},
+    "event": {"sub_need": ("event timing-failure [--note TEXT]", "mm help"),
+              "subs": {"timing-failure": {"values": {"--note": str}}}},
+    "watch": {"pos": (1, 1), "values": {"--note": str, "--pool": str},
+              "need": ("watch needs a run id", "mm watch 123456 --note why")},
+    "drill": {"sub_need": ("drill memory [--step-mb N] [--limit-s S]", "mm help"),
+              "subs": {"memory": {"values": {"--step-mb": int, "--limit-s": float}}}},
+    "init": {"values": {"--name": str, "--dir": str}},
+    "check": {"flags": ("--online",)},
+    "run": {"flags": ("--dry-run", "--no-kernel-stream", "--allow-live-slots"),
+            "values": {"--ticks": int, "--duration": float, "--tick-seconds": float},
+            "bad": ("mm run does not take %s", "mm help")},
+    "watchdog": {"flags": ("--no-restart",)},
+}
+
+
+def split_globals(words):
+    """(the words without --data/--profile and their values and without the first --json, as mmcore.take_data_arg and
+    main take them; the first global option given twice; the first global option without its value). Every --json
+    after the first is a repeat, also where a verb option would take it as its value (but not as the value of --data
+    or --profile); a second --data or --profile is a repeat also without its value. A --json left in the words is a
+    second one."""
+    positions, seen, repeated, missing, i = [], set(), None, None, 0
+    while i < len(words):
+        w = words[i]
+        if w in GLOBAL_VALUES + ("--json",):
+            if w in seen:  # also a repeat without its value
+                repeated = repeated or w
+            elif w in GLOBAL_VALUES and i + 1 >= len(words):
+                missing = missing or w
+            seen.add(w)
+        if w in GLOBAL_VALUES and i + 1 < len(words):
+            i += 2
+            continue
+        positions.append(i)
+        i += 1
+    rest = ArgWords(words, positions)
+    if "--json" in rest:
+        rest.remove("--json")
+    return rest, repeated, missing
+
+
+def hook_call(words):
+    """True when the first word that is not a global option (--json, --data V, --profile V) is `hook`: then a
+    repeated global option before it is no error, for the hook never exits 2 (U4)."""
+    i = 0
+    while i < len(words) and words[i] in GLOBAL_VALUES + ("--json",):
+        i += 2 if words[i] in GLOBAL_VALUES else 1
+    return i < len(words) and words[i] == "hook"
+
+
+def twice(option):
+    return usage("%s given twice" % option)
+
+
+def repeat(spec, args):
+    """The first option or flag of one verb's words that is given twice (but the "many" ones), or None. An option's
+    value is skipped, as check_words and opt() take it."""
+    values, many, seen, i = spec.get("values", {}), spec.get("many", ()), set(), 0
+    while i < len(args):
+        w = args[i]
+        if w in seen and w not in many:
+            return w
+        if w in values or w in spec.get("flags", ()):
+            seen.add(w)
+        i += 2 if w in values else 1
+    return None
+
+
+def check_words(spec, args, name):
+    """The usage error for one verb's words (after its sub-command) against its table entry, or None. An option or a
+    flag given twice (but the "many" ones) is `OPTION given twice` for every verb, before any other error."""
+    flags, values = spec.get("flags", ()), spec.get("values", {})
+    least, most = spec.get("pos", (0, 0))
+    again = repeat(spec, args)
+    if again:
+        return twice(again)
+    got, pos, unknown, i = {}, [], [], 0
+    while i < len(args):
+        w = args[i]
+        if w in values and i + 1 >= len(args):
+            return usage(*spec.get("missing", ("%s needs a value" % w, "mm help")))
+        if w in values:
+            got.setdefault(w, i + 1)  # the first one counts, as opt() takes it
+            i += 2
+            continue
+        if w not in flags:
+            (unknown if (w.startswith("-") and len(w) > 1) or len(pos) >= most else pos).append(i)
+        i += 1
+    if unknown:
+        what, fix = spec.get("bad", ("%s does not take %%s" % name, "mm help"))
+        return usage(what % shown_args(args, unknown) if "%s" in what else what, fix)
+    for w, cast in values.items():
+        try:
+            cast(args[got[w]]) if w in got else None
+        except ValueError:
+            return usage("%s %s is not valid" % (w, shown_args(args, [got[w]])))
+    problem = spec["check"]({w: args[i] for w, i in got.items()}) if "check" in spec else None
+    if problem:
+        return problem
+    return usage(*spec["need"]) if len(pos) < least else None
+
+
+def verb_spec(rest):
+    """(the table entry, its words, its name, the usage error) for the verb and its sub-command in `rest`; the entry
+    is None for no verb, an unknown verb and a missing or unknown sub-command."""
+    if not rest:
+        return None, [], None, None
+    verb, args = rest[0], rest[1:]
+    spec, name = ARGS.get(verb), "mm " + verb
+    if spec is None:
+        return None, args, name, usage("unknown verb %s" % shown_args(rest, [0]))
+    if "subs" in spec and args and args[0] in spec["subs"]:
+        return spec["subs"][args[0]], args[1:], name + " " + args[0], None
+    if "sub_need" in spec:
+        return None, args, name, usage(*spec["sub_need"])
+    return spec, args, name, None
+
+
+def check_argv(argv):
+    """The command line (the words after the program name) against ARGS: None when it passes, or is a help request
+    (HELP_WORDS anywhere, the verb help) or a hook call; else the one E_USAGE line mm prints (exit 2). Pure: it reads
+    no profile, no file and no environment variable, and it changes nothing."""
+    words = [str(w) for w in argv]
+    if any(w in HELP_WORDS for w in words):
+        return None
+    rest, repeated, missing = split_globals(words)
+    verb = rest[0] if rest else None
+    if verb in ("hook", "help") or hook_call(words):
+        return None
+    if repeated:  # a repeat wins over every other usage error, also a second --json in the verb's place
+        return twice(repeated)
+    spec, args, name, problem = verb_spec(rest)
+    again = repeat(spec, args) if spec else None
+    if again:
+        return twice(again)
+    if missing:
+        return usage("%s needs a value" % missing)
+    if problem or spec is None:  # no verb: mm prints HELP and exits 2
+        return problem
+    return check_words(spec, args, name)
 
 
 def settings(save=True):
@@ -241,7 +501,7 @@ def cmd_place(args, as_json, profile):
            "race": flag(args, "--race"), "packages": opt(args, "--packages"), "sha": opt(args, "--sha"),
            "branch": opt(args, "--branch")}
     if args:
-        return err("E_USAGE", "unknown words: %s" % " ".join(args), "mm help")
+        return err("E_USAGE", "unknown words: %s" % shown_args(args), "mm help")
     rec = mmplace.place(req, settings(), profile, mmadapters.queue(profile), mmadapters.pools(profile))
     lines = [kv({"place": rec["place"], "candidate": rec["candidate"]})] + ["why=" + json.dumps(r) for r in rec["reasons"]] + \
             ["do=" + json.dumps(c) for c in rec["commands"]]
@@ -252,7 +512,7 @@ def cmd_place(args, as_json, profile):
 def cmd_collect(args, as_json, profile):
     import mmfleet
     if args:
-        return err("E_USAGE", "unknown words: %s" % " ".join(mmcore.quoted(a) for a in args), "mm collect [--json]")
+        return err("E_USAGE", "unknown words: %s" % shown_args(args), "mm collect [--json]")
     import mmstorage_fleet
     rec = mmfleet.collect(profile, settings(save=False))
     failures = sum(row["status"] is None for row in rec["machines"])
@@ -309,7 +569,7 @@ def cmd_resources(args, as_json, profile):
     fresh (rows still printed, the machine UNKNOWN)."""
     import mmdecide
     if args:
-        return err("E_USAGE", "unknown words: %s" % " ".join(mmcore.quoted(a) for a in args), "mm help")
+        return err("E_USAGE", "unknown words: %s" % shown_args(args), "mm help")
 
     def load(name):
         try:
@@ -423,7 +683,7 @@ def cmd_settings(args, as_json, profile):
     if len(args) == 2:
         keys = [k for k in keys if args[1] in (k, k.split(".", 1)[0])]
         if not keys:
-            return err("E_USAGE", "no setting or section %s" % mmcore.quoted(args[1]),
+            return err("E_USAGE", "no setting or section %s" % shown_args(args, [1]),
                        "mm settings show, or mm settings show SECTION")
     st = mmadapters.settings(profile)
     try:
@@ -542,14 +802,15 @@ def cmd_watch(args, as_json):
     import ad_ci_github
     import mmadapters
     note = opt(args, "--note", "")
-    ident = opt(args, "--pool")
+    pool = take_opt(args, "--pool")
+    ident = pool[0] if pool else None
     if not args:
         return err("E_USAGE", "watch needs a run id", "mm watch 123456 --note why")
     configured = mmadapters.pools(mmcore.load_profile())
     if ident is not None:
         selected = next((p for p in configured if p.id == ident), None)
         if selected is None:
-            return err("E_USAGE", "unknown pool %r" % ident, "use a configured pool id")
+            return err("E_USAGE", "unknown pool %s" % shown_args(pool), "use a configured pool id")
     elif len(configured) > 1:
         return err("E_USAGE", "watch needs --pool with multiple pools", "mm watch <run-id> --pool <id>")
     else:
@@ -656,7 +917,7 @@ def run_options(args):
         raise mmcore.MMError("E_RANGE", "--tick-seconds %r is not a finite number above 0" % out["tick_seconds"],
                              "give a number of seconds above 0, or leave it out (schedule.tick_s)")
     if args:
-        raise mmcore.MMError("E_USAGE", "mm run does not take %s" % " ".join(mmcore.quoted(a) for a in args), "mm help")
+        raise mmcore.MMError("E_USAGE", "mm run does not take %s" % shown_args(args), "mm help")
     return out
 
 
@@ -680,7 +941,7 @@ def cmd_notify(args, as_json, profile):
 
     def unknown():
         if args:
-            raise mmcore.MMError("E_USAGE", "mm notify %s does not take %s" % (sub, " ".join(mmcore.quoted(a) for a in args)),
+            raise mmcore.MMError("E_USAGE", "mm notify %s does not take %s" % (sub, shown_args(args)),
                                  "mm help")
     if sub == "send":
         key_file = opt(args, "--key-file") or os.environ.get("MM_NOTIFY_KEY_FILE")
@@ -857,9 +1118,19 @@ def cmd_storage(args, as_json, profile):
 
 
 def main(argv):
-    argv = mmcore.take_data_arg(list(argv))
-    as_json = flag(argv, "--json")
-    if not argv or argv[0] in ("help", "-h", "--help"):
+    argv = list(argv)
+    if any(w in HELP_WORDS for w in argv):  # a help request never acts: before the profile, stdin and any file
+        print(HELP)
+        return 0
+    problem = check_argv(argv)  # every word checked before the profile is loaded and before anything is made
+    if problem:
+        print(problem)
+        return 2
+    as_json = "--json" in mmcore.take_data_arg(argv)
+    argv, _, _ = split_globals(argv)
+    if hook_call(argv):  # `mm --json --json hook ...` runs as `mm --json hook ...` (U4)
+        del argv[:argv.index("hook")]
+    if not argv or argv[0] == "help":
         print(HELP)
         return 0 if argv else 2
     verb, args = argv[0], argv[1:]
@@ -964,7 +1235,7 @@ def main(argv):
                               restart=not flag(args, "--no-restart"))
         print(kv({"problems": len(probs)}) + "".join(" problem=" + json.dumps(p) for p in probs))
         return 1 if probs else 0
-    return err("E_USAGE", "unknown verb %r" % verb, "mm help")
+    return err("E_USAGE", "unknown verb %s" % shown_args(argv, [0]), "mm help")
 
 
 if __name__ == "__main__":

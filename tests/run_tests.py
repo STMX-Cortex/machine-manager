@@ -70,6 +70,7 @@ GROUPS = {
     "consistency": ["test_consistency"],  # queue slots file, pool record alerts, status.json age limits, mm run arguments
     "install": ["test_install"],      # install, stop, start, rollback, init, check (temporary HOME)
     "cli": ["test_cli"],              # golden outputs and limits
+    "cli_args": ["test_cli_args"],    # argument validation and bounded, masked usage errors
     "drill": ["test_drill"],          # the drill's stop rules on a fake reader
     "public": ["test_public"],        # no internal names in the public tree
     "recovery": ["test_recovery"],    # R1-R8: restart, self-check, safe mode, paused processes, reboot, ping

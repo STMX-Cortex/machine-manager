@@ -288,7 +288,7 @@ def remove_hooks(doc):
 def init(name, folder=None):
     """A minimal profile <folder or ./>/<name>.toml and an empty settings file in its data folder. Never overwrites."""
     if not name or not all(c.isalnum() or c in "-_" for c in name):
-        raise mmcore.MMError("E_USAGE", "bad profile name %r" % name, "use letters, digits, - and _")
+        raise mmcore.MMError("E_USAGE", "bad profile name %s" % mmcore.mmtext.shown_words([name]), "use letters, digits, - and _")
     f = os.path.abspath(os.path.join(folder or os.getcwd(), name + ".toml"))
     if os.path.exists(f):
         raise mmcore.MMError("E_EXISTS", "profile exists: %s" % f, "edit it, or choose another name")
