@@ -144,6 +144,193 @@ def quoted(value):
     return v if BARE.fullmatch(v) else json.dumps(v)
 
 
+WORD_SHOWN_MAX = 80  # the most characters a caller's word shows with in a usage error, its quotes and `...` included
+WORDS_SHOWN_MAX = 5  # the most caller words a usage error shows; then `and N more`
+_WORD_SEP = "\x1f"  # between the words while they are masked: white space to every rule, and no rule's value holds it
+
+
+def shown_word(value):
+    """One cleaned word as quoted() shows it, cut to WORD_SHOWN_MAX characters with `...` (the quotes included)."""
+    q = quoted(value)
+    k = min(len(value), WORD_SHOWN_MAX - 3)
+    while len(q) > WORD_SHOWN_MAX and k > 0:
+        q, k = quoted(value[:k] + "..."), k - 1
+    return q if len(q) <= WORD_SHOWN_MAX else "..."
+
+
+def spaced(text):
+    """text as the masking step of a usage error sees it: each character clean() would replace as a space, so a
+    secret's name and its value stay apart by white space only, also across a line break (no new rule)."""
+    if text.isprintable() and "|" not in text:
+        return text
+    return "".join(" " if c == "|" or unicodedata.category(c) in BAD_CATEGORIES else c for c in text)
+
+
+def open_value(cuts):
+    """The first of the words (spaced and bounded) in which the value of a secret's name opens with a quote that the
+    words do not close: mask()'s rules for KEY=value pairs and --token style flags, each name tried, also one inside
+    another value (no new rule). None when there is none. Searches can repeat over at most five bounded words."""
+    text, first = _WORD_SEP.join(cuts), None
+    for rule, group in ((_SECRET_RES[0], 3), (_SECRET_RES[1], 2)):
+        m = rule.search(text)
+        while m:
+            a = m.start(group)
+            if text[a] in "\"'" and text.find(text[a], a + 1) < 0:
+                at = text.count(_WORD_SEP, 0, a)
+                first = at if first is None else min(first, at)
+                break
+            m = rule.search(text, m.start() + 1)
+    return first
+
+
+def quoted_flags(cuts):
+    """(first, last) word of each value of a --token style flag (mask()'s rule for them, no new rule) that opens with
+    a quote and closes after the rule's own end (white space, also the one between two words): mask() takes the value
+    only up to there, so the caller shows these words as masked. A value the KEY=value rule already takes whole (it
+    runs first) is left to it, unless the words hold a private key block (mask() then masks the parts apart).
+    Searches can repeat over at most five bounded words."""
+    text = _WORD_SEP.join(cuts)
+    taken = [] if _KEY_BEGIN.search(text) else [m.span(3) for m in _SECRET_RES[0].finditer(text)]
+    starts, spans = [a for a, _ in taken], []
+    m = _SECRET_RES[1].search(text)
+    while m:
+        a = m.start(2)
+        z = text.find(text[a], a + 1) if text[a] in "\"'" else -1
+        i = bisect.bisect_right(starts, a) - 1  # the last value of the KEY=value rule starting at or before a
+        if z >= m.end(2) and not (i >= 0 and z < taken[i][1]):
+            spans.append((text.count(_WORD_SEP, 0, a), text.count(_WORD_SEP, 0, z)))
+        m = _SECRET_RES[1].search(text, a)  # no flag starts inside its own name: go on from the value's start
+    return spans
+
+
+def masked_words(head, spaced_head, cuts):
+    """The words masked on their joined text (mask first, then clean, then mask again on the shown characters). A word
+    the mask leaves as it was keeps its own characters."""
+    parts = mask(_WORD_SEP.join(cuts)).split(_WORD_SEP)
+    if len(parts) == len(head):  # each part is its word's: an unmasked one keeps its own characters
+        parts = [w[:len(c)] if p == c and s.startswith(c) else p for w, s, c, p in zip(head, spaced_head, cuts, parts)]
+    return mask(_WORD_SEP.join(clean(p) for p in parts)).split(_WORD_SEP)  # again, on the shown characters
+
+
+def shown_parts(head, spaced_head, cuts):
+    """Mask one run of consecutive visible words."""
+    n = len(head)
+    while True:  # the words before an open value are masked alone, so their own open values count too
+        at = open_value(cuts[:n])
+        if at is not None:
+            n = at
+            continue
+        spans = quoted_flags(cuts[:n])
+        parts = masked_words(head[:n], spaced_head[:n], cuts[:n]) if n else []
+        if n == len(head) and len(parts) < n and not spans:
+            at = open_value(cuts[:n - 1])  # a collapse at the end still needs the selected positions
+            if at is not None:
+                n = at
+                continue
+        if not spans or len(parts) == n:  # each part is its word's
+            break
+        n = min(a for a, _ in spans)  # n goes down each time: at most WORDS_SHOWN_MAX more rounds
+    hide = {k for a, b in spans for k in range(a, b + 1)}
+    parts = ["***" if k in hide else p for k, p in enumerate(parts)]
+    return parts + ["***"] * (len(head) - n)
+
+
+def usage_values(text, offset):
+    """Starts of names and values from mask()'s rules, with the value starting in the current word."""
+    for rule, group in ((_SECRET_RES[0], 3), (_SECRET_RES[1], 2), (_SECRET_RES[2], 3)):
+        m = rule.search(text)
+        while m:
+            if m.start(group) >= offset:
+                yield m.start(), m.start(group)
+            m = rule.search(text, m.start() + 1)
+
+
+def usage_key(text, opened, position):
+    """The position where a private key block still open after this word began, or None."""
+    end = _KEY_END.search(text) if opened is not None else None
+    if opened is not None and end is None:
+        return opened
+    begin = _KEY_BEGIN.search(text, end.end() if end else 0)
+    while begin:
+        end = _KEY_END.search(text, begin.end())
+        if end is None:
+            return position
+        begin = _KEY_BEGIN.search(text, end.end())
+    return None
+
+
+def usage_context(words, positions, limit):
+    """Yield selected positions and their bounded text, or None when earlier words require a full mask."""
+    selected = set(positions)
+    tail, quotes, key, run_start = [], {}, None, 0
+    for i in range(positions[-1] + 1):
+        w = str(words[i])
+        head = w[:limit]
+        spaced_word = spaced(head)
+        cut_word = len(w) > limit
+        body = spaced_word
+        # Only the boundary character's normalized separator status can keep the last token.
+        if cut_word and not spaced(w[limit]).isspace():
+            body = bounded(spaced_word + "x", limit)
+        if i not in selected:
+            run_start = i + 1
+        hide = any(start < run_start for start in quotes.values()) or (key is not None and key < run_start)
+        key = usage_key(body, key, i)
+        # Only a name and separator can precede the word where a value starts. Empty words add only space.
+        prefix, omitted = "", 0
+        for start, prev in tail:
+            prefix += prev + _WORD_SEP
+            if start < run_start:
+                omitted = len(prefix)
+        text, offset = prefix + body, len(prefix)
+        last_quotes = {q: text.rfind(q, offset) for q in "\"'"}
+        for q, z in last_quotes.items():
+            if z >= offset:
+                quotes.pop(q, None)
+        for start, value in usage_values(text, offset):
+            hide = hide or start < omitted
+            q = text[value]
+            if last_quotes.get(q) == value:
+                quotes[q] = i
+        if i in selected:
+            if hide:
+                run_start = i + 1  # a fully masked word also ends the visible run
+            yield i, None if hide else (head, spaced_word, body)
+        if cut_word:
+            for pos in positions:
+                if pos > i:
+                    yield pos, None
+            return
+        if body.strip():
+            tail = tail[-1:] + [(i, body)]
+
+
+def shown_words(words, positions=None):
+    """Show up to five selected positions in their original order in a one-line E_USAGE message."""
+    if positions is None:
+        positions = range(len(words))
+    head = positions[:WORDS_SHOWN_MAX]
+    if not head:
+        return ""
+    # Leave room for either the five visible words or the current word and two context words.
+    limit = max(1, min(600, (TEXT_LINE_MAX - len(CUT_MARK)) // max(3, len(head)) - 1))
+    parts, run, previous = [], [], -2
+    for i, word in usage_context(words, head, limit):
+        if run and (word is None or i != previous + 1):
+            parts.extend(shown_parts(*zip(*run)))
+            run = []
+        if word is None:
+            parts.append("***")
+        else:
+            run.append(word)
+        previous = i
+    if run:
+        parts.extend(shown_parts(*zip(*run)))
+    shown = [shown_word(p) for p in parts]
+    more = len(positions) - len(head)
+    return " ".join(shown + (["and %d more" % more] if more > 0 else []))
+
+
 def command_with(template, *values):
     """machine-manager's command `template % values`, each value shell-quoted; WITHHELD_COMMAND when cleaning or
     masking changes any of the values (an agent value with a replaced character, C-20 (3); a secret, R5C-4)."""
