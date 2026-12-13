@@ -1,0 +1,23 @@
+{
+ "case": "superseded-unknown-age",
+ "expected": {
+  "immediate": true,
+  "state": "STALE",
+  "why": "superseded"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": null,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 24.0,
+   "superseded": true
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,15 @@
+{
+ "case": "only-fresh",
+ "expected": {
+  "detail": "fixture detail of fresh",
+  "reason": "fresh"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "fresh": "fixture detail of fresh"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

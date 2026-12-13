@@ -1,0 +1,152 @@
+{
+"fixture": [
+[
+"dir",
+"real"
+],
+[
+"dir",
+"real/sub"
+],
+[
+"file",
+"real/slots"
+],
+[
+"link",
+"link",
+"{root}/real/sub"
+],
+[
+"link",
+"rel",
+"real/sub"
+],
+[
+"link",
+"dangling",
+"real/missing"
+],
+[
+"link",
+"loop1",
+"loop2"
+],
+[
+"link",
+"loop2",
+"loop1"
+],
+[
+"link",
+"self",
+"self"
+],
+[
+"link",
+"chain",
+"link"
+],
+[
+"link",
+"up",
+".."
+],
+[
+"link",
+"real/sub/back",
+"../slots"
+],
+[
+"link",
+"abs_dangling",
+"{root}/nowhere/x"
+]
+],
+"cases": [
+{
+"query": "link/../slots",
+"expected": "{root}/real/slots"
+},
+{
+"query": "rel/../slots",
+"expected": "{root}/real/slots"
+},
+{
+"query": "dangling",
+"expected": "{root}/real/missing"
+},
+{
+"query": "dangling/x",
+"expected": "{root}/real/missing/x"
+},
+{
+"query": "loop1",
+"expected": "{root}/loop1"
+},
+{
+"query": "loop1/x",
+"expected": "{root}/loop1/x"
+},
+{
+"query": "self/..",
+"expected": "{root}"
+},
+{
+"query": "chain/../slots",
+"expected": "{root}/real/slots"
+},
+{
+"query": "missing/../real",
+"expected": "{root}/real"
+},
+{
+"query": "real/./sub//",
+"expected": "{root}/real/sub"
+},
+{
+"query": "real/sub/../../real/slots",
+"expected": "{root}/real/slots"
+},
+{
+"query": "link",
+"expected": "{root}/real/sub"
+},
+{
+"query": "real/slots/x",
+"expected": "{root}/real/slots/x"
+},
+{
+"query": "real/sub/back",
+"expected": "{root}/real/slots"
+},
+{
+"query": "link/back",
+"expected": "{root}/real/slots"
+},
+{
+"query": "abs_dangling",
+"expected": "{root}/nowhere/x"
+},
+{
+"query": "abs_dangling/../y",
+"expected": "{root}/nowhere/y"
+},
+{
+"query": "rel/../../x/..",
+"expected": "{root}"
+},
+{
+"query": "",
+"expected": "{root}"
+},
+{
+"query": "/",
+"expected": "/"
+},
+{
+"query": "//a//b",
+"expected": "/a/b"
+}
+]
+}

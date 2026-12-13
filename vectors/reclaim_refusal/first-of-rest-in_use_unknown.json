@@ -1,0 +1,16 @@
+{
+ "case": "first-of-rest-in_use_unknown",
+ "expected": {
+  "detail": "first in_use_unknown",
+  "reason": "in_use_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use": "later in_use",
+   "in_use_unknown": "first in_use_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

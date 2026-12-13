@@ -1,6 +1,6 @@
 # Shared storage contract
 
-Scope 1 supplies `core/mmstorage.py`, `schemas/storage.schema.json`, acceptance fixtures and portable decision
+Scope 1 supplies `rust/crates/mm-storage`, `schemas/storage.schema.json`, acceptance fixtures and portable decision
 vectors. The module is pure: it does not discover storage, run commands, read mounts, write runtime files, or add
 metrics. Existing main-filesystem readings, safety thresholds, placement and supervisor behavior stay in place.
 Scopes 2 and 3 add the opt-in Linux and Mac collectors described below. Fleet storage export (`mm storage record`,
@@ -141,11 +141,11 @@ Adapters must document filesystem-type/category mappings and test virtual, tempo
 
 ## Linux collector (scope 2)
 
-`core/mmstorage_linux.py` implements one explicit foreground observation. Use an existing profile for machine
+The Linux collector in `rust/crates/mm-storage-collect` implements one explicit foreground observation. Use an existing profile for machine
 identity, or the test profile in an isolated checkout; the command does not require a running supervisor:
 
 ```sh
-python3 -I bin/mm --profile tests/fixtures/profile-test.toml storage --json
+bin/mm --profile tests/fixtures/profile-test.toml storage --json
 mm storage
 mm storage --include /mnt/archive --exclude /mnt/scratch --json
 ```
@@ -162,8 +162,8 @@ device name into a different identity. The active profile's text-line bounds als
 
 No persistent service, cache, profile/settings change, new status/fleet field or metrics is installed by this
 command. It does not run in supervisor ticks, scan files for usage, mount/unmount anything, open block devices
-for data, invoke `lsblk`/`blkid`/`df`, dispatch jobs, or change storage/safety decisions. It uses Python's standard
-library and Linux metadata; util-linux, root privileges and a udev daemon are not required.
+for data, invoke `lsblk`/`blkid`/`df`, dispatch jobs, or change storage/safety decisions. It uses only Linux
+metadata; util-linux, root privileges and a udev daemon are not required.
 
 ### Discovery and identities
 
@@ -251,7 +251,7 @@ containers with restricted proc/sys/udev, and worst-case latency still need targ
 ## macOS collector (scope 3)
 
 The same `mm storage [--include PATH] [--exclude PATH] [--json]` command now selects
-`core/mmstorage_darwin.py` on actual macOS. Linux continues to use its existing collector;
+the macOS collector in `rust/crates/mm-storage-collect` on actual macOS. Linux continues to use its existing collector;
 no Darwin ABI or ctypes is loaded when these storage modules are imported on Linux.
 Neither collector runs in supervisor ticks or writes runtime files. The shared schema,
 selection policy, exit codes and exact byte arithmetic are unchanged. Plain filesystem lines
@@ -261,7 +261,7 @@ include `capacity_group`; JSON includes device records and all relationships.
 
 - A disposable worker calls Darwin's 64-bit `getfsstat64` with **MNT_NOWAIT**, copying mount
   metadata without asking all network filesystems to refresh. The fixed 2168-byte xnu
-  `statfs64` layout is checked on 64-bit Python. A bounded `kern.bootsessionuuid` read supplies
+  `statfs64` layout is checked on 64-bit targets. A bounded `kern.bootsessionuuid` read supplies
   boot identity. Keep fsid, mount path, filesystem type, read-only state and a strict local
   `diskN[sN[sN]]` device identifier only. Raw mount sources, labels and options are discarded.
 - Bounded read-only `/usr/sbin/diskutil list -plist` enumerates visible whole disks,
@@ -355,7 +355,7 @@ to run this command.
 ```sh
 mm storage io --json
 mm storage io --interval 1 --json
-python3 -I bin/mm --profile tests/fixtures/profile-test.toml storage io --interval 0.5 --json
+bin/mm --profile tests/fixtures/profile-test.toml storage io --interval 0.5 --json
 ```
 
 This is an explicit foreground two-sample command on Linux and Mac. `--interval` is a
@@ -466,7 +466,7 @@ between application bytes, volume bytes and physical-device bytes.
 Linux timestamps each counter read at its monotonic/Unix midpoint. Mac uses the midpoint
 of its bounded registry query/decode window for the driver batch. Queries/readings are
 not globally atomic, and the OS may publish asynchronous statistics. Monotonic clocks are
-shared across worker processes on supported Python versions; wall-clock changes cannot
+shared across worker processes on supported platforms; wall-clock changes cannot
 become the rate denominator. Per-device timestamps/intervals remain separate from capacity.
 
 Each sample worker has a **2-second deadline**, 2 MiB stdout limit and owned process-group
@@ -540,7 +540,7 @@ first collects statuses and writes `fleet.json` exactly as before. Then, for pee
    the unlink fails, earlier readings expire by their age limits, the same as `fleet.json`.
 2. It creates `fleet-storage/` (0700) when missing and opens it without following links. A link or non-directory
    there is never read or written; every storage peer is then unavailable.
-3. Each fetch runs in the peer worker process (`core/mmstorage_fleet.py --fetch`): HTTP read (no redirects, 8 MiB
+3. Each fetch runs in the peer worker process (the fleet fetch worker): HTTP read (no redirects, 8 MiB
    limit), strict JSON parse and full validation all inside the wall timeout `timeout_s`, so a huge or wide response
    costs only the worker. The worker checks source age with its clock read after the response arrives, and prints
    only the canonical validated snapshot; the collector strict-parses and validates that bounded output again with
@@ -591,6 +591,6 @@ groups, devices or hosts.
    real dashboard rendering and notification delivery need owner acceptance. Optional hardware health later.
 
 ```sh
-python3 -I tests/run_tests.py storage_fleet storage_io storage_darwin storage_linux storage vectors
-python3 -I tests/run_vectors.py
+cd rust && cargo test --locked --workspace
+cd rust && cargo test --locked -p mm-conformance --test vectors
 ```

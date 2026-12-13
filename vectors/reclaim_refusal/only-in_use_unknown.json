@@ -1,0 +1,15 @@
+{
+ "case": "only-in_use_unknown",
+ "expected": {
+  "detail": "fixture detail of in_use_unknown",
+  "reason": "in_use_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use_unknown": "fixture detail of in_use_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

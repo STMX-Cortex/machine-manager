@@ -1,0 +1,14 @@
+{
+ "case": "unknown-words-only",
+ "expected": null,
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "GONE": "x",
+   "in-use": "x",
+   "not_a_reason": "x"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

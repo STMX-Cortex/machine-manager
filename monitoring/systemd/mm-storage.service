@@ -4,7 +4,7 @@ Description=Record the machine-manager storage snapshot
 
 [Service]
 Type=oneshot
-ExecStart=/ABS/PYTHON3 -I /ABS/MACHINE_MANAGER/bin/mm storage record --profile /ABS/PROFILE.toml --data /ABS/MM_DATA
+ExecStart=/ABS/MACHINE_MANAGER/bin/mm storage record --profile /ABS/PROFILE.toml --data /ABS/MM_DATA
 # Partial or unknown storage is still written, and exported as such.
 SuccessExitStatus=1
 TimeoutStartSec=120

@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-holds_unreadable",
+ "expected": {
+  "detail": "",
+  "reason": "holds_unreadable"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "holds_unreadable": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

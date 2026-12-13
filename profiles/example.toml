@@ -122,6 +122,31 @@ type = "git_worktrees"
 repo = "/opt/example/repo"
 roots = ["/opt/example/worktrees"]
 merged_into = "origin/main"
+# Worktree hygiene (all optional; without stale_hours the rule finds no stale tree, as before; mm reclaim):
+stale_hours = 24                     # a clean tree untouched this long is STALE (STALE_WORKTREES; mm reclaim)
+stale_gb = 50                        # a tree this size or larger raises STALE_WORKTREES; it never makes a tree eligible
+superseded_marker = ".superseded"    # a regular file of this name in the tree's top folder: STALE at once
+pins_file = "/opt/example/state/pins.json"   # JSON list of absolute paths (or {"paths": [...]}): a tree equal to,
+                                     # under or above a pin is PINNED; a tree related to no pin of a readable set is
+                                     # superseded; unreadable: all PINNED
+pins = ["/opt/example/worktrees/release"]    # pinned too
+
+[[deletes.cleanup]]                  # caches: CACHE_BLOAT at max_gb; mm reclaim clears their old entries
+id = "C1"                            # required
+type = "caches"
+paths = ["/opt/example/cache/build", "/opt/example/cache/compiler"]   # never /, home, the data folder or above
+max_gb = 20                          # at or above: CACHE_BLOAT
+protected = false                    # true: reported, never offered to reclaim
+queue_independent = false            # true: a busy queue does not hold this cache's entries
+min_age_hours = 1                    # an entry is offered only when untouched this long (default 1)
+
+[hygiene]                            # whole-machine guards of mm reclaim (settings hygiene.*; README.md)
+holds_files = ["/opt/example/holds.json"]       # a missing or broken file refuses every item (fail closed)
+holds_keys = ["evidence_roots", "never_touch"]  # list keys holding paths; plus each "added*" object's "paths"
+hold_command = ["/opt/example/bin/holdcheck", "--op", "delete"]   # the path is the last word; exit 0 = not held
+hold_command_timeout_s = 10
+protect = ["/opt/example/archive", "/*/runner-tree", "~/kits/*"]  # absolute paths or fnmatch globs (each starts
+                                     # with /, ~ or a {placeholder}); protects the match, under it and above it
 
 [recovery]                           # after a Mac reboot, MAC_REBOOTED names each expected job that is not running
 expected_jobs = [

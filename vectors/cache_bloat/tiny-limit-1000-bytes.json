@@ -1,0 +1,11 @@
+{
+ "case": "tiny-limit-1000-bytes",
+ "expected": "BLOAT",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 1e-06,
+  "nbytes": 1000
+ },
+ "settings": "base",
+ "settings_over": {}
+}

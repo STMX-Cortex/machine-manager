@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "mm-export"
+description = "machine-manager metrics, monitoring HTTP, Tailscale transport and fleet collection (C12)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mm-base = { workspace = true }
+mm-alerts = { workspace = true }
+mm-decide = { workspace = true }
+mm-storage = { workspace = true }
+mm-read = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rustix = { workspace = true }
+getrandom = { workspace = true }
+rustls = { workspace = true }
+rustls-native-certs = { workspace = true }

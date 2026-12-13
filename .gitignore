@@ -1,5 +1,5 @@
-# test output and Python caches
+# test output, caches and the built binary (cargo build, then copy to bin/mm; README, Install)
 tests/results/
-__pycache__/
-*.pyc
+rust/target/
+/bin/
 .DS_Store

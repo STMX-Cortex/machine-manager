@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-walk_unknown",
+ "expected": {
+  "detail": "",
+  "reason": "walk_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "walk_unknown": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,11 @@
+{
+ "case": "over",
+ "expected": "BLOAT",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 20,
+  "nbytes": 20000000001
+ },
+ "settings": "base",
+ "settings_over": {}
+}

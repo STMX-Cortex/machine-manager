@@ -3,7 +3,7 @@
 Run one local machine-manager supervisor per machine, plus a separate `mm serve` process to publish its cached
 status. On a central machine, schedule `mm collect`, run `mm serve` against that central profile/data folder, and
 run Prometheus to scrape it and store history. The central machine can be Linux or macOS. Prometheus is a separate
-program; machine-manager still uses only the Python 3.11+ standard library.
+program; machine-manager itself is one Rust binary.
 
 ```text
 Remote supervisors -> remote mm serve /status.json -> private tunnel/HTTPS -> central mm collect
@@ -23,7 +23,7 @@ installation. Fixture collection is not proof that production queues or pool dis
 From the candidate checkout, use the machine's own profile and data directory:
 
 ```sh
-python3 -I bin/mm serve --profile /path/to/profile.toml --data /path/to/data
+bin/mm serve --profile /path/to/profile.toml --data /path/to/data
 ```
 
 The startup line is `serve=ready bind=127.0.0.1 port=9877`. Ctrl-C or SIGTERM stops the foreground process.
@@ -77,7 +77,7 @@ set `status_url = "http://127.0.0.1:19877/status.json"` and set `id` to the peer
 existing explicit kinds, queue launcher and SSH placement configuration (README.md, Machines). Then run:
 
 ```sh
-python3 -I bin/mm collect --profile /path/to/central.toml --data /path/to/central-data
+bin/mm collect --profile /path/to/central.toml --data /path/to/central-data
 ```
 
 For storage export, run `mm storage record` on the peer (below) and add `storage_url =
@@ -99,7 +99,7 @@ forever. A central outage does not stop local safety decisions.
 
 Install an official Prometheus 3.x release for the central machine's OS/architecture, following
 [Prometheus installation](https://prometheus.io/docs/prometheus/latest/installation/). Check its published checksum.
-`prometheus` and `promtool` are external binaries; they are not Python dependencies. These examples are validated
+`prometheus` and `promtool` are external binaries; they are not machine-manager dependencies. These examples are validated
 with Prometheus 3.15.1. Put a copy of [monitoring/prometheus.yml](monitoring/prometheus.yml) in an owner-only
 monitoring directory; keep its TSDB outside the checkout and the supervisor data directory.
 
@@ -169,8 +169,7 @@ the checkout and replace **every** `/ABS/...` placeholder with an absolute path:
 
 | Placeholder | Value |
 | --- | --- |
-| `/ABS/PYTHON3` | Intended Python 3.11+ executable (Mac: use the actual interpreter path, not a shell alias) |
-| `/ABS/MACHINE_MANAGER` | Candidate checkout/install directory |
+| `/ABS/MACHINE_MANAGER` | Candidate checkout/install directory (its `bin/mm` is the built binary; README, Install) |
 | `/ABS/PROFILE.toml`, `/ABS/MM_DATA` | This machine's profile and runtime data directory |
 | `/ABS/PROMETHEUS` | Installed official Prometheus executable |
 | `/ABS/MONITORING` | Owner-only directory containing prometheus.yml, TSDB and optional logs |
@@ -208,15 +207,15 @@ settings, queue, supervisor, watchdog and data files in place. Retain or remove 
 ## Validation before deployment
 
 ```sh
-python3 -u -I tests/run_tests.py
-python3 -I tests/run_vectors.py
+cd rust && cargo test --locked --workspace
+cd rust && cargo test --locked -p mm-conformance --test vectors
 promtool check config monitoring/prometheus.yml
 python3 -I tests/check_prometheus.py --prometheus /path/to/prometheus --promtool /path/to/promtool
 ```
 
 The optional last command runs real Prometheus against disposable fixture servers, with an isolated TSDB and no
 service installation. It verifies scraping, peer collection (including a real `mm storage record` and peer storage),
-queries, staleness and endpoint failure, then stops its own processes. The normal Python suite covers HTTP
+queries, staleness and endpoint failure, then stops its own processes. The normal Rust suite covers HTTP
 paths/methods/Host, bounds, file isolation, status projection, fleet compatibility, IPv6 when available, and SIGTERM
 shutdown. Socket-restricted environments report those skips.
 

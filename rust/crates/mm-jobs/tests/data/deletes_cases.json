@@ -1,0 +1,1622 @@
+{
+ "live": {
+  "names": [
+   "go",
+   "test2json"
+  ],
+  "suffixes": [
+   ".test"
+  ],
+  "path_regexes": []
+ },
+ "lsof": {
+  "free": "exit 1",
+  "held": "case \"$1\" in -t) echo 4242; echo 4343; exit 0;; esac; exit 1",
+  "sock": "case \"$1\" in -t) exit 1;; -U) printf \"p777\\nn{T}/r/go-build1/x.sock\\n\"; exit 0;; esac; exit 1",
+  "rc": "exit 7"
+ },
+ "cases": [
+  {
+   "name": "folders_dry",
+   "enabled": false,
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ],
+    [
+     "d",
+     "r/go-build2",
+     30
+    ],
+    [
+     "f",
+     "r/go-build2/a.o",
+     0.0001,
+     10
+    ],
+    [
+     "d",
+     "r/go-build3",
+     30
+    ],
+    [
+     "f",
+     "r/go-build3/.keep",
+     30,
+     0
+    ],
+    [
+     "d",
+     "r/target",
+     30
+    ],
+    [
+     "l",
+     "r/go-build4",
+     "target"
+    ],
+    [
+     "d",
+     "r/go-build5",
+     30
+    ],
+    [
+     "d",
+     "r/go-build5/.ssh",
+     30
+    ],
+    [
+     "d",
+     "r/go-build6",
+     0.0001
+    ],
+    [
+     "d",
+     "r/other",
+     30
+    ],
+    [
+     "f",
+     "r/go-build7",
+     30,
+     100
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_dry",
+    "lines": [
+     "WOULD-DELETE rule=gobuild path={T}/r/go-build1 bytes=4096 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r/go-build3 guard=.keep machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r/go-build4 guard=symbolic link machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r/go-build5 guard=holds a .ssh folder (protected) machine=m1 v=1",
+     "WOULD-DELETE rule=gobuild path={T}/r/go-build7 bytes=100 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r guard=young: 2 entries changed within 60 min machine=m1 v=1"
+    ],
+    "file_lines": 6,
+    "freed": 0,
+    "would": 4196,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build1",
+     "r/go-build1/a.o",
+     "r/go-build2",
+     "r/go-build2/a.o",
+     "r/go-build3",
+     "r/go-build3/.keep",
+     "r/go-build4",
+     "r/go-build5",
+     "r/go-build5/.ssh",
+     "r/go-build6",
+     "r/go-build7",
+     "r/other",
+     "r/target"
+    ]
+   }
+  },
+  {
+   "name": "folders_real",
+   "enabled": true,
+   "lsof": "free",
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ],
+    [
+     "d",
+     "r/go-build1/sub",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/sub/b.o",
+     30,
+     5000
+    ],
+    [
+     "d",
+     "r/go-build2",
+     30
+    ],
+    [
+     "f",
+     "r/go-build2/a.o",
+     0.0001,
+     10
+    ],
+    [
+     "f",
+     "r/go-build7",
+     30,
+     100
+    ],
+    [
+     "d",
+     "r/keep-me",
+     30
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_real",
+    "lines": [
+     "DELETE rule=gobuild path={T}/r/go-build1 bytes=12288 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "DELETE rule=gobuild path={T}/r/go-build7 bytes=100 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r guard=young: 1 entries changed within 60 min machine=m1 v=1"
+    ],
+    "file_lines": 3,
+    "freed": 12388,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build2",
+     "r/go-build2/a.o",
+     "r/keep-me"
+    ]
+   }
+  },
+  {
+   "name": "folders_dirs_only_live",
+   "enabled": true,
+   "lsof": "free",
+   "procs": [
+    [
+     9001,
+     "/usr/local/go/bin/go"
+    ]
+   ],
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ],
+    [
+     "f",
+     "r/go-build7",
+     30,
+     100
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60,
+      "dirs_only": true,
+      "no_live_tools": true
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_dirs_only_live",
+    "lines": [
+     "KEEP rule=gobuild path={T}/r/go-build1 guard=live_tools=9001:go machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build1",
+     "r/go-build1/a.o",
+     "r/go-build7"
+    ]
+   }
+  },
+  {
+   "name": "folders_held",
+   "enabled": true,
+   "lsof": "held",
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_held",
+    "lines": [
+     "KEEP rule=gobuild path={T}/r/go-build1 guard=lsof=pids 4242,4343 machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build1",
+     "r/go-build1/a.o"
+    ]
+   }
+  },
+  {
+   "name": "folders_socket",
+   "enabled": true,
+   "lsof": "sock",
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_socket",
+    "lines": [
+     "KEEP rule=gobuild path={T}/r/go-build1 guard=unix socket of pid 777 machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build1",
+     "r/go-build1/a.o"
+    ]
+   }
+  },
+  {
+   "name": "folders_lsof_rc",
+   "enabled": true,
+   "lsof": "rc",
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     4096
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_lsof_rc",
+    "lines": [
+     "KEEP rule=gobuild path={T}/r/go-build1 guard=lsof rc=7 machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "r",
+     "r/go-build1",
+     "r/go-build1/a.o"
+    ]
+   }
+  },
+  {
+   "name": "folders_forbidden_protected",
+   "enabled": true,
+   "lsof": "free",
+   "tree": [
+    [
+     "d",
+     "r/go-build1",
+     30
+    ],
+    [
+     "f",
+     "r/go-build1/a.o",
+     30,
+     1
+    ],
+    [
+     "d",
+     "p/go-build2",
+     30
+    ],
+    [
+     "d",
+     "r/.records",
+     30
+    ],
+    [
+     "d",
+     "r/.records/go-build3",
+     30
+    ]
+   ],
+   "cfg": {
+    "protected_roots": [
+     "{t}/p"
+    ],
+    "forbidden_parts": [
+     ".records",
+     ".ssh"
+    ],
+    "rules": [
+     {
+      "id": "gobuild",
+      "type": "folders",
+      "roots": [
+       "{t}/r",
+       "{t}/p",
+       "{t}/r/.records"
+      ],
+      "patterns": [
+       "go-build*"
+      ],
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "folders_forbidden_protected",
+    "lines": [
+     "DELETE rule=gobuild path={T}/r/go-build1 bytes=4096 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/p/go-build2 guard=forbidden path (protected) machine=m1 v=1",
+     "KEEP rule=gobuild path={T}/r/.records/go-build3 guard=forbidden path (protected) machine=m1 v=1"
+    ],
+    "file_lines": 3,
+    "freed": 4096,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "p",
+     "p/go-build2",
+     "r",
+     "r/.records",
+     "r/.records/go-build3"
+    ]
+   }
+  },
+  {
+   "name": "cache_dry",
+   "enabled": false,
+   "tree": [
+    [
+     "d",
+     "c",
+     30
+    ],
+    [
+     "f",
+     "c/MARK",
+     30,
+     20,
+     "go build cache v1"
+    ],
+    [
+     "d",
+     "c/ab",
+     30
+    ],
+    [
+     "f",
+     "c/ab/old1",
+     30,
+     300
+    ],
+    [
+     "f",
+     "c/ab/old2",
+     30,
+     400
+    ],
+    [
+     "f",
+     "c/ab/new",
+     0.0001,
+     50
+    ],
+    [
+     "d",
+     "c/zz",
+     30
+    ],
+    [
+     "f",
+     "c/zz/old",
+     30,
+     9
+    ],
+    [
+     "d",
+     "elsewhere",
+     30
+    ],
+    [
+     "f",
+     "elsewhere/x",
+     30,
+     5
+    ],
+    [
+     "l",
+     "c/cd",
+     "../elsewhere"
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gocache",
+      "type": "cache_entries",
+      "cache": "{t}/c",
+      "age_minutes": 60,
+      "marker_file": "MARK",
+      "marker_text": "build cache"
+     }
+    ]
+   },
+   "expect": {
+    "name": "cache_dry",
+    "lines": [
+     "KEEP rule=gocache path={T}/c/cd guard=an entry folder that is a link machine=m1 v=1",
+     "WOULD-DELETE rule=gocache path={T}/c bytes=700 guard=pass: live_tools=none before and after entries=2 machine=m1 v=1"
+    ],
+    "file_lines": 2,
+    "freed": 0,
+    "would": 700,
+    "link_skipped": [
+     "{T}/c/cd"
+    ],
+    "errors": [],
+    "left": [
+     "c",
+     "c/MARK",
+     "c/ab",
+     "c/ab/new",
+     "c/ab/old1",
+     "c/ab/old2",
+     "c/cd",
+     "c/zz",
+     "c/zz/old",
+     "elsewhere",
+     "elsewhere/x"
+    ]
+   }
+  },
+  {
+   "name": "cache_real_live_check",
+   "enabled": true,
+   "procs": [
+    [
+     123,
+     "/bin/zsh"
+    ]
+   ],
+   "tree": [
+    [
+     "d",
+     "c",
+     30
+    ],
+    [
+     "f",
+     "c/MARK",
+     30,
+     20,
+     "go build cache v1"
+    ],
+    [
+     "d",
+     "c/ab",
+     30
+    ],
+    [
+     "f",
+     "c/ab/old1",
+     30,
+     300
+    ],
+    [
+     "f",
+     "c/ab/new",
+     0.0001,
+     50
+    ],
+    [
+     "d",
+     "c/0f",
+     30
+    ],
+    [
+     "f",
+     "c/0f/o",
+     30,
+     7
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gocache",
+      "type": "cache_entries",
+      "cache": "{t}/c",
+      "age_minutes": 60,
+      "marker_file": "MARK",
+      "marker_text": "build cache",
+      "no_live_tools": true
+     }
+    ]
+   },
+   "expect": {
+    "name": "cache_real_live_check",
+    "lines": [
+     "DELETE rule=gocache path={T}/c bytes=307 guard=pass: live_tools=none before and after entries=2 machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 307,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "c",
+     "c/0f",
+     "c/MARK",
+     "c/ab",
+     "c/ab/new"
+    ]
+   }
+  },
+  {
+   "name": "cache_live_refused",
+   "enabled": true,
+   "procs": [
+    [
+     77,
+     "/x/pkg.test"
+    ]
+   ],
+   "tree": [
+    [
+     "d",
+     "c",
+     30
+    ],
+    [
+     "d",
+     "c/ab",
+     30
+    ],
+    [
+     "f",
+     "c/ab/old1",
+     30,
+     300
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "gocache",
+      "type": "cache_entries",
+      "cache": "{t}/c",
+      "age_minutes": 60,
+      "no_live_tools": true
+     }
+    ]
+   },
+   "expect": {
+    "name": "cache_live_refused",
+    "lines": [
+     "KEEP rule=gocache path={T}/c guard=live_tools=77:pkg.test machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "c",
+     "c/ab",
+     "c/ab/old1"
+    ]
+   }
+  },
+  {
+   "name": "cache_no_marker_and_link",
+   "enabled": true,
+   "tree": [
+    [
+     "d",
+     "c",
+     30
+    ],
+    [
+     "f",
+     "c/MARK",
+     30,
+     3,
+     "nope"
+    ],
+    [
+     "d",
+     "c/ab",
+     30
+    ],
+    [
+     "f",
+     "c/ab/old1",
+     30,
+     300
+    ],
+    [
+     "d",
+     "real",
+     30
+    ],
+    [
+     "l",
+     "lc",
+     "real"
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "a",
+      "type": "cache_entries",
+      "cache": "{t}/c",
+      "age_minutes": 60,
+      "marker_file": "MARK",
+      "marker_text": "build cache"
+     },
+     {
+      "id": "b",
+      "type": "cache_entries",
+      "cache": "{t}/lc",
+      "age_minutes": 60
+     }
+    ]
+   },
+   "expect": {
+    "name": "cache_no_marker_and_link",
+    "lines": [
+     "KEEP rule=b path={T}/lc guard=a link: {T}/lc machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [
+     "{T}/lc"
+    ],
+    "errors": [],
+    "left": [
+     "c",
+     "c/MARK",
+     "c/ab",
+     "c/ab/old1",
+     "lc",
+     "real"
+    ]
+   }
+  },
+  {
+   "name": "own_files",
+   "enabled": true,
+   "data": "data",
+   "tree": [
+    [
+     "d",
+     "data",
+     30
+    ],
+    [
+     "d",
+     "data/evidence",
+     30
+    ],
+    [
+     "d",
+     "data/evidence/01",
+     30
+    ],
+    [
+     "f",
+     "data/evidence/01/x",
+     30,
+     10
+    ],
+    [
+     "d",
+     "data/evidence/02",
+     30
+    ],
+    [
+     "f",
+     "data/evidence/02/y",
+     0.0001,
+     10
+    ],
+    [
+     "d",
+     "data/evidence/xx",
+     30
+    ],
+    [
+     "f",
+     "data/deletes.log.1",
+     30,
+     100
+    ],
+    [
+     "f",
+     "data/alerts.jsonl.1",
+     0.0001,
+     5
+    ],
+    [
+     "d",
+     "outside",
+     30
+    ],
+    [
+     "l",
+     "data/evidence/03",
+     "../../outside"
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "own",
+      "type": "own_files",
+      "files": [
+       "deletes.log.1",
+       "alerts.jsonl.1",
+       "nothing.1"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "name": "own_files",
+    "lines": [
+     "KEEP rule=own path={T}/data/evidence/03 guard=refused: slot is a link machine=m1 v=1",
+     "DELETE rule=own path={T}/data/evidence/01 bytes=4096 guard=pass: own file, age>7d machine=m1 v=1",
+     "KEEP rule=own path={T}/data/evidence/02 guard=an entry changed 0 min ago machine=m1 v=1",
+     "DELETE rule=own path={T}/data/deletes.log.1 bytes=100 guard=pass: own file, age>7d machine=m1 v=1",
+     "KEEP rule=own path={T}/data/alerts.jsonl.1 guard=changed 0 min ago machine=m1 v=1"
+    ],
+    "file_lines": 5,
+    "freed": 4196,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "data",
+     "data/alerts.jsonl.1",
+     "data/evidence",
+     "data/evidence/02",
+     "data/evidence/02/y",
+     "data/evidence/03",
+     "data/evidence/xx",
+     "outside"
+    ]
+   }
+  },
+  {
+   "name": "own_files_dry",
+   "enabled": false,
+   "data": "data",
+   "tree": [
+    [
+     "d",
+     "data",
+     30
+    ],
+    [
+     "d",
+     "data/evidence",
+     30
+    ],
+    [
+     "d",
+     "data/evidence/01",
+     30
+    ],
+    [
+     "f",
+     "data/evidence/01/x",
+     30,
+     10
+    ],
+    [
+     "f",
+     "data/deletes.log.1",
+     30,
+     100
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "own",
+      "type": "own_files",
+      "files": [
+       "deletes.log.1"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "name": "own_files_dry",
+    "lines": [
+     "WOULD-DELETE rule=own path={T}/data/evidence/01 bytes=4096 guard=pass: own file, age>7d machine=m1 v=1",
+     "WOULD-DELETE rule=own path={T}/data/deletes.log.1 bytes=100 guard=pass: own file, age>7d machine=m1 v=1"
+    ],
+    "file_lines": 2,
+    "freed": 0,
+    "would": 4196,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "data",
+     "data/deletes.log.1",
+     "data/evidence",
+     "data/evidence/01",
+     "data/evidence/01/x"
+    ]
+   }
+  },
+  {
+   "name": "app_folders_closed",
+   "enabled": true,
+   "lsof": "free",
+   "procs": [
+    [
+     5,
+     "/Applications/Other"
+    ]
+   ],
+   "tree": [
+    [
+     "d",
+     "app",
+     30
+    ],
+    [
+     "d",
+     "app/Build",
+     30
+    ],
+    [
+     "d",
+     "app/Build/b1",
+     30
+    ],
+    [
+     "f",
+     "app/Build/b1/f",
+     30,
+     10
+    ],
+    [
+     "d",
+     "app/Build/b2",
+     0.0001
+    ],
+    [
+     "d",
+     "app/DerivedA",
+     30
+    ],
+    [
+     "d",
+     "app/DerivedA/x",
+     30
+    ],
+    [
+     "f",
+     "app/DerivedA/x/f",
+     30,
+     3
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "app",
+      "type": "app_folders",
+      "base": "{t}/app",
+      "app": "AppX",
+      "while_closed": {
+       "dir": "Build",
+       "age_minutes": 60
+      },
+      "any_time": {
+       "dir_pattern": "Derived*",
+       "age_minutes": 60
+      },
+      "command": [
+       "/bin/echo",
+       "clean me",
+       "$HOME;x"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "name": "app_folders_closed",
+    "lines": [
+     "DELETE rule=app path={T}/app/Build/b1 bytes=4096 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "DELETE rule=app path={T}/app/DerivedA/x bytes=4096 guard=pass: age>60min lsof=empty machine=m1 v=1",
+     "RAN rule=app path=\"/bin/echo 'clean me' '$HOME;x'\" guard=rc=0 machine=m1 v=1",
+     "KEEP rule=app path={T}/app/Build guard=young: 1 entries changed within 60 min machine=m1 v=1"
+    ],
+    "file_lines": 4,
+    "freed": 8192,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "app",
+     "app/Build",
+     "app/Build/b2",
+     "app/DerivedA"
+    ]
+   }
+  },
+  {
+   "name": "app_folders_open_dry",
+   "enabled": false,
+   "procs": [
+    [
+     5,
+     "/Applications/AppX"
+    ]
+   ],
+   "tree": [
+    [
+     "d",
+     "app",
+     30
+    ],
+    [
+     "d",
+     "app/Build",
+     30
+    ],
+    [
+     "d",
+     "app/Build/b1",
+     30
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "app",
+      "type": "app_folders",
+      "base": "{t}/app",
+      "app": "AppX",
+      "while_closed": {
+       "dir": "Build",
+       "age_minutes": 60
+      },
+      "command": [
+       "/bin/echo",
+       "x"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "name": "app_folders_open_dry",
+    "lines": [
+     "KEEP rule=app path={T}/app/Build guard=AppX is running: left alone machine=m1 v=1",
+     "WOULD-RUN rule=app path=\"/bin/echo x\" guard=the app's own command machine=m1 v=1"
+    ],
+    "file_lines": 2,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "app",
+     "app/Build",
+     "app/Build/b1"
+    ]
+   }
+  },
+  {
+   "name": "app_folders_ps_failed",
+   "enabled": true,
+   "procs": null,
+   "tree": [
+    [
+     "d",
+     "app",
+     30
+    ],
+    [
+     "d",
+     "app/Build",
+     30
+    ],
+    [
+     "d",
+     "app/Build/b1",
+     30
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "app",
+      "type": "app_folders",
+      "base": "{t}/app",
+      "app": "AppX",
+      "while_closed": {
+       "dir": "Build",
+       "age_minutes": 60
+      }
+     }
+    ]
+   },
+   "expect": {
+    "name": "app_folders_ps_failed",
+    "lines": [
+     "KEEP rule=app path={T}/app/Build guard=ps failed: AppX may be running; left alone machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "app",
+     "app/Build",
+     "app/Build/b1"
+    ]
+   }
+  },
+  {
+   "name": "command_per_dir",
+   "enabled": true,
+   "tree": [
+    [
+     "d",
+     "d1",
+     30
+    ],
+    [
+     "d",
+     "d2",
+     30
+    ],
+    [
+     "d",
+     "real",
+     30
+    ],
+    [
+     "l",
+     "d3",
+     "real"
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "prune",
+      "type": "command_per_dir",
+      "dirs": [
+       "{t}/d1",
+       "{t}/d2",
+       "{t}/d3",
+       "{t}/nope"
+      ],
+      "argv": [
+       "/bin/sh",
+       "-c",
+       "case \"$1\" in *d2) echo \"lock held (t $LOCK_T s)\"; exit 2;; esac; echo one; echo \"pruned $1\"",
+       "sh",
+       "{dir}"
+      ],
+      "env": {
+       "LOCK_T": "10"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "name": "command_per_dir",
+    "lines": [
+     "RAN rule=prune path={T}/d1 guard=/bin/sh: pruned {T}/d1 machine=m1 v=1",
+     "KEEP rule=prune path={T}/d2 guard=skipped, in use or failed (rc=2): lock held (t 10 s) machine=m1 v=1",
+     "KEEP rule=prune path={T}/d3 guard=a link: {T}/d3 machine=m1 v=1"
+    ],
+    "file_lines": 3,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [
+     "{T}/d3"
+    ],
+    "errors": [],
+    "left": [
+     "d1",
+     "d2",
+     "d3",
+     "real"
+    ]
+   }
+  },
+  {
+   "name": "command_per_dir_dry",
+   "enabled": false,
+   "tree": [
+    [
+     "d",
+     "d 1",
+     30
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "prune",
+      "type": "command_per_dir",
+      "dirs": [
+       "{t}/d 1"
+      ],
+      "argv": [
+       "sh",
+       "-c",
+       "echo $0",
+       "{dir}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "name": "command_per_dir_dry",
+    "lines": [
+     "WOULD-RUN rule=prune path=\"{T}/d 1\" guard=sh -c 'echo $0' '{T}/d 1' (the tool's own lock) machine=m1 v=1"
+    ],
+    "file_lines": 1,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [],
+    "left": [
+     "d 1"
+    ]
+   }
+  },
+  {
+   "name": "failures_and_notes",
+   "enabled": true,
+   "tree": [
+    [
+     "d",
+     "r",
+     30
+    ]
+   ],
+   "cfg": {
+    "rules": [
+     {
+      "id": "n1",
+      "type": "note",
+      "path": "/some where",
+      "note": "hand cleanup monthly"
+     },
+     {
+      "id": "t1",
+      "type": "trim"
+     },
+     {
+      "id": "bad1",
+      "type": "folders",
+      "patterns": [
+       "*"
+      ],
+      "age_minutes": 5
+     },
+     {
+      "id": "bad2",
+      "type": "no_such_type"
+     },
+     {
+      "type": "folders"
+     },
+     {
+      "id": "bad3",
+      "type": "cache_entries",
+      "cache": "{t}/missing",
+      "age_minutes": 5
+     },
+     {
+      "id": "n2",
+      "type": "note"
+     }
+    ]
+   },
+   "expect": {
+    "name": "failures_and_notes",
+    "lines": [
+     "NOTE rule=n1 path=\"/some where\" guard=hand cleanup monthly machine=m1 v=1",
+     "KEEP rule=bad1 path=- guard=rule failed: KeyError: 'roots' machine=m1 v=1",
+     "KEEP rule=bad2 path=- guard=rule failed: AttributeError: 'Run' object has no attribute 'no_such_type' machine=m1 v=1",
+     "KEEP rule=? path=- guard=rule failed: KeyError: 'roots' machine=m1 v=1",
+     "NOTE rule=n2 path=- guard= machine=m1 v=1"
+    ],
+    "file_lines": 5,
+    "freed": 0,
+    "would": 0,
+    "link_skipped": [],
+    "errors": [
+     [
+      "bad1",
+      "KeyError: 'roots'"
+     ],
+     [
+      "bad2",
+      "AttributeError: 'Run' object has no attribute 'no_such_type'"
+     ],
+     [
+      "?",
+      "KeyError: 'roots'"
+     ]
+    ],
+    "left": [
+     "r"
+    ]
+   }
+  },
+  {
+   "name": "cleanup_list",
+   "kind": "cleanup",
+   "tree": [
+    [
+     "d",
+     "s",
+     30
+    ],
+    [
+     "d",
+     "s/a",
+     30
+    ],
+    [
+     "d",
+     "s/a/old1",
+     30
+    ],
+    [
+     "f",
+     "s/a/old1/f",
+     30,
+     3
+    ],
+    [
+     "d",
+     "s/a/new1",
+     30
+    ],
+    [
+     "f",
+     "s/a/new1/f",
+     0.0001,
+     3
+    ],
+    [
+     "d",
+     "s/a/skip-me",
+     30
+    ],
+    [
+     "d",
+     "s/a/.ssh",
+     30
+    ],
+    [
+     "f",
+     "s/a/file1",
+     30,
+     1
+    ],
+    [
+     "d",
+     "s/b",
+     30
+    ],
+    [
+     "d",
+     "s/b/old2",
+     30
+    ],
+    [
+     "d",
+     "elsewhere",
+     30
+    ],
+    [
+     "l",
+     "s/a/linked",
+     "../../elsewhere"
+    ],
+    [
+     "d",
+     "p1",
+     30
+    ],
+    [
+     "d",
+     "p 2",
+     30
+    ],
+    [
+     "d",
+     "ldir",
+     30
+    ],
+    [
+     "l",
+     "plink",
+     "ldir"
+    ]
+   ],
+   "cfg": {
+    "cleanup": [
+     {
+      "id": "stale",
+      "type": "stale_children",
+      "root": "{t}/s",
+      "parent_patterns": [
+       "?"
+      ],
+      "skip": [
+       "skip-*"
+      ],
+      "age_minutes": 60
+     },
+     {
+      "id": "stale2",
+      "type": "stale_children",
+      "root": "{t}/s/a",
+      "patterns": [
+       "*1"
+      ],
+      "dirs_only": true,
+      "age_minutes": 60,
+      "why": "old scratch"
+     },
+     {
+      "id": "paths",
+      "type": "paths",
+      "paths": [
+       "{t}/p1",
+       "{t}/p 2",
+       "{t}/plink",
+       "{t}/none"
+      ]
+     },
+     {
+      "id": "unknown",
+      "type": "other"
+     }
+    ]
+   },
+   "expect": {
+    "name": "cleanup_list",
+    "items": [
+     {
+      "rule": "stale",
+      "path": "{T}/s/a/file1",
+      "why": "untouched 60 min",
+      "bytes": null,
+      "command": "rm -rf {T}/s/a/file1"
+     },
+     {
+      "rule": "stale",
+      "path": "{T}/s/a/old1",
+      "why": "untouched 60 min",
+      "bytes": null,
+      "command": "rm -rf {T}/s/a/old1"
+     },
+     {
+      "rule": "stale",
+      "path": "{T}/s/b/old2",
+      "why": "untouched 60 min",
+      "bytes": null,
+      "command": "rm -rf {T}/s/b/old2"
+     },
+     {
+      "rule": "stale2",
+      "path": "{T}/s/a/old1",
+      "why": "old scratch",
+      "bytes": null,
+      "command": "rm -rf {T}/s/a/old1"
+     },
+     {
+      "rule": "paths",
+      "path": "{T}/p1",
+      "why": "listed path",
+      "bytes": null,
+      "command": "rm -rf {T}/p1"
+     },
+     {
+      "rule": "paths",
+      "path": "{T}/p 2",
+      "why": "listed path",
+      "bytes": null,
+      "command": "rm -rf '{T}/p 2'"
+     },
+     {
+      "rule": "paths",
+      "path": "{T}/plink",
+      "verb": "KEEP",
+      "why": "a link: {T}/plink",
+      "bytes": null,
+      "command": null,
+      "link": true
+     }
+    ],
+    "left": [
+     "elsewhere",
+     "ldir",
+     "p 2",
+     "p1",
+     "plink",
+     "s",
+     "s/a",
+     "s/a/.ssh",
+     "s/a/file1",
+     "s/a/linked",
+     "s/a/new1",
+     "s/a/new1/f",
+     "s/a/old1",
+     "s/a/old1/f",
+     "s/a/skip-me",
+     "s/b",
+     "s/b/old2"
+    ]
+   }
+  }
+ ]
+}

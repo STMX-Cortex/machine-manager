@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ported direct-call Python tests for notify, the adapters, metrics, monitoring, fleet, install and Tailscale
+# (work group T5). Tests only.
+[package]
+name = "mm-tests-ext"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+regex = { workspace = true }
+mm-base = { workspace = true }
+mm-alerts = { workspace = true }
+mm-read = { workspace = true }
+mm-storage = { workspace = true }
+mm-decide = { workspace = true }
+mm-export = { workspace = true }
+mm-adapters = { workspace = true }
+mm-notify = { workspace = true }
+mm = { workspace = true }

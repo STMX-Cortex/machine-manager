@@ -1,0 +1,271 @@
+{
+ "fake": "#!/bin/sh\nD=\"$(dirname \"$0\")\"\necho \"$@\" >> \"$D/calls\"\n[ \"$1\" = \"--user\" ] && shift\ncase \"$1\" in\n  print) exit \"$(cat \"$D/print_rc\")\";;\n  is-active) exit \"$(cat \"$D/active_rc\")\";;\n  bootstrap) n=\"$(cat \"$D/boot_n\")\"; echo $((n - 1)) > \"$D/boot_n\"; [ \"$n\" -le 0 ] && exit 0; exit 5;;\n  *) exit \"$(cat \"$D/rc\")\";;\nesac\n",
+ "cases": [
+  {
+   "name": "labels_default",
+   "fn": "labels",
+   "profile": {
+    "service": {}
+   },
+   "expect": {
+    "result": [
+     "com.example.machine-manager",
+     "com.example.machine-manager-watchdog"
+    ],
+    "calls": ""
+   }
+  },
+  {
+   "name": "labels_empty",
+   "fn": "labels",
+   "profile": {
+    "service": {
+     "label_prefix": ""
+    }
+   },
+   "expect": {
+    "result": [
+     "com.example.machine-manager",
+     "com.example.machine-manager-watchdog"
+    ],
+    "calls": ""
+   }
+  },
+  {
+   "name": "labels_set",
+   "fn": "labels",
+   "profile": {
+    "service": {
+     "label_prefix": "org.x.mm"
+    }
+   },
+   "expect": {
+    "result": [
+     "org.x.mm",
+     "org.x.mm-watchdog"
+    ],
+    "calls": ""
+   }
+  },
+  {
+   "name": "labels_none",
+   "fn": "labels",
+   "profile": {
+    "service": {
+     "label_prefix": null
+    }
+   },
+   "expect": {
+    "result": [
+     "com.example.machine-manager",
+     "com.example.machine-manager-watchdog"
+    ],
+    "calls": ""
+   }
+  },
+  {
+   "name": "labels_no_service",
+   "fn": "labels",
+   "profile": {},
+   "expect": {
+    "error": [
+     "KeyError",
+     "'service'"
+    ],
+    "calls": ""
+   }
+  },
+  {
+   "name": "loaded_yes",
+   "fn": "is_loaded",
+   "service": "launchd",
+   "print_rc": 0,
+   "expect": {
+    "result": true,
+    "calls": "print gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "loaded_no",
+   "fn": "is_loaded",
+   "service": "launchd",
+   "print_rc": 113,
+   "expect": {
+    "result": false,
+    "calls": "print gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "unload_launchd",
+   "fn": "unload",
+   "service": "launchd",
+   "rc": 3,
+   "expect": {
+    "result": 3,
+    "calls": "bootout gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "kickstart_launchd",
+   "fn": "kickstart",
+   "service": "launchd",
+   "rc": 0,
+   "expect": {
+    "result": 0,
+    "calls": "kickstart -k gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "boot_first",
+   "fn": "bootstrap",
+   "service": "launchd",
+   "boot_n": 0,
+   "expect": {
+    "result": 0,
+    "calls": "bootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\n"
+   }
+  },
+  {
+   "name": "boot_third",
+   "fn": "bootstrap",
+   "service": "launchd",
+   "boot_n": 2,
+   "expect": {
+    "result": 0,
+    "calls": "bootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\n"
+   }
+  },
+  {
+   "name": "boot_never_loaded",
+   "fn": "bootstrap",
+   "service": "launchd",
+   "boot_n": 99,
+   "print_rc": 0,
+   "expect": {
+    "result": 0,
+    "calls": "bootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nprint gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "boot_never",
+   "fn": "bootstrap",
+   "service": "launchd",
+   "boot_n": 99,
+   "print_rc": 113,
+   "expect": {
+    "result": 5,
+    "calls": "bootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nbootstrap gui/{UID} {T}/Library/LaunchAgents/sup.plist\nprint gui/{UID}/sup\n"
+   }
+  },
+  {
+   "name": "sd_unload_ok",
+   "fn": "unload",
+   "service": "systemd",
+   "rc": 0,
+   "files": [
+    "sup.service"
+   ],
+   "expect": {
+    "result": 0,
+    "calls": "--user disable --now sup.service\n"
+   }
+  },
+  {
+   "name": "sd_unload_owned_fails",
+   "fn": "unload",
+   "service": "systemd",
+   "rc": 1,
+   "files": [
+    "sup.service"
+   ],
+   "expect": {
+    "error": [
+     "MMError",
+     "E_STOP systemd could not stop sup (rc=1); fix: check systemctl --user status; unit files were kept"
+    ],
+    "calls": "--user disable --now sup.service\n"
+   }
+  },
+  {
+   "name": "sd_unload_foreign_fails",
+   "fn": "unload",
+   "service": "systemd",
+   "rc": 5,
+   "active_rc": 3,
+   "expect": {
+    "result": 0,
+    "calls": "--user disable --now sup.service\n--user is-active --quiet sup.service\n"
+   }
+  },
+  {
+   "name": "sd_unload_foreign_active",
+   "fn": "unload",
+   "service": "systemd",
+   "rc": 5,
+   "active_rc": 0,
+   "expect": {
+    "error": [
+     "MMError",
+     "E_STOP systemd could not stop sup (rc=5); fix: check systemctl --user status; unit files were kept"
+    ],
+    "calls": "--user disable --now sup.service\n--user is-active --quiet sup.service\n"
+   }
+  },
+  {
+   "name": "sd_unload_timer",
+   "fn": "unload",
+   "service": "systemd",
+   "rc": 0,
+   "files": [
+    "sup.timer"
+   ],
+   "expect": {
+    "result": 0,
+    "calls": "--user disable --now sup.timer\n--user stop sup.service\n"
+   }
+  },
+  {
+   "name": "sd_loaded",
+   "fn": "is_loaded",
+   "service": "systemd",
+   "active_rc": 0,
+   "expect": {
+    "result": true,
+    "calls": "--user is-active --quiet sup.service\n"
+   }
+  },
+  {
+   "name": "sd_kickstart",
+   "fn": "kickstart",
+   "service": "systemd",
+   "rc": 0,
+   "expect": {
+    "result": 0,
+    "calls": "--user restart sup.service\n"
+   }
+  },
+  {
+   "name": "sd_bootstrap",
+   "fn": "bootstrap",
+   "service": "systemd",
+   "rc": 4,
+   "expect": {
+    "result": 4,
+    "calls": "--user enable --now sup.service\n"
+   }
+  },
+  {
+   "name": "launchctl_on_systemd",
+   "fn": "launchctl",
+   "service": "systemd",
+   "rc": 0,
+   "expect": {
+    "result": [
+     null,
+     ""
+    ],
+    "calls": ""
+   }
+  }
+ ]
+}

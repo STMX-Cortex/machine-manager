@@ -1,0 +1,15 @@
+{
+ "case": "only-protected",
+ "expected": {
+  "detail": "fixture detail of protected",
+  "reason": "protected"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "protected": "fixture detail of protected"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

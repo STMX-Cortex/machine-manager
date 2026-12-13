@@ -63,13 +63,13 @@ or the central user's existing SSH agent. Do not copy private keys into the repo
 First inspect the plan; this command does not connect or write any files and needs no machine profile:
 
 ```sh
-python3 -I bin/mm tailscale --peer worker.example.ts.net --user worker --dry-run --json
+bin/mm tailscale --peer worker.example.ts.net --user worker --dry-run --json
 ```
 
 Then run it in the foreground:
 
 ```sh
-python3 -I bin/mm tailscale --peer worker.example.ts.net --user worker
+bin/mm tailscale --peer worker.example.ts.net --user worker
 ```
 
 The default is `127.0.0.1:19877` on the central machine to `127.0.0.1:9877` on the peer, using `/usr/bin/ssh` on
@@ -127,7 +127,7 @@ Copy one reviewed template **per peer** outside the checkout:
   installed into `~/Library/LaunchAgents/` with a matching unique filename and Label.
 
 Replace **all** `/ABS/...`, `PEER`, `TAILNET`, and `SSH_USER` placeholders. Assign a distinct local port and log
-paths per peer. Use a durable install path and the intended Python 3.11+ executable. Follow the systemd argv
+paths per peer. Use a durable install path and the built `bin/mm` binary. Follow the systemd argv
 escaping and XML escaping rules in MONITORING.md. Create the private log directory first. Validate copied units
 with `systemd-analyze --user verify` or copied plists with `plutil -lint`. Then, with owner installation authority,
 enable/start only these new user units or bootstrap only these new agents. Tunnels retry every 15 seconds after
@@ -155,7 +155,7 @@ Open `http://127.0.0.1:13000` and sign in with the configured Grafana account. T
 grant viewer-to-central access; that requires your own reviewed policy. Keep Grafana authentication enabled.
 Do not expose monitoring ports publicly or enable Funnel as part of this setup.
 
-Run `python3 -I tests/run_tests.py tailscale monitoring fleet` plus the full suite and vectors before release.
+Run `cd rust && cargo test --locked --workspace` plus the full suite and vectors before release.
 Fixture tests cover argument boundaries, loopback forwarding, dry-run isolation and native SSH option parsing;
 they do not prove Tailscale connectivity. On real Linux/Mac/cloud hosts, verify Tailscale access policy permits
 only intended peers, host-key mismatch/missing keys fail closed, HTTP health and source identity/freshness, distinct

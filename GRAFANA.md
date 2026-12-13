@@ -40,7 +40,7 @@ keep `instance` as producer identity; alert instances also retain producer label
 ## Provision Grafana on Linux or macOS
 
 Install an official Grafana OSS release for the OS/architecture and verify its published checksum/signature.
-The disposable provisioning check uses Grafana 13.3.0. Grafana and Prometheus are external dependencies, not Python
+The disposable provisioning check uses Grafana 13.3.0. Grafana and Prometheus are external dependencies, not machine-manager
 packages or components of the supervisor. For a native install, use Grafana's release instructions and the matching
 `--homepath` containing its public assets/defaults. Container loopback addresses refer to the container: the native
 same-host configuration below assumes both programs share a network namespace.
@@ -154,8 +154,8 @@ before calling alert delivery ready. Never wire a notification receiver to machi
 ## Validation and rollback
 
 ```sh
-python3 -u -I tests/run_tests.py
-python3 -I tests/run_vectors.py
+cd rust && cargo test --locked --workspace
+cd rust && cargo test --locked -p mm-conformance --test vectors
 promtool check config monitoring/prometheus.yml
 promtool test rules monitoring/tests/alerts.test.yml
 python3 -I tests/check_prometheus.py --prometheus /path/to/prometheus --promtool /path/to/promtool
@@ -166,7 +166,7 @@ filesystem size (main and per filesystem), stale storage snapshots and separate 
 Prometheus fixture executes every dashboard query and loads/evaluates real rules, in isolated temporary data. These
 prove query/rule behavior, not production integrations. The separate optional Grafana check described in
 `tests/check_grafana.py --help` provisions a disposable container and verifies the API-visible
-dashboards/datasource; Docker is not required for normal Python tests or native use. For that optional check, use
+dashboards/datasource; Docker is not required for normal Rust tests or native use. For that optional check, use
 the same pinned official image as CI:
 
 ```sh

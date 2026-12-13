@@ -1,0 +1,38 @@
+[package]
+name = "mm-tests-core"
+description = "Ported direct-call tests of the Python reference: decisions, core, alerts and schedule (tests only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# R7 R2-12: test-only; forwards the log-open probe to mm-base for the dedicated target below
+r7-log-open-probe = ["mm-base/r7-log-open-probe"]
+
+[dependencies]
+mm = { workspace = true }
+
+[dev-dependencies]
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-alerts = { workspace = true }
+serde_json = { workspace = true }
+regex = { workspace = true }
+mm-tests-parity = { path = "../mm-tests-parity" }
+mm-tests-jobs = { path = "../mm-tests-jobs" }
+
+# Exercise the real CLI with a private data folder and fake service managers.
+[[bin]]
+name = "mm-r6-core-fixture"
+path = "../mm-tests-parity/src/bin/mm_t6_mm.rs"
+test = false
+
+# R7 R2-12: the log-open flag target; built and run only by the dedicated job (`--features r7-log-open-probe`)
+[[test]]
+name = "r7_log_open_flags"
+path = "tests/r7_log_open_flags.rs"
+required-features = ["r7-log-open-probe"]

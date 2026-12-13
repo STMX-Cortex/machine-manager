@@ -1,0 +1,17 @@
+{
+ "case": "walk-unknown-before-holds",
+ "expected": {
+  "detail": "protect globs and forbidden_parts not checked",
+  "reason": "walk_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "held": "held by /opt",
+   "holds_unreadable": "holds file x missing",
+   "walk_unknown": "protect globs and forbidden_parts not checked"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

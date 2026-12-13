@@ -3,7 +3,7 @@
 `mm metrics` renders cached readings as Prometheus text exposition (version 0.0.4) on stdout:
 
 ```sh
-python3 -I bin/mm metrics --profile profiles/example.toml --data /path/to/data
+bin/mm metrics --profile profiles/example.toml --data /path/to/data
 ```
 
 Use the profile and data folder for the machine to monitor. The command reads `status.json`, `resources.json`,

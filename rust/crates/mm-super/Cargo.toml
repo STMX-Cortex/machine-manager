@@ -1,0 +1,25 @@
+[package]
+name = "mm-super"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "machine-manager supervisor loop and watchdog check (core/mmsuper.py, core/mmwatch.py)"
+
+[lints]
+workspace = true
+
+[dependencies]
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-alerts = { workspace = true }
+mm-sys = { workspace = true }
+mm-read = { workspace = true }
+mm-plat = { workspace = true }
+mm-jobs = { workspace = true }
+mm-adapters = { workspace = true }
+serde_json = { workspace = true }
+regex = { workspace = true }
+rustix = { workspace = true }
+sha2 = { workspace = true }
+signal-hook = { workspace = true }

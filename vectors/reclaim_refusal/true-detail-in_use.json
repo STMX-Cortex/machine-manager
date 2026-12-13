@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-in_use",
+ "expected": {
+  "detail": "",
+  "reason": "in_use"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

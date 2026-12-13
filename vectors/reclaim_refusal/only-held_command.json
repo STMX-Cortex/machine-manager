@@ -1,0 +1,15 @@
+{
+ "case": "only-held_command",
+ "expected": {
+  "detail": "fixture detail of held_command",
+  "reason": "held_command"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "held_command": "fixture detail of held_command"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

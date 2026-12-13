@@ -1,0 +1,23 @@
+{
+ "case": "locked-before-dirty-and-superseded",
+ "expected": {
+  "immediate": false,
+  "state": "LOCKED",
+  "why": "git marks it locked"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": false,
+   "locked": true,
+   "newest_mtime": 1797408000.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 24.0,
+   "superseded": true
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

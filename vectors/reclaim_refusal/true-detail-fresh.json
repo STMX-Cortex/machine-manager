@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-fresh",
+ "expected": {
+  "detail": "",
+  "reason": "fresh"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "fresh": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,26 @@
+{
+ "case": "first-of-rest-walk_unknown",
+ "expected": {
+  "detail": "first walk_unknown",
+  "reason": "walk_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": "later dirty",
+   "fresh": "later fresh",
+   "held": "later held",
+   "held_command": "later held_command",
+   "holds_unreadable": "later holds_unreadable",
+   "in_use": "later in_use",
+   "in_use_unknown": "later in_use_unknown",
+   "locked": "later locked",
+   "pinned": "later pinned",
+   "queue_busy": "later queue_busy",
+   "unmerged": "later unmerged",
+   "walk_unknown": "first walk_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,23 @@
+{
+ "case": "age-tie-0-05",
+ "expected": {
+  "immediate": false,
+  "state": "FRESH",
+  "why": "touched 0.1 h ago (limit 1 h)"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": 1799999820.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 1,
+   "superseded": false
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

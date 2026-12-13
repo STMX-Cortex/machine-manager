@@ -1,0 +1,15 @@
+{
+ "case": "only-unmerged",
+ "expected": {
+  "detail": "fixture detail of unmerged",
+  "reason": "unmerged"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "unmerged": "fixture detail of unmerged"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

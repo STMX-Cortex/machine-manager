@@ -6,11 +6,14 @@ useDefault = true
 [[allowlists]]
 description = "fake secrets planted by the masking tests"
 paths = [
-  '''^tests/test_core\.py$''',
-  '''^tests/test_cli\.py$''',
-  '''^tests/gen_vectors\.py$''',
   '''^vectors/mask/''',
-  '''^tests/test_sandbox_holds_review6\.py$''',
-  '''^tests/test_sandbox_holds_review7\.py$''',
-  '''__pycache__/''',
+  '''^rust/crates/mm-base/tests/data/cases\.json$''',
+  '''^rust/crates/mm-base/src/text\.rs$''',
+  '''^rust/crates/mm-base/src/settings_schema\.rs$''',
+  '''^rust/crates/mm/tests/cli\.rs$''',
+  '''^rust/crates/mm-super/tests/supervisor\.rs$''',
+  '''^rust/crates/mm-tests-core/tests/test_core\.rs$''',
+  '''^rust/crates/mm-tests-jobs/tests/supervisor\.rs$''',
+  '''^rust/crates/mm-tests-jobs/tests/sandbox_holds_review6\.rs$''',
+  '''^rust/target/''',
 ]

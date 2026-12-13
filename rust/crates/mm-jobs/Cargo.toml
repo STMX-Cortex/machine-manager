@@ -1,0 +1,23 @@
+[package]
+name = "mm-jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "machine-manager jobs that change the machine: recovery, deletes, drills, cache trim, systemd (core/mmrecover.py, core/mmdelete.py, core/mmdrill.py, bin/cachetrim.py, core/mmsystemd.py)"
+
+[lints]
+workspace = true
+
+[dependencies]
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-plat = { workspace = true }
+mm-read = { workspace = true }
+mm-sys = { workspace = true }
+serde_json = { workspace = true }
+regex = { workspace = true }
+rustix = { workspace = true }
+getrandom = { workspace = true }
+rustls = { workspace = true }
+rustls-native-certs = { workspace = true }

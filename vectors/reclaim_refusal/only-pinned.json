@@ -1,0 +1,15 @@
+{
+ "case": "only-pinned",
+ "expected": {
+  "detail": "fixture detail of pinned",
+  "reason": "pinned"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "pinned": "fixture detail of pinned"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

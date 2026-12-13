@@ -39,6 +39,11 @@
   "hook.remind_waiter_minutes",
   "hook.subagent_model_replies",
   "hook.subagent_model_scan_mb",
+  "hygiene.apply_enabled",
+  "hygiene.lsof_timeout_s",
+  "hygiene.scheduled",
+  "hygiene.walk_limit_s",
+  "hygiene.walk_max_files",
   "launch_gate.enabled",
   "launch_gate.max_minutes",
   "linux.psi_critical_pct",
@@ -309,6 +314,27 @@
    "type": "number",
    "minimum": 1,
    "maximum": 1024
+  },
+  "hygiene.apply_enabled": {
+   "type": "boolean"
+  },
+  "hygiene.lsof_timeout_s": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 120
+  },
+  "hygiene.scheduled": {
+   "type": "boolean"
+  },
+  "hygiene.walk_limit_s": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 600
+  },
+  "hygiene.walk_max_files": {
+   "type": "number",
+   "minimum": 1000,
+   "maximum": 10000000
   },
   "launch_gate.enabled": {
    "type": "boolean"

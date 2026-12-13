@@ -1,0 +1,19 @@
+{
+ "case": "first-of-rest-fresh",
+ "expected": {
+  "detail": "first fresh",
+  "reason": "fresh"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "fresh": "first fresh",
+   "held_command": "later held_command",
+   "in_use": "later in_use",
+   "in_use_unknown": "later in_use_unknown",
+   "queue_busy": "later queue_busy"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

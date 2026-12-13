@@ -1,0 +1,10 @@
+{
+ "case": "empty",
+ "expected": null,
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {}
+ },
+ "settings": "base",
+ "settings_over": {}
+}

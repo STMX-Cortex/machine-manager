@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-locked",
+ "expected": {
+  "detail": "",
+  "reason": "locked"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "locked": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}
