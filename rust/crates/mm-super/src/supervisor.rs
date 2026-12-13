@@ -89,6 +89,15 @@ impl std::fmt::Debug for Options {
     }
 }
 
+/// Result of one tick's `[user_yield]` step inside [`Supervisor::tick`].
+struct UserYieldStep {
+    cap: Option<i64>,
+    why: Option<String>,
+    deferred_state: Option<Obj>,
+    clear_alert: bool,
+    had_held: bool,
+}
+
 /// The supervisor's tick cache (Python `self.cache`).
 #[derive(Debug, Default)]
 pub struct Cache {
@@ -114,6 +123,8 @@ pub struct Cache {
     pub sizes: Option<Value>,
     pub github: Option<Value>,
     pub deletes: Option<Value>,
+    /// Cached `[user_yield]` probe result (refreshed on `schedule.ps_s` when `user_yield.enabled` is true).
+    pub user_yield_probe: Option<crate::user_yield::ProbeFacts>,
 }
 
 /// The supervisor.
@@ -174,6 +185,32 @@ pub struct Supervisor {
     pub ready_last: Option<Value>,
     /// This tick's ready_work part for status.json.
     ready_status: Option<Value>,
+    /// This tick's user_yield object for status.json.
+    user_yield_status: Value,
+    /// True once user_yield has run enabled (to write the IDLE banner once when toggled off; R2-11 N7).
+    user_yield_was_enabled: bool,
+    /// Last banner line written for user_yield.
+    user_yield_banner_last: Option<String>,
+    /// Last banner state written for user_yield.
+    user_yield_banner_state: Option<String>,
+    /// Last banner write timestamp (epoch s; R2-11 N7 60 s cadence).
+    user_yield_banner_at: Option<f64>,
+    /// Last banner error log timestamp (epoch s; R2-11 N7 600 s throttle).
+    user_yield_banner_err_at: Option<f64>,
+    /// Last failed banner write try (epoch s; at most one try per 60 s after a failure). None after a success.
+    user_yield_banner_fail_at: Option<f64>,
+    /// True once a disabled tick has run since the start (for the IDLE line on the first disabled tick).
+    user_yield_disabled_seen: bool,
+    /// True while the IDLE line is still to be written on disabled ticks (retried at most once per 60 s).
+    user_yield_idle_pending: bool,
+    /// The `[capacity]` settings of the last loaded tick (None = `capacity.enabled` false; U2 only reports).
+    capacity_cfg: Option<mm_decide::CapacityConfig>,
+    /// True once an unusable capacity host name was logged (one errors.log line per start).
+    capacity_host_warned: bool,
+    /// The `[transport]` settings of the last loaded tick (None = `transport.enabled` false: no probe, no key).
+    transport_cfg: Option<mm_decide::TransportConfig>,
+    /// Each configured peer with its in-memory link state (a restart starts every peer at UNKNOWN).
+    transport_peers: Vec<(mm_decide::TransportPeer, mm_decide::PeerState)>,
     /// Test seams (the Python attributes the tests replace); the default is the real behaviour.
     #[doc(hidden)]
     pub seams: Seams,
@@ -201,6 +238,16 @@ pub type SlotDecideFn = Box<
     dyn FnMut(Option<&Obj>, &SlotInput, &Settings) -> Result<mm_decide::SlotDecision, MmError>
         + Send,
 >;
+
+/// `[user_yield]` probe replaced by a test (called only when `user_yield.enabled` is true).
+#[doc(hidden)]
+pub type UserYieldProbeFn = Box<dyn FnMut() -> crate::user_yield::ProbeFacts + Send>;
+
+/// `[transport]` probe round replaced by a test: (addresses, connect time limit) -> one (ok, elapsed ms) per
+/// address, in order. Called only when `transport.enabled` is true, at most once per `transport.probe_s`.
+#[doc(hidden)]
+pub type TransportProbeFn =
+    Box<dyn FnMut(&[std::net::SocketAddr], std::time::Duration) -> Vec<(bool, u64)> + Send>;
 
 /// The legacy `[ci]` pool's worker (Python `sup.gh`).
 #[doc(hidden)]
@@ -234,6 +281,11 @@ pub struct Seams {
     pub fail_write: Option<FailWriteFn>,
     /// Runs right after `mmready.scan` opened the folder (the Python test patches `os.open` to swap it then).
     pub ready_open: Option<ReadyOpenFn>,
+    /// Replaces `[user_yield]` hardware/command probing (called only when `user_yield.enabled` is true).
+    pub user_yield_probe: Option<UserYieldProbeFn>,
+    /// Replaces the `[transport]` probe round `mm_read::transport_probe` (called only when `transport.enabled` is
+    /// true). No test needs a real network.
+    pub transport_probe: Option<TransportProbeFn>,
 }
 
 impl std::fmt::Debug for Seams {
@@ -246,6 +298,8 @@ impl std::fmt::Debug for Seams {
             .field("slot_decide", &self.slot_decide.is_some())
             .field("fail_write", &self.fail_write.is_some())
             .field("ready_open", &self.ready_open.is_some())
+            .field("user_yield_probe", &self.user_yield_probe.is_some())
+            .field("transport_probe", &self.transport_probe.is_some())
             .finish()
     }
 }
@@ -606,6 +660,19 @@ impl Supervisor {
             ready_saved: None,
             ready_last: None,
             ready_status: None,
+            user_yield_status: mm_decide::user_yield_off_status(),
+            user_yield_was_enabled: false,
+            user_yield_banner_last: None,
+            user_yield_banner_state: None,
+            user_yield_banner_at: None,
+            user_yield_banner_err_at: None,
+            user_yield_banner_fail_at: None,
+            user_yield_disabled_seen: false,
+            user_yield_idle_pending: false,
+            capacity_cfg: None,
+            capacity_host_warned: false,
+            transport_cfg: None,
+            transport_peers: Vec::new(),
             seams: Seams::default(),
         };
         if let Some((bad, now)) = ctl_bad {
@@ -1095,6 +1162,27 @@ impl Supervisor {
         };
         let mut store = store_with(s.clone(), &self.mid, &self.clock)?;
         store.begin();
+        // [capacity] (U2): report only. A setting that cannot be read means no capacity key; a host key that does
+        // not match the pattern omits it too (one errors.log line per start).
+        self.capacity_cfg = mm_decide::CapacityConfig::from_settings(&s).ok().flatten();
+        if let Some(cfg) = &self.capacity_cfg
+            && !self.capacity_host_warned
+        {
+            let probe = mm_decide::CapacityInput {
+                machine_id: self.mid.clone(),
+                ..mm_decide::CapacityInput::default()
+            };
+            if let Err(e) = mm_decide::capacity_host(&probe, cfg) {
+                self.capacity_host_warned = true;
+                self.errors_log(&format!(
+                    "{} capacity omitted: {}",
+                    now_local(now)?,
+                    err_repr(&e)
+                ));
+            }
+        }
+        // [transport] (U3): a reading in every mode (act, observe, off, safe, dry run); report only
+        self.transport_round(&s, now);
         let mut snap = Map::new();
         let (off, off_problem) = control("off.json", "off");
         let (safe, safe_problem) = control("safe.json", "safe");
@@ -1279,7 +1367,9 @@ impl Supervisor {
         )?;
         self.free_pct = sample.get("free_pct").cloned().unwrap_or(Value::Null);
 
-        // every schedule.ps_s: ps and the queue
+        // every schedule.ps_s: ps and the queue (and user_yield probes when enabled)
+        let uy_enabled = s_true(&s, "user_yield.enabled")?;
+        let mut uy_probe_ran = false;
         if self.due("ps", s.num("schedule.ps_s")?, now) || self.cache.procs.is_none() {
             self.cache.procs = Some(self.deps.host.read_ps());
             self.cache.queue = match &self.queue {
@@ -1287,6 +1377,17 @@ impl Supervisor {
                 None => None,
             };
             self.proc_facts(now)?;
+            if uy_enabled {
+                self.cache.user_yield_probe = Some(self.run_user_yield_probe(&s)?);
+                uy_probe_ran = true;
+            } else {
+                self.cache.user_yield_probe = None;
+            }
+        } else if uy_enabled && self.cache.user_yield_probe.is_none() {
+            self.cache.user_yield_probe = Some(self.run_user_yield_probe(&s)?);
+            uy_probe_ran = true;
+        } else if !uy_enabled {
+            self.cache.user_yield_probe = None;
         }
         let q = self.cache.queue.clone();
         snap.insert("queue".into(), q.clone().map_or(Value::Null, Value::Object));
@@ -1618,6 +1719,9 @@ impl Supervisor {
             snap.insert("idle_minutes".into(), fnum(m)?);
         }
 
+        // [user_yield] decision (pure), alert, banner, and controller cap
+        let uy_step = self.step_user_yield(now, &s, q.as_ref(), uy_probe_ran)?;
+
         // the slot controller
         if self.queue.is_some() && !self.seams.no_control {
             self.control(
@@ -1629,7 +1733,35 @@ impl Supervisor {
                 &events,
                 writes_on,
                 safe.as_ref(),
+                uy_step.cap,
+                uy_step.why.as_deref(),
             )?;
+        }
+        if let Some(mut uy_st) = uy_step.deferred_state {
+            // merge only into a controller that is an object after control(). A present controller that is
+            // not an object (control() wrote nothing this tick) stays as it is, so the next control() still sees
+            // and reports it (SLOT_STATE, raise hold). A missing controller (no queue, or no control) is not
+            // invalid state: it starts as an object, as before.
+            if !self.state.contains_key("controller") {
+                self.state.insert("controller".into(), json!({}));
+            }
+            if let Some(Value::Object(ctl)) = self.state.get_mut("controller") {
+                // R2-2: keep restore_to, last_ramp_at and the RED/AMBER step-down stamp that control() wrote.
+                if let Some(Value::Object(cur_uy)) = ctl.get("user_yield") {
+                    for k in [
+                        "restore_to",
+                        "last_ramp_at",
+                        mm_decide::USER_YIELD_DOWN_HOLD_KEY,
+                    ] {
+                        if let Some(v) = cur_uy.get(k)
+                            && !v.is_null()
+                        {
+                            uy_st.insert(k.into(), v.clone());
+                        }
+                    }
+                }
+                ctl.insert("user_yield".into(), Value::Object(uy_st));
+            }
         }
 
         // ready work: free slots (this tick's would - busy) while owners' ready units wait
@@ -1670,6 +1802,9 @@ impl Supervisor {
             store.raise_(c)?;
         }
         self.ready_clear(&mut store, &active_before, now);
+        if uy_step.clear_alert && (uy_step.had_held || active_before.contains("USER_YIELD")) {
+            store.clear("USER_YIELD")?;
+        }
         store.finish(None, &DEFAULT_EXCLUDE)?;
         for rec in store.pushed.clone() {
             if rec.get("level").and_then(Value::as_str) == Some("ACTION")
@@ -2163,6 +2298,328 @@ impl Supervisor {
         Ok(())
     }
 
+    /// `[transport]` (contract 3.2, 3.3): keep each configured peer's state (a new peer, or a changed address or
+    /// port, starts at UNKNOWN; a removed peer is dropped) and run one probe round when `transport.probe_s` has
+    /// passed since the last one (the first tick runs one). `transport.enabled` false, or settings that cannot be
+    /// read: no probe, no thread, no state, and the next enabled tick probes at once.
+    fn transport_round(&mut self, s: &Settings, now: f64) {
+        let Some(cfg) = mm_decide::TransportConfig::from_settings(s).ok().flatten() else {
+            self.transport_cfg = None;
+            self.transport_peers.clear();
+            self.last.remove("transport");
+            return;
+        };
+        self.transport_peers = mm_decide::transport_sync(&self.transport_peers, &cfg);
+        if self.due("transport", cfg.probe_s, now) {
+            let addrs: Vec<std::net::SocketAddr> =
+                self.transport_peers.iter().map(|(p, _)| p.addr).collect();
+            let timeout = std::time::Duration::from_millis(cfg.timeout_ms);
+            // only (ok, ms) comes back: a connect error never reaches a log or an output
+            let results = match self.seams.transport_probe.as_mut() {
+                Some(f) => f(addrs.as_slice(), timeout),
+                None => mm_read::transport_probe(addrs.as_slice(), timeout),
+            };
+            mm_decide::transport_apply(&mut self.transport_peers, &results, now, &cfg);
+        }
+        self.transport_cfg = Some(cfg);
+    }
+
+    /// Run `[user_yield]` probes via seam or real host. Must only be called when `user_yield.enabled` is true.
+    /// Then adds the `yield_procs` matches from the process list this supervisor already read (`cache.procs`; no new
+    /// process) and the `manual_flags` check (`Host::probe_manual_flags`), contract 5.2. A process list that is not
+    /// available with `yield_procs` set fails the run as `procs`; a manual flag error fails it as `manual_flags` (the
+    /// first failure of a run is the one named).
+    fn run_user_yield_probe(
+        &mut self,
+        s: &Settings,
+    ) -> Result<crate::user_yield::ProbeFacts, MmError> {
+        let mut facts = if let Some(f) = self.seams.user_yield_probe.as_mut() {
+            f()
+        } else {
+            let timeout_s = s.num("user_yield.probe_timeout_s")?;
+            let ignore_users = s_str(s, "user_yield.ignore_users")?;
+            self.deps.host.probe_user_yield(timeout_s, &ignore_users)
+        };
+        let names = mm_read::split_name_list(&s_str(s, "user_yield.yield_procs")?);
+        if !names.is_empty() {
+            match &self.cache.procs {
+                Some(Some(procs)) => {
+                    let linux = self.deps.host.platform() == "linux";
+                    let pairs: Vec<(&str, Option<&str>)> = procs
+                        .iter()
+                        .map(|p| {
+                            (
+                                p.get("comm").and_then(Value::as_str).unwrap_or(""),
+                                p.get("name_alias").and_then(Value::as_str),
+                            )
+                        })
+                        .collect();
+                    let hits = mm_read::match_yield_proc_names(&pairs, &names, linux);
+                    crate::user_yield::merge_hits(&mut facts.procs_hit, hits);
+                }
+                _ => crate::user_yield::mark_failed(
+                    &mut facts,
+                    "procs",
+                    "process list not available".to_string(),
+                ),
+            }
+        }
+        let flags = mm_read::split_name_list(&s_str(s, "user_yield.manual_flags")?);
+        if !flags.is_empty() {
+            match self.deps.host.probe_manual_flags(&flags) {
+                Ok(hits) => crate::user_yield::merge_hits(&mut facts.manual_hit, hits),
+                Err(e) => crate::user_yield::mark_failed(&mut facts, "manual_flags", e),
+            }
+        }
+        Ok(facts)
+    }
+
+    /// Log a banner write error at most once per 600 s (R2-11 N7).
+    fn log_banner_error(&mut self, now: f64, e: &MmError) {
+        if self
+            .user_yield_banner_err_at
+            .is_none_or(|t| now - t >= 600.0)
+        {
+            self.user_yield_banner_err_at = Some(now);
+            self.errors_log(&format!("user_yield banner write failed: {e}"));
+        }
+    }
+
+    /// A banner write may be tried now: no failed try yet, or the last failed try is at least 60 s old.
+    fn banner_try_ok(&self, now: f64) -> bool {
+        self.user_yield_banner_fail_at
+            .is_none_or(|t| now - t >= 60.0)
+    }
+
+    /// Evaluate `[user_yield]` for this tick.
+    /// When `controller` is a non-object or `controller["user_yield"]` is invalid (R2-2 S1), `deferred_state` holds
+    /// the new valid state so `self.control` still sees and reports the invalid entry through `slot_state_clean`.
+    fn step_user_yield(
+        &mut self,
+        now: f64,
+        s: &Settings,
+        q: Option<&Obj>,
+        probe_ran: bool,
+    ) -> Result<UserYieldStep, MmError> {
+        let enabled = s_true(s, "user_yield.enabled")?;
+        if !enabled {
+            self.user_yield_status = mm_decide::user_yield_off_status();
+            // R2-11: the IDLE line once when the feature goes from enabled to disabled, and once on the
+            // first disabled tick after a start when the banner file exists (a banner left by an earlier run). Only
+            // with banner_file set; a failed write is tried again at most once per 60 s until it works.
+            let banner_name = s_str(s, "user_yield.banner_file")?;
+            let first_disabled = !self.user_yield_disabled_seen;
+            self.user_yield_disabled_seen = true;
+            if banner_name.is_empty() {
+                self.user_yield_idle_pending = false;
+            } else {
+                let data_dir = mm_base::paths::data_dir()?;
+                if self.user_yield_was_enabled
+                    || (first_disabled
+                        && std::fs::symlink_metadata(data_dir.join(&banner_name)).is_ok())
+                {
+                    self.user_yield_idle_pending = true;
+                }
+                if self.user_yield_idle_pending && self.banner_try_ok(now) {
+                    let ceiling = s.int("slots.ceiling")?;
+                    let line = crate::user_yield::format_banner(&crate::user_yield::BannerParams {
+                        state: "IDLE_FULL".to_string(),
+                        ceiling,
+                        ..crate::user_yield::BannerParams::default()
+                    });
+                    match crate::user_yield::write_banner(&data_dir, &banner_name, &line) {
+                        Ok(()) => {
+                            self.user_yield_idle_pending = false;
+                            self.user_yield_banner_fail_at = None;
+                        }
+                        Err(e) => {
+                            self.user_yield_banner_fail_at = Some(now);
+                            self.log_banner_error(now, &e);
+                        }
+                    }
+                }
+            }
+            self.user_yield_was_enabled = false;
+            self.user_yield_banner_last = None;
+            self.user_yield_banner_state = None;
+            self.user_yield_banner_at = None;
+            let had_held = self
+                .state
+                .get_mut("held")
+                .and_then(Value::as_object_mut)
+                .is_some_and(|h| h.shift_remove("USER_YIELD").is_some());
+            return Ok(UserYieldStep {
+                cap: None,
+                why: None,
+                deferred_state: None,
+                clear_alert: had_held,
+                had_held,
+            });
+        }
+        self.user_yield_was_enabled = true;
+        self.user_yield_idle_pending = false;
+
+        let probe = self.cache.user_yield_probe.clone().unwrap_or_default();
+        let qo = q.cloned().unwrap_or_default();
+        let busy = i64::try_from(len_of(qo.get("busy"))).unwrap_or(i64::MAX);
+        let ceiling = s.int("slots.ceiling")?;
+
+        let pnow = PyNum::Float(now);
+        // R2-2 (S1): a present controller that is not an object must not be overwritten before control() sees it.
+        let ctl_non_object = matches!(self.state.get("controller"), Some(v) if !v.is_object());
+        let existing_uy = self
+            .state
+            .get("controller")
+            .and_then(Value::as_object)
+            .and_then(|c| c.get("user_yield"));
+        let prev_invalid = existing_uy.is_some_and(|v| !mm_decide::user_yield_state_valid(v, pnow));
+        let prev_uy = if ctl_non_object || prev_invalid {
+            None
+        } else {
+            existing_uy.and_then(Value::as_object).cloned()
+        };
+
+        let platform = self.deps.host.platform();
+        let mac_idle = if platform == "darwin" {
+            Some(mm_decide::MacIdleFacts {
+                idle_s: probe.mac_idle_s,
+                console_user: probe.mac_console_user,
+                locked: probe.mac_locked,
+            })
+        } else {
+            None
+        };
+        // R2-9: the only place a probe error is masked (once), so status reasons, the decision log and the
+        // alert all get the same masked text; the probes (mm-read, run_real_probe, the test seam) return it as it is.
+        let masked_err = probe.error.as_deref().map(files::mask);
+        let probe_error = match (&probe.failed_probe, &masked_err) {
+            (Some(p), Some(e)) => Some(format!("{p}: {e}")),
+            (Some(p), None) => Some(format!("{p} failed")),
+            (None, Some(e)) => Some(e.clone()),
+            (None, None) => None,
+        };
+        let inp = mm_decide::UserYieldInput {
+            enabled: true,
+            platform,
+            monitors: probe.monitors.clone(),
+            monitors_asleep: probe.monitors_asleep.clone(),
+            procs_hit: probe.procs_hit.clone(),
+            manual_hit: probe.manual_hit.clone(),
+            persons: probe.persons.clone(),
+            mac_idle,
+            probe_ok: probe.probe_ok,
+            probe_error,
+            busy,
+            ceiling,
+            prev: prev_uy.clone(),
+            now,
+        };
+        let mut dec = mm_decide::user_yield_decide(&inp, s)?;
+        // R2-7 (S6): USER_YIELD counts failed probe RUNS, not cached ticks.
+        let prev_failed_runs = prev_uy
+            .as_ref()
+            .and_then(|m| m.get("unknown_ticks"))
+            .and_then(Value::as_i64)
+            .unwrap_or(0)
+            .max(0);
+        let failed_runs = if probe_ran {
+            if dec.state == mm_decide::YieldState::Unknown {
+                prev_failed_runs.saturating_add(1)
+            } else {
+                0
+            }
+        } else {
+            prev_failed_runs
+        };
+        dec.yield_state
+            .insert("unknown_ticks".into(), Value::from(failed_runs));
+        self.user_yield_status = dec.status_value();
+
+        let (clear_alert, had_held) = if dec.state == mm_decide::YieldState::Unknown {
+            if failed_runs >= 3 {
+                let pname = probe.failed_probe.as_deref().unwrap_or("probe");
+                let err = masked_err.as_deref().unwrap_or("probe failed");
+                let text =
+                    format!("user_yield probe {pname} failed: {err}; cap stays at USER_ACTIVE");
+                self.hold(
+                    "USER_YIELD",
+                    "USER_YIELD",
+                    "ATTENTION",
+                    &text,
+                    now + HELD_SELF_S,
+                    Some("mm explain USER_YIELD"),
+                )?;
+            }
+            (false, false)
+        } else if probe_ran {
+            let had_held = self
+                .state
+                .get_mut("held")
+                .and_then(Value::as_object_mut)
+                .is_some_and(|h| h.shift_remove("USER_YIELD").is_some());
+            (true, had_held)
+        } else {
+            (false, false)
+        };
+
+        let banner_name = s_str(s, "user_yield.banner_file")?;
+        if !banner_name.is_empty() {
+            let drain_pairs = s.int("user_yield.drain_pairs")?;
+            let line = crate::user_yield::format_banner(&crate::user_yield::BannerParams {
+                state: dec.state.as_str().to_string(),
+                drain_pairs,
+                busy,
+                ceiling,
+                cap: dec.cap,
+                drain_eta_s: dec.drain_eta_s,
+                failed_probe: probe.failed_probe.clone(),
+            });
+            let state_changed = self.user_yield_banner_state.as_deref() != Some(dec.state.as_str());
+            let line_changed = self.user_yield_banner_last.as_deref() != Some(line.as_str());
+            let cadence_ok = self.user_yield_banner_at.is_none_or(|t| now - t >= 60.0);
+            // after a failed write, the next try waits at least 60 s (also on a state change)
+            if !line.is_empty()
+                && (state_changed || (line_changed && cadence_ok))
+                && self.banner_try_ok(now)
+            {
+                let data_dir = mm_base::paths::data_dir()?;
+                match crate::user_yield::write_banner(&data_dir, &banner_name, &line) {
+                    Ok(()) => {
+                        self.user_yield_banner_last = Some(line);
+                        self.user_yield_banner_state = Some(dec.state.as_str().to_string());
+                        self.user_yield_banner_at = Some(now);
+                        self.user_yield_banner_fail_at = None;
+                    }
+                    Err(e) => {
+                        self.user_yield_banner_fail_at = Some(now);
+                        self.log_banner_error(now, &e);
+                    }
+                }
+            }
+        }
+
+        let yield_why = dec.why();
+        let deferred_state =
+            if ctl_non_object || prev_invalid || self.queue.is_none() || self.seams.no_control {
+                Some(dec.yield_state)
+            } else {
+                if !matches!(self.state.get("controller"), Some(Value::Object(_))) {
+                    self.state.insert("controller".into(), json!({}));
+                }
+                if let Some(Value::Object(ctl)) = self.state.get_mut("controller") {
+                    ctl.insert("user_yield".into(), Value::Object(dec.yield_state));
+                }
+                None
+            };
+        Ok(UserYieldStep {
+            cap: dec.cap,
+            why: yield_why,
+            deferred_state,
+            clear_alert,
+            had_held,
+        })
+    }
+
     /// The slot controller. `actions_on`: slot writes allowed by mode, the off switch and the dry run. In safe mode
     /// the count is once lowered to at most safe_mode.slots, and after that the controller may only lower it.
     #[allow(clippy::too_many_arguments)]
@@ -2176,6 +2633,8 @@ impl Supervisor {
         events: &[String],
         actions_on: bool,
         safe: Option<&Obj>,
+        yield_cap: Option<i64>,
+        yield_why: Option<&str>,
     ) -> Result<(), MmError> {
         let mode = if actions_on {
             s_str(s, "mode.slot_writes")?
@@ -2253,6 +2712,8 @@ impl Supervisor {
             override_,
             events: events.to_vec(),
             free_pct: mm_decide::free_pct_of(Some(&self.free_pct)),
+            yield_cap,
+            yield_why: yield_why.map(str::to_string),
         };
         // a present "controller" that is not an object (also null, [], false, 0, "") is invalid state, not "none yet"
         let ctl = match self.state.get("controller") {
@@ -2772,7 +3233,25 @@ impl Supervisor {
         {
             rec.insert("ready_work".into(), ready::status_part(rw));
         }
-        let doc = mm_base::profile::stamp(&rec, None, Some(&self.mid));
+        rec.insert("user_yield".into(), self.user_yield_status.clone());
+        let mut doc = mm_base::profile::stamp(&rec, None, Some(&self.mid));
+        // [capacity] (U2, contract 2.5): only on full ticks with capacity.enabled; the inputs come from this record
+        // alone. A host key that does not match the pattern omits the key (tick() logs it once).
+        if extra.is_some()
+            && let Some(cfg) = &self.capacity_cfg
+            && let Ok(cap) = mm_decide::capacity_block(
+                &mm_decide::CapacityInput::from_status(&doc, q.is_some()),
+                cfg,
+            )
+        {
+            doc.insert("capacity".into(), cap);
+        }
+        // [transport] (U3, contract 3.4): only with transport.enabled; no address and no port in it
+        if let Some(cfg) = &self.transport_cfg
+            && let Ok(t) = mm_decide::transport_block(now, cfg, &self.transport_peers)
+        {
+            doc.insert("transport".into(), t);
+        }
         files::write(
             &dpath(&["status.json"])?,
             &files::dumps_sorted(&Value::Object(doc)),

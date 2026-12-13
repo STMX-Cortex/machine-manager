@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// [user_yield], [capacity] and [transport] entries were added by hand (Rust-only; the Python generator does not know them).
 //! mmcore.SCHEMA (written by tests/gen/gen_schema.py; do not edit): each checked value, in the Python order.
 
 use crate::settings::{Lim, SchemaEntry};
@@ -832,5 +833,173 @@ pub static SCHEMA: &[SchemaEntry] = &[
         kind: "num",
         lo: Some(Lim::I(1)),
         hi: Some(Lim::I(60)),
+    },
+    SchemaEntry {
+        key: "user_yield.enabled",
+        kind: "bool",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "user_yield.active_slots",
+        kind: "int",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(16)),
+    },
+    SchemaEntry {
+        key: "user_yield.mac_yield_slots",
+        kind: "int",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(8)),
+    },
+    SchemaEntry {
+        key: "user_yield.mac_idle_s",
+        kind: "int",
+        lo: Some(Lim::I(30)),
+        hi: Some(Lim::I(3600)),
+    },
+    SchemaEntry {
+        key: "user_yield.drain_pairs",
+        kind: "int",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(8)),
+    },
+    SchemaEntry {
+        key: "user_yield.drain_eta_default_s",
+        kind: "int",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(3600)),
+    },
+    SchemaEntry {
+        key: "user_yield.ramp_up_step_s",
+        kind: "int",
+        lo: Some(Lim::I(10)),
+        hi: Some(Lim::I(3600)),
+    },
+    SchemaEntry {
+        key: "user_yield.ignore_users",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "user_yield.probe_timeout_s",
+        kind: "num",
+        lo: Some(Lim::F(0.5)),
+        hi: Some(Lim::I(30)),
+    },
+    SchemaEntry {
+        key: "user_yield.banner_file",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "user_yield.yield_procs",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "user_yield.manual_flags",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.enabled",
+        kind: "bool",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.host_name",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.p_pairs",
+        kind: "list",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.e_pairs",
+        kind: "list",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.max_fsync_slots",
+        kind: "int",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(64)),
+    },
+    SchemaEntry {
+        key: "capacity.tags",
+        kind: "list",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "capacity.per_slot_gb",
+        kind: "num",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(1024)),
+    },
+    SchemaEntry {
+        key: "capacity.ram_reserve_gb",
+        kind: "num",
+        lo: Some(Lim::I(0)),
+        hi: Some(Lim::I(1024)),
+    },
+    SchemaEntry {
+        key: "transport.enabled",
+        kind: "bool",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "transport.probe_s",
+        kind: "int",
+        lo: Some(Lim::I(5)),
+        hi: Some(Lim::I(300)),
+    },
+    SchemaEntry {
+        key: "transport.timeout_ms",
+        kind: "int",
+        lo: Some(Lim::I(50)),
+        hi: Some(Lim::I(500)),
+    },
+    SchemaEntry {
+        key: "transport.up_after",
+        kind: "int",
+        lo: Some(Lim::I(1)),
+        hi: Some(Lim::I(10)),
+    },
+    SchemaEntry {
+        key: "transport.down_after",
+        kind: "int",
+        lo: Some(Lim::I(1)),
+        hi: Some(Lim::I(10)),
+    },
+    SchemaEntry {
+        key: "transport.control",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "transport.fallback",
+        kind: "str",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "transport.peers",
+        kind: "peers",
+        lo: None,
+        hi: None,
     },
 ];

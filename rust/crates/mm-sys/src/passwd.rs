@@ -54,6 +54,40 @@ pub(crate) fn home(name: Option<&str>) -> Option<String> {
     }
 }
 
+pub(crate) fn current_username_bytes() -> Option<Vec<u8>> {
+    let uid = rustix::process::getuid().as_raw();
+    let mut size: usize = 1024;
+    loop {
+        let mut buf: Vec<libc::c_char> = vec![0; size];
+        // SAFETY: `libc::passwd` is a plain C struct of integers and pointers; all-zero is a valid value for the
+        // out parameter that getpwuid_r fills.
+        let mut pwd: libc::passwd = unsafe { std::mem::zeroed() };
+        let mut result: *mut libc::passwd = std::ptr::null_mut();
+        // SAFETY: `pwd`, `result` and `buf` (valid for `buf.len()` bytes) are live, exclusive and writable for
+        // the whole call; `uid` is a plain integer.
+        let rc =
+            unsafe { libc::getpwuid_r(uid, &mut pwd, buf.as_mut_ptr(), buf.len(), &mut result) };
+        if rc == libc::ERANGE && size < MAX_BUFFER {
+            size = size.saturating_mul(2);
+            continue;
+        }
+        if rc == libc::EINTR {
+            continue;
+        }
+        if rc != 0 || result.is_null() || pwd.pw_name.is_null() {
+            return None;
+        }
+        // SAFETY: on success `pw_name` points to a NUL-terminated string inside `buf`, which is still alive and
+        // not written to while the bytes are copied out.
+        let name = unsafe { CStr::from_ptr(pwd.pw_name) };
+        return Some(name.to_bytes().to_vec());
+    }
+}
+
+pub(crate) fn current_username() -> Option<String> {
+    String::from_utf8(current_username_bytes()?).ok()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

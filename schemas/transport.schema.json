@@ -1,0 +1,91 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Machine transport block: status.json transport of a machine record (transport.enabled)",
+ "type": "object",
+ "description": "[transport] (machine, only when transport.enabled): per peer, whether the fast bulk link answers a TCP connect probe; bulk = the peer's fast label while UP, else transport.fallback. No address and no port. It only reports: the consumer chooses the path",
+ "required": [
+  "schema_version",
+  "time",
+  "peers"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "time": {
+   "type": "number"
+  },
+  "peers": {
+   "type": "object",
+   "maxProperties": 8,
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "peer",
+     "state",
+     "bulk",
+     "control",
+     "tb_connected",
+     "probe_ms",
+     "last_probe",
+     "since",
+     "changes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "peer": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
+     },
+     "state": {
+      "enum": [
+       "UP",
+       "DOWN",
+       "UNKNOWN"
+      ]
+     },
+     "bulk": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+     },
+     "control": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$"
+     },
+     "tb_connected": {
+      "type": "boolean"
+     },
+     "probe_ms": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "last_probe": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "since": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "changes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,4 @@
+Type=x11
+State=online
+Class=user
+Name=alice

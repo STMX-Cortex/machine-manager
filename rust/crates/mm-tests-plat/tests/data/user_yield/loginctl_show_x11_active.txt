@@ -1,0 +1,4 @@
+Type=x11
+State=active
+Class=user
+Name=bob

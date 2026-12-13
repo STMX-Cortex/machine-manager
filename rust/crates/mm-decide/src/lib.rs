@@ -11,6 +11,7 @@
 #![forbid(unsafe_code)]
 
 mod alerts;
+mod capacity;
 mod guard;
 mod helpers;
 pub mod hygiene;
@@ -23,6 +24,8 @@ mod resources;
 mod schedule;
 mod slots;
 mod state;
+mod transport;
+pub mod user_yield;
 mod vector;
 
 pub use mm_base::{LEVELS, MmError, Settings, py};
@@ -30,6 +33,11 @@ pub use mm_base::{LEVELS, MmError, Settings, py};
 pub use alerts::{
     Absent, Condition, Raised, alert_absent, alert_absent_at, alert_raise, alert_raise_at,
     level_rank, repeat_s,
+};
+pub use capacity::{
+    CAPACITY_RAM_SLOTS_MAX, CAPACITY_REASON_CHARS, CAPACITY_REASONS_MAX, CAPACITY_SCHEMA_VERSION,
+    CapacityConfig, CapacityInput, capacity_block, capacity_entry, capacity_entry_with,
+    capacity_host, capacity_line, platform_tag, platform_tag_for,
 };
 pub use guard::{GuardDecision, GuardFacts, delete_guard};
 pub use helpers::{CountInput, DrillInput, count_state, disk_rate, drill_stop, reason_kind};
@@ -55,11 +63,20 @@ pub use schedule::{
     GITHUB_STALE_MINUTES_MAX, TimingContext, UNDER_TICK, status_gap_s, timing_warnings,
 };
 pub use slots::{
-    SLOT_NULLABLE, SLOT_STAMPS, STAMP_FUTURE_S, SlotDecision, SlotInput, SlotOutcome, free_pct_of,
-    raise_hold, slot_decide, slot_decide_at, slot_decide_value, slot_decide_value_at, slot_mark,
-    slot_pin, slot_state_clean, stamp_ok,
+    SLOT_NULLABLE, SLOT_STAMPS, STAMP_FUTURE_S, SlotDecision, SlotInput, SlotOutcome,
+    USER_YIELD_DOWN_HOLD_KEY, free_pct_of, raise_hold, slot_decide, slot_decide_at,
+    slot_decide_value, slot_decide_value_at, slot_mark, slot_pin, slot_state_clean, stamp_ok,
 };
 pub use state::{Classified, Sample, classify, linux_sample};
+pub use transport::{
+    LinkState, PeerState, TRANSPORT_SCHEMA_VERSION, TransportConfig, TransportPeer,
+    transport_apply, transport_block, transport_lines, transport_peer_entry, transport_step,
+    transport_sync,
+};
+pub use user_yield::{
+    LAST_ACTIVE_KEY, MacIdleFacts, UserYieldDecision, UserYieldInput, YieldState,
+    user_yield_decide, user_yield_off_status, user_yield_state_valid,
+};
 pub use vector::{VECTOR_FUNCTIONS, vector};
 
 /// `mmdecide.FAR_PAST`: the time of a thing that never happened.

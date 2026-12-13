@@ -30,6 +30,64 @@
     "$ref": "#/$defs/record"
    },
    "description": "the records in order (the pool, its runners, the services, ...). A reader reads at most 1000 (RECORDS_MAX): the first 999 and one UNKNOWN record that counts the ones left out"
+  },
+  "user_yield": {
+   "type": "object",
+   "description": "[user_yield] (machine): the slot cap while a person uses this machine. state OFF when user_yield.enabled is false; cap null when no cap applies; drain_eta_s only while MONITOR_DRAINING; since = when this state began; last_active_epoch = Unix seconds of the latest USER_ACTIVE or UNKNOWN tick (kept after the person leaves and over a restart), null if never or while OFF",
+   "required": [
+    "state",
+    "cap",
+    "reasons",
+    "drain_eta_s",
+    "since",
+    "last_active_epoch"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "state": {
+     "enum": [
+      "OFF",
+      "IDLE_FULL",
+      "USER_ACTIVE",
+      "MONITOR_DRAINING",
+      "MONITOR_READY",
+      "UNKNOWN"
+     ]
+    },
+    "cap": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "drain_eta_s": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "since": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "last_active_epoch": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    }
+   }
   }
  },
  "additionalProperties": false,

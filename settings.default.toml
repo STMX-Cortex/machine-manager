@@ -216,3 +216,40 @@ timeout_s = 10  # s
 # Memory PSI avg10: some (one or more tasks stalled) warns; full (all tasks stalled) is critical.
 psi_warn_pct = 10
 psi_critical_pct = 10
+
+[user_yield]
+# Lower the slot ceiling while a person uses the machine, and ramp back up after they leave.
+enabled = false  # bool
+active_slots = 0  # slots; Linux cap while a person is active; 0 = max(1, ceiling - drain_pairs)
+mac_yield_slots = 2  # slots; macOS slots to give up while a person is active
+mac_idle_s = 300  # s; macOS HID idle time after which the person counts as away
+drain_pairs = 2  # slots; Linux slots to give up when a monitor connects before a login (0 = off)
+drain_eta_default_s = 180  # s; rough drain time shown while draining
+ramp_up_step_s = 60  # s; one slot back per this many seconds in GREEN after the person leaves
+ignore_users = "greeter,gdm,sddm,lightdm,root"  # Linux session users that never count as a person
+probe_timeout_s = 5  # s; per external probe command (loginctl, ioreg)
+banner_file = ""  # file name inside the data folder (no `/`, no `..`), or "" for no banner
+yield_procs = ""  # comma list of exact process names; any one running = a person is active; "" = off
+manual_flags = ""  # comma list of absolute file paths; any one present = a person is active; "" = off
+
+[capacity]
+# Report what this machine can take now in status.json (capacity.hosts.<host>); only reports, changes no slot count.
+enabled = false  # bool; false = no capacity key in status.json or mm resources
+host_name = ""  # key of the host entry; "" = the status record's machine_id
+p_pairs = []  # performance-core pin pairs this host offers, each "a,b" (for example "0,1"); at most 64
+e_pairs = []  # efficiency-core pin pairs this host offers, each "a,b" (for example "8,9"); at most 64
+max_fsync_slots = 1  # jobs; most fsync-heavy jobs at once (reported)
+tags = []  # extra capability tags (for example "ext4"); at most 16
+per_slot_gb = 0  # GB; memory one slot needs; 0 = no RAM ceiling
+ram_reserve_gb = 4  # GB; memory kept free for the system and the person
+
+[transport]
+# Report per peer whether a fast bulk link is up (status.json transport); only reports, mm moves no data.
+enabled = false  # bool; false = no transport key in status.json or mm resources, no probe, no thread
+probe_s = 10  # s; at most one probe round per this many seconds (rounds run on supervisor ticks)
+timeout_ms = 400  # ms; the connect time limit of one probe (50-500)
+up_after = 2  # good probes in a row before a peer becomes UP
+down_after = 1  # failed probes in a row before a peer becomes DOWN
+control = "tailscale"  # label of the control path (never probed); [a-z0-9_], 1-32 characters
+fallback = "tailscale"  # label of the bulk path while the fast path is not UP
+peers = []  # at most 8 [[transport.peers]] tables: name, address (an IP literal), port (default 22), fast (default "fast")

@@ -21,6 +21,7 @@ pub mod ready;
 pub mod run;
 pub mod supervisor;
 pub mod trim;
+pub mod user_yield;
 pub mod watch;
 pub mod worker;
 
@@ -38,7 +39,7 @@ pub use pure::{
 pub use run::{ExitFn, RunOptions, run_loop, run_loop_with};
 pub use supervisor::{BootFn, Cache, Clock, CtlBad, ModeFlags, Options, Sampler, Supervisor};
 #[doc(hidden)]
-pub use supervisor::{FailWriteFn, GhSeam, ReadyOpenFn, Seams, SlotDecideFn};
+pub use supervisor::{FailWriteFn, GhSeam, ReadyOpenFn, Seams, SlotDecideFn, UserYieldProbeFn};
 pub use trim::Trim;
 pub use worker::Worker;
 

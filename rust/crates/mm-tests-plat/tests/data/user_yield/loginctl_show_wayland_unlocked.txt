@@ -1,0 +1,5 @@
+Type=wayland
+State=active
+Class=user
+Name=alice
+LockedHint=no

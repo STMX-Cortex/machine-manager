@@ -207,7 +207,17 @@ fn each_fix_names_a_value_the_settings_take() {
             };
             let mut fixed = s.clone();
             fixed.insert(key, value);
-            assert_eq!(validate(&fixed), Vec::<String>::new(), "{case}: {line}");
+            // the vectors' settings predate the Rust-only [user_yield], [capacity] and [transport] keys: their "missing" lines do not count
+            let bad: Vec<String> = validate(&fixed)
+                .into_iter()
+                .filter(|m| {
+                    !((m.starts_with("user_yield.")
+                        || m.starts_with("capacity.")
+                        || m.starts_with("transport."))
+                        && m.ends_with(": missing"))
+                })
+                .collect();
+            assert_eq!(bad, Vec::<String>::new(), "{case}: {line}");
             let subject = format!("W_SCHEDULE {} ", line.split(' ').nth(1).unwrap());
             let left: Vec<String> = timing_warnings(&v["input"], &fixed)
                 .into_iter()

@@ -200,11 +200,13 @@ fn read_opt(p: &Path) -> String {
 // R4 3 (run.rs main loop): four writers keep run's pipe as full as they can. The deadline must still
 // end the command: (None, ""). On macOS a pipe holds at most one read (64 KB), so today's code also meets an
 // empty read after the deadline; the test guards the fixed loop and cannot show the defect here. Each writer stops
-// after 25 MB, so the memory stays bounded even where the deadline
-// is not checked. Several short deadlines, so that one of them falls inside the stream of data.
+// after 250 MB, so the memory stays bounded even where the deadline is not checked. The stream must outlast every
+// deadline: on an idle Linux host 4 x 25 MB went through a pipe in 12-19 ms, inside the deadlines, and the command
+// then ended with rc 0 (a correct result, but not the case this test is for). 4 x 250 MB takes far longer than
+// the longest deadline. Several short deadlines, so that one of them falls inside the stream of data.
 #[test]
 fn r4_3_run_times_out_while_data_flows() {
-    let script = "for i in 1 2 3 4; do (yes | head -c 25000000) & done; wait";
+    let script = "for i in 1 2 3 4; do (yes | head -c 250000000) & done; wait";
     for timeout in [0.015, 0.02, 0.025, 0.03, 0.04, 0.05] {
         let t0 = Instant::now();
         let (rc, out) = mm_read::run(&v(&["/bin/sh", "-c", script]), timeout, None);
