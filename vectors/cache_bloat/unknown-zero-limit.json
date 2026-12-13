@@ -1,0 +1,11 @@
+{
+ "case": "unknown-zero-limit",
+ "expected": "UNKNOWN",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 0,
+  "nbytes": null
+ },
+ "settings": "base",
+ "settings_over": {}
+}

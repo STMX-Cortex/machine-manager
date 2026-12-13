@@ -1,0 +1,23 @@
+{
+ "case": "future-mtime-without-stale-hours",
+ "expected": {
+  "immediate": false,
+  "state": "FRESH",
+  "why": "mtime in the future"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": 1800000001.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": null,
+   "superseded": false
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

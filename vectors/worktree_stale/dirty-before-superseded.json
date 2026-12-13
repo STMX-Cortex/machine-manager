@@ -1,0 +1,23 @@
+{
+ "case": "dirty-before-superseded",
+ "expected": {
+  "immediate": false,
+  "state": "DIRTY",
+  "why": "uncommitted or untracked changes"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": false,
+   "locked": false,
+   "newest_mtime": null,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 24.0,
+   "superseded": true
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "mm"
+description = "The machine-manager command (bin/mm, core/mminstall.py, the CLI side of core/mmplace.py)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "mm"
+path = "src/main.rs"
+
+[dependencies]
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-alerts = { workspace = true }
+mm-plat = { workspace = true }
+mm-read = { workspace = true }
+mm-storage = { workspace = true }
+mm-storage-collect = { workspace = true }
+mm-export = { workspace = true }
+mm-jobs = { workspace = true }
+mm-adapters = { workspace = true }
+mm-super = { workspace = true }
+mm-notify = { workspace = true }
+signal-hook = { workspace = true }
+serde_json = { workspace = true }
+rustix = { workspace = true }

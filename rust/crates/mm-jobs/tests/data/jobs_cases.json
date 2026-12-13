@@ -1,0 +1,370 @@
+{
+ "recovery": {
+  "record": {
+   "100": "A",
+   "200": "B",
+   "300": "C",
+   "400": 5,
+   "500": "E",
+   "600": "F"
+  },
+  "starts": {
+   "100": "A",
+   "200": "B2",
+   "400": "D",
+   "500": "E",
+   "700": "G"
+  },
+  "kill_errors": {
+   "500": 1,
+   "600": 3
+  },
+  "added": "{\"100\": \"A\", \"200\": \"B\", \"300\": \"C\", \"400\": 5, \"500\": \"E\", \"600\": \"F\"}",
+  "done": [
+   700
+  ],
+  "after": "{\"100\": \"A\", \"200\": \"B\", \"300\": \"C\", \"400\": 5, \"500\": \"E\", \"600\": \"F\"}",
+  "log": [
+   "RESUME from state/paused.json refused: state/paused.json: an entry is not pid -> start time; no pid signalled from it, the file is kept (test why)",
+   "RESUME pids [700] skipped [] (test why)"
+  ],
+  "signals": [
+   [
+    700,
+    "SIGCONT"
+   ]
+  ],
+  "dropped": "{\"100\": \"A\", \"200\": \"B\", \"300\": \"C\", \"400\": 5, \"500\": \"E\", \"600\": \"F\"}",
+  "empty": [],
+  "log2": [
+   "RESUME from state/paused.json refused: state/paused.json: an entry is not pid -> start time; no pid signalled from it, the file is kept (test why)",
+   "RESUME pids [700] skipped [] (test why)",
+   "PAUSE record not updated: state/paused.json: an entry is not pid -> start time; the file is kept"
+  ]
+ },
+ "starts": {
+  "first": [
+   {
+    "starts": [],
+    "safe": false
+   },
+   false,
+   null
+  ],
+  "second": [
+   {
+    "starts": [
+     5010.5
+    ],
+    "safe": false
+   },
+   true,
+   {
+    "started": 5000.0,
+    "clean": false
+   }
+  ],
+  "starts_file": "[5010.5]",
+  "safe": {
+   "safe": true,
+   "since": 6000.0,
+   "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "slot_write": null,
+   "machine_id": "m1",
+   "schema_version": 1
+  },
+  "safe_again": {
+   "machine_id": "m1",
+   "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "safe": true,
+   "schema_version": 1,
+   "since": 6000.0,
+   "slot_write": null
+  },
+  "safe_file": "{\"machine_id\": \"m1\", \"reason\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"safe\": true, \"schema_version\": 1, \"since\": 6000.0, \"slot_write\": \"WOULD 4 -> 3\"}",
+  "cleared": {
+   "machine_id": "m1",
+   "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "safe": true,
+   "schema_version": 1,
+   "since": 6000.0,
+   "slot_write": "WOULD 4 -> 3"
+  },
+  "cleared_again": null,
+  "starts_left": false,
+  "stamp": "1234.568\n",
+  "age": 65.43200000000002,
+  "start_ref": 7000.0,
+  "start_ref_early": null,
+  "boot_file": "{\"boot_time\": 1.5, \"panics\": [], \"seen\": 2}",
+  "log": [
+   "RESUME from state/paused.json refused: state/paused.json: an entry is not pid -> start time; no pid signalled from it, the file is kept (test why)",
+   "RESUME pids [700] skipped [] (test why)",
+   "PAUSE record not updated: state/paused.json: an entry is not pid -> start time; the file is kept",
+   "SAFE MODE on: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "SAFE MODE off: mm on"
+  ]
+ },
+ "systemd": {
+  "units": {
+   "com.example.mm.service": "[Unit]\nDescription=machine-manager supervisor\nStartLimitIntervalSec=0\n[Service]\nType=simple\nEnvironment=\"MM_DATA=/d a/t\\\"a\"\nEnvironment=\"PATH=/usr/bin:/bin\"\nTimeoutStopSec=30s\nExecStart=\"/opt/m m/bin/mm\" \"--x=%%h$$y\" \"run\" \"--allow-live-slots\"\nExecStopPost=\"/opt/m m/bin/mm\" \"--x=%%h$$y\" \"recover-paused\"\nRestart=always\nRestartSec=10s\nKillMode=control-group\n[Install]\nWantedBy=default.target\n",
+   "com.example.mm-watchdog.service": "[Unit]\nDescription=machine-manager watchdog\n[Service]\nType=oneshot\nEnvironment=\"MM_DATA=/d a/t\\\"a\"\nEnvironment=\"PATH=/usr/bin:/bin\"\nTimeoutStopSec=30s\nExecStart=\"/opt/m m/bin/mm\" \"--x=%%h$$y\" \"watchdog\"\nSuccessExitStatus=1\n",
+   "com.example.mm-watchdog.timer": "[Unit]\nDescription=machine-manager watchdog timer\n[Timer]\nOnActiveSec=1s\nOnUnitActiveSec=60s\nAccuracySec=1s\nUnit=com.example.mm-watchdog.service\n[Install]\nWantedBy=timers.target\n"
+  },
+  "quoted": [
+   [
+    "plain",
+    false,
+    "\"plain\""
+   ],
+   [
+    "plain",
+    true,
+    "\"plain\""
+   ],
+   [
+    "a\\b\"c",
+    false,
+    "\"a\\\\b\\\"c\""
+   ],
+   [
+    "a\\b\"c",
+    true,
+    "\"a\\\\b\\\"c\""
+   ],
+   [
+    "l1\nl2\r",
+    false,
+    "\"l1\\nl2\\r\""
+   ],
+   [
+    "l1\nl2\r",
+    true,
+    "\"l1\\nl2\\r\""
+   ],
+   [
+    "50%",
+    false,
+    "\"50%%\""
+   ],
+   [
+    "50%",
+    true,
+    "\"50%%\""
+   ],
+   [
+    "$HOME",
+    false,
+    "\"$HOME\""
+   ],
+   [
+    "$HOME",
+    true,
+    "\"$$HOME\""
+   ]
+  ]
+ },
+ "trims": [
+  {
+   "name": "no_marker",
+   "argv_tail": [
+    "--marker-file",
+    "MARK",
+    "--marker-text",
+    "go cache"
+   ],
+   "marker": "other",
+   "files": [
+    [
+     "ab/old",
+     300,
+     86400
+    ],
+    [
+     "ab/new",
+     20,
+     0
+    ],
+    [
+     "cd/o2",
+     7,
+     7200
+    ],
+    [
+     "xyz/o3",
+     5,
+     86400
+    ],
+    [
+     "MARK",
+     5,
+     86400
+    ]
+   ],
+   "rc": 2,
+   "stdout": "E_NOT_CACHE not the expected cache: {T}/cache-no_marker; fix: check profile trim.cache and its marker\n",
+   "lines": [
+    "KEEP rule=trim path={T}/cache-no_marker guard=not the expected cache (marker missing) machine=m1 v=1"
+   ],
+   "left": [
+    "MARK",
+    "ab/new",
+    "ab/old",
+    "cd/o2",
+    "xyz/o3"
+   ]
+  },
+  {
+   "name": "dry",
+   "argv_tail": [
+    "--marker-file",
+    "MARK",
+    "--marker-text",
+    "go cache",
+    "--dry"
+   ],
+   "marker": "a go cache v2",
+   "files": [
+    [
+     "ab/old",
+     300,
+     86400
+    ],
+    [
+     "ab/new",
+     20,
+     0
+    ],
+    [
+     "cd/o2",
+     7,
+     7200
+    ],
+    [
+     "xyz/o3",
+     5,
+     86400
+    ],
+    [
+     "MARK",
+     13,
+     86400
+    ]
+   ],
+   "rc": 0,
+   "stdout": "would_trim entries=1 bytes=300\n",
+   "lines": [
+    "WOULD-DELETE rule=trim path={T}/cache-dry bytes=300 guard=pass: live_tools=none entries=1 age>360min machine=m1 v=1"
+   ],
+   "left": [
+    "MARK",
+    "ab/new",
+    "ab/old",
+    "cd/o2",
+    "xyz/o3"
+   ]
+  },
+  {
+   "name": "real",
+   "argv_tail": [
+    "--age",
+    "30",
+    "--machine",
+    "mx"
+   ],
+   "marker": null,
+   "files": [
+    [
+     "ab/old",
+     300,
+     86400
+    ],
+    [
+     "ab/new",
+     20,
+     0
+    ],
+    [
+     "cd/o2",
+     7,
+     7200
+    ],
+    [
+     "xyz/o3",
+     5,
+     86400
+    ]
+   ],
+   "rc": 0,
+   "stdout": "trimmed entries=2 bytes=307\n",
+   "lines": [
+    "DELETE rule=trim path={T}/cache-real bytes=307 guard=pass: live_tools=none before and after the find entries=2 age>30min machine=mx v=1"
+   ],
+   "left": [
+    "ab/new",
+    "xyz/o3"
+   ]
+  }
+ ],
+ "recovery_valid": {
+  "record": {
+   "100": "A",
+   "200": "B",
+   "300": "C",
+   "400": "D0",
+   "500": "E",
+   "600": "F"
+  },
+  "starts": {
+   "100": "A",
+   "200": "B2",
+   "400": "D",
+   "500": "E",
+   "700": "G"
+  },
+  "kill_errors": {
+   "500": 1,
+   "600": 3
+  },
+  "added": "{\"100\": \"A\", \"200\": \"B\", \"300\": \"C\", \"400\": \"D0\", \"500\": \"E\", \"600\": \"F\"}",
+  "done": [
+   100,
+   700
+  ],
+  "after": "{\"300\": \"C\", \"500\": \"E\"}",
+  "log": [
+   "RESUME start time unreadable for pid 300; record kept (test why)",
+   "RESUME pid 500 failed; record kept (test why): PermissionError(1, 'Operation not permitted')",
+   "RESUME pids [100, 700] skipped [200, 300, 400, 500, 600] (test why)"
+  ],
+  "signals": [
+   [
+    100,
+    "SIGCONT"
+   ],
+   [
+    300,
+    0
+   ],
+   [
+    500,
+    "SIGCONT"
+   ],
+   [
+    600,
+    0
+   ],
+   [
+    700,
+    "SIGCONT"
+   ]
+  ],
+  "dropped": "{\"500\": \"E\"}",
+  "empty": [],
+  "log2": [
+   "RESUME start time unreadable for pid 300; record kept (test why)",
+   "RESUME pid 500 failed; record kept (test why): PermissionError(1, 'Operation not permitted')",
+   "RESUME pids [100, 700] skipped [200, 300, 400, 500, 600] (test why)"
+  ]
+ }
+}

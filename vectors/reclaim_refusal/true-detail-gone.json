@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-gone",
+ "expected": {
+  "detail": "",
+  "reason": "gone"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "gone": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

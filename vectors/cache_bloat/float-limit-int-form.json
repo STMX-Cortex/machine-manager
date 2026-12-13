@@ -1,0 +1,11 @@
+{
+ "case": "float-limit-int-form",
+ "expected": "BLOAT",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 20.0,
+  "nbytes": 20000000000
+ },
+ "settings": "base",
+ "settings_over": {}
+}

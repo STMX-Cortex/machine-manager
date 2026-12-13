@@ -1,0 +1,18 @@
+{
+ "case": "false-before-a-later-hit",
+ "expected": {
+  "detail": "pid 12 has /opt/example/trees/old-a",
+  "reason": "in_use"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": false,
+   "gone": null,
+   "in_use": "pid 12 has /opt/example/trees/old-a",
+   "kept": ""
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

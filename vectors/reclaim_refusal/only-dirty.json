@@ -1,0 +1,15 @@
+{
+ "case": "only-dirty",
+ "expected": {
+  "detail": "fixture detail of dirty",
+  "reason": "dirty"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": "fixture detail of dirty"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

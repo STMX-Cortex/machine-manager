@@ -31,7 +31,7 @@ Use the README roadmap as the source when its details change.
 
 ## Tools
 
-Use Python 3.11 or newer. The project uses the Python standard library only.
+Use the Rust toolchain that `rust/rust-toolchain.toml` pins (rustup installs it).
 Ensure `git`, `ps`, and `lsof` are available. On Ubuntu, `procps` provides `ps`.
 Some tests use `/usr/bin/git`; check that path during setup.
 No project service must run before the tests.
@@ -43,15 +43,15 @@ Paste this request into the Cloud environment setup chat:
 ```text
 Prepare this repository for Linux development.
 Read AGENTS.md, CLOUD.md, README.md, and PORTING.md.
-Use Python 3.11 or newer. Ensure git, ps, and lsof are available.
+Use the pinned Rust toolchain. Ensure git, ps, and lsof are available.
 Check that /usr/bin/git exists.
 Use the existing test fixtures and temporary data folders.
 Do not copy a live machine profile, credentials, queue, or runtime data.
 Do not install or start machine-manager as a persistent service.
 Run these commands from the repository root:
-  python3 -I tests/run_tests.py
-  python3 -I tests/run_vectors.py
-Record the commit, Python version, platform, commands, exit codes, and summaries.
+  cd rust && cargo test --locked --workspace
+  cd rust && cargo test --locked -p mm-conformance --test vectors
+Record the commit, toolchain version, platform, commands, exit codes, and summaries.
 List skipped tests and their reasons from tests/results/.
 Report failures. Keep all safety guards and test assertions in place.
 Report the Mac checks that still remain.
@@ -65,7 +65,7 @@ Copy useful reports into the task result before its saved state expires.
 ## GitHub Actions
 
 The `Tests` workflow runs the full suite and decision vectors for every pull request
-and push to `main`, on Ubuntu 24.04 and macOS 15 with Python 3.11 and 3.14.
+and push to `main`, on Ubuntu 24.04 and macOS 15 with the pinned Rust toolchain.
 Each matrix job runs independently, reports failures and skip reasons in its job summary,
 and uploads `tests/results/` as an artifact for 14 days, including on test failure.
 The workflow uses the test fixtures and does not install a persistent supervisor.
@@ -78,7 +78,7 @@ suppression and resource identity/unit matching), evaluates a real alert, and ex
 A separate Grafana integration job uses a digest-pinned official Grafana 13.3.0 image, a random temporary admin
 password and read-only provisioning. It verifies health, anonymous API rejection, the datasource UID and both
 dashboards via the Grafana API, then removes its container/data. It does not check browser rendering or send
-notifications. Grafana/Docker are not required for the normal Python suite.
+notifications. Grafana/Docker are not required for the normal Rust suite.
 
 These hosted runner checks cover platform compatibility. Real systemd user service
 recovery and collection/placement between the owner's machines still need target-host

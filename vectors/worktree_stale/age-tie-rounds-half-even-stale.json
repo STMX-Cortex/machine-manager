@@ -1,0 +1,23 @@
+{
+ "case": "age-tie-rounds-half-even-stale",
+ "expected": {
+  "immediate": false,
+  "state": "STALE",
+  "why": "untouched 24.2 h (limit 1 h)"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": 1799912700.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 1,
+   "superseded": false
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

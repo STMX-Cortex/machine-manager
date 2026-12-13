@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
   <key>Label</key><string>org.machine-manager.collect</string>
   <key>ProgramArguments</key><array>
-    <string>/ABS/PYTHON3</string><string>-I</string><string>/ABS/MACHINE_MANAGER/bin/mm</string>
+    <string>/ABS/MACHINE_MANAGER/bin/mm</string>
     <string>collect</string><string>--profile</string><string>/ABS/PROFILE.toml</string>
     <string>--data</string><string>/ABS/MM_DATA</string>
   </array>

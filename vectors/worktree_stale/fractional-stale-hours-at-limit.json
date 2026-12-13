@@ -1,0 +1,23 @@
+{
+ "case": "fractional-stale-hours-at-limit",
+ "expected": {
+  "immediate": false,
+  "state": "STALE",
+  "why": "untouched 0.5 h (limit 0.5 h)"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": 1799998200.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 0.5,
+   "superseded": false
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

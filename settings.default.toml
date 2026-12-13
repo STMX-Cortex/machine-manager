@@ -166,6 +166,14 @@ evidence_keep_days = 7  # days
 cleanup_list_hours = 24  # h
 cleanup_attention_gb = 10  # GB (10^9 bytes); cleanup list ATTENTION at or above this; 0 = off; default 10; range 0-10000; authority: the owner
 
+[hygiene]
+# Worktree and cache hygiene: mm reclaim (the profile's stale_hours and caches rules, and its [hygiene] table).
+apply_enabled = false  # bool; false: mm reclaim --apply refuses (exit 3, apply_disabled); authority: the owner
+scheduled = false  # bool; true and apply_enabled: the supervisor runs mm reclaim --apply after each cleanup-list pass
+lsof_timeout_s = 20  # s; range 1-120; the in-use check of one path (lsof, or the /proc scan on Linux)
+walk_limit_s = 60  # s; range 1-600; one size and newest-mtime walk of one path; longer = UNKNOWN
+walk_max_files = 2000000  # files; range 1000-10000000; one walk of one path; more = UNKNOWN
+
 [trim]
 # The guarded build cache trim (an exclusive queue call).
 age_minutes = 360  # min

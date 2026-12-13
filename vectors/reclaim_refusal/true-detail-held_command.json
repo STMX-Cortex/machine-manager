@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-held_command",
+ "expected": {
+  "detail": "",
+  "reason": "held_command"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "held_command": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

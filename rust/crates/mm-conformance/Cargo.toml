@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "mm-conformance"
+description = "The port's test crate: runs every vector in vectors/ against the Rust crates (PORTING.md, Vectors)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+mm-base = { workspace = true }
+mm-alerts = { workspace = true }
+mm-decide = { workspace = true }
+mm-storage = { workspace = true }
+mm-read = { workspace = true }
+mm-storage-collect = { workspace = true }
+mm-jobs = { workspace = true }
+mm-adapters = { workspace = true }

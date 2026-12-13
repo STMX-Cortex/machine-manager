@@ -1,0 +1,15 @@
+{
+ "case": "only-in_use",
+ "expected": {
+  "detail": "fixture detail of in_use",
+  "reason": "in_use"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use": "fixture detail of in_use"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,15 @@
+{
+ "case": "only-changed",
+ "expected": {
+  "detail": "fixture detail of changed",
+  "reason": "changed"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": "fixture detail of changed"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

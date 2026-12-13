@@ -1,0 +1,11 @@
+{
+ "case": "gib-is-over-one-gb",
+ "expected": "BLOAT",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 1,
+  "nbytes": 1073741824
+ },
+ "settings": "base",
+ "settings_over": {}
+}

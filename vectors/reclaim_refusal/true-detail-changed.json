@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-changed",
+ "expected": {
+  "detail": "",
+  "reason": "changed"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

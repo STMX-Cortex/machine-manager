@@ -1,0 +1,15 @@
+{
+ "case": "only-gone",
+ "expected": {
+  "detail": "fixture detail of gone",
+  "reason": "gone"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "gone": "fixture detail of gone"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

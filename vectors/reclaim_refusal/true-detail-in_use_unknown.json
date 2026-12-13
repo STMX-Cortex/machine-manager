@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-in_use_unknown",
+ "expected": {
+  "detail": "",
+  "reason": "in_use_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use_unknown": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

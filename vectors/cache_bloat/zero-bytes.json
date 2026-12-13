@@ -1,0 +1,11 @@
+{
+ "case": "zero-bytes",
+ "expected": "OK",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 20,
+  "nbytes": 0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,5 @@
+# One compiler for the whole port, on macOS and Linux. The Linux target lets macOS type-check the Linux code.
+[toolchain]
+channel = "1.99.0"
+components = ["clippy", "rustfmt"]
+targets = ["x86_64-unknown-linux-gnu"]

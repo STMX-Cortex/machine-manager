@@ -1,0 +1,306 @@
+{
+ "cases": [
+  {
+   "name": "amber",
+   "tick_s": 10,
+   "status_time": 995.0,
+   "fail_at": null,
+   "readings": [
+    [
+     70,
+     0,
+     null
+    ],
+    [
+     70,
+     0,
+     null
+    ],
+    [
+     66,
+     0,
+     null
+    ],
+    [
+     66,
+     0,
+     null
+    ],
+    [
+     61,
+     10,
+     null
+    ],
+    [
+     61,
+     10,
+     null
+    ],
+    [
+     57,
+     10,
+     "AMBER"
+    ],
+    [
+     57,
+     10,
+     "AMBER"
+    ]
+   ],
+   "expect": {
+    "kind": "drill",
+    "drill": "memory",
+    "step_mb": 1024,
+    "time_limit_s": 900,
+    "floor_free_pct": 45,
+    "steps": [
+     {
+      "t": 4.0,
+      "held_mb": 1024,
+      "free_pct": 66,
+      "swap_used_mb": 0,
+      "comp_mb": 100,
+      "state": null
+     },
+     {
+      "t": 8.0,
+      "held_mb": 2048,
+      "free_pct": 61,
+      "swap_used_mb": 10,
+      "comp_mb": 100,
+      "state": null
+     },
+     {
+      "t": 12.0,
+      "held_mb": 3072,
+      "free_pct": 57,
+      "swap_used_mb": 10,
+      "comp_mb": 100,
+      "state": "AMBER"
+     }
+    ],
+    "before": {
+     "free_pct": 70,
+     "swap_used_mb": 0,
+     "comp_mb": 100,
+     "state": null,
+     "status_fresh": true
+    },
+    "machine_id": "m1",
+    "schema_version": 1,
+    "stop_reason": "supervisor AMBER",
+    "stop_s": 15.0,
+    "checks": {
+     "amber_reached": true,
+     "slot_decision": true,
+     "alert_pushed": true,
+     "alert_in_hook": true
+    },
+    "passed": true,
+    "file_text": true,
+    "file_name": "drill-"
+   }
+  },
+  {
+   "name": "floor",
+   "tick_s": 10,
+   "status_time": 995.0,
+   "fail_at": null,
+   "readings": [
+    [
+     40,
+     0,
+     null
+    ],
+    [
+     40,
+     0,
+     null
+    ],
+    [
+     22,
+     0,
+     null
+    ],
+    [
+     22,
+     0,
+     null
+    ],
+    [
+     14,
+     0,
+     null
+    ],
+    [
+     14,
+     0,
+     null
+    ]
+   ],
+   "expect": {
+    "kind": "drill",
+    "drill": "memory",
+    "step_mb": 1024,
+    "time_limit_s": 900,
+    "floor_free_pct": 45,
+    "steps": [],
+    "before": {
+     "free_pct": 40,
+     "swap_used_mb": 0,
+     "comp_mb": 100,
+     "state": null,
+     "status_fresh": true
+    },
+    "machine_id": "m1",
+    "schema_version": 1,
+    "stop_reason": "floor: free 40% <= 45%",
+    "stop_s": 3.0,
+    "checks": {
+     "amber_reached": false,
+     "slot_decision": true,
+     "alert_pushed": true,
+     "alert_in_hook": true
+    },
+    "passed": false,
+    "file_text": true,
+    "file_name": "drill-"
+   }
+  },
+  {
+   "name": "child_fails",
+   "tick_s": 10,
+   "status_time": 995.0,
+   "fail_at": 2,
+   "readings": [
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ],
+    [
+     80,
+     0,
+     null
+    ]
+   ],
+   "expect": {
+    "kind": "drill",
+    "drill": "memory",
+    "step_mb": 1024,
+    "time_limit_s": 900,
+    "floor_free_pct": 45,
+    "steps": [
+     {
+      "t": 4.0,
+      "held_mb": 1024,
+      "free_pct": 80,
+      "swap_used_mb": 0,
+      "comp_mb": 100,
+      "state": null
+     },
+     {
+      "t": 8.0,
+      "held_mb": 2048,
+      "free_pct": 80,
+      "swap_used_mb": 0,
+      "comp_mb": 100,
+      "state": null
+     }
+    ],
+    "before": {
+     "free_pct": 80,
+     "swap_used_mb": 0,
+     "comp_mb": 100,
+     "state": null,
+     "status_fresh": true
+    },
+    "machine_id": "m1",
+    "schema_version": 1,
+    "stop_reason": "error: RuntimeError('the drill child ended')",
+    "stop_s": 11.0,
+    "checks": {
+     "amber_reached": false,
+     "slot_decision": true,
+     "alert_pushed": true,
+     "alert_in_hook": true
+    },
+    "passed": false,
+    "file_text": true,
+    "file_name": "drill-"
+   }
+  },
+  {
+   "name": "stale_status",
+   "tick_s": 10,
+   "status_time": 900.0,
+   "fail_at": null,
+   "readings": [
+    [
+     80,
+     0,
+     null
+    ]
+   ],
+   "expect": {
+    "refused": "E_DRILL supervisor status not fresh; fix: mm start, then retry"
+   }
+  },
+  {
+   "name": "slow_tick",
+   "tick_s": 30,
+   "status_time": 995.0,
+   "fail_at": null,
+   "readings": [
+    [
+     80,
+     0,
+     null
+    ]
+   ],
+   "expect": {
+    "refused": "E_DRILL schedule.tick_s 30 is over 20 s: the drill trusts status.json only up to 30 s old; fix: set schedule.tick_s to 20 or less for the drill"
+   }
+  }
+ ]
+}

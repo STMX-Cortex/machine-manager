@@ -426,7 +426,8 @@
          "git_worktrees",
          "git_branches",
          "stale_children",
-         "paths"
+         "paths",
+         "caches"
         ]
        }
       },
@@ -437,6 +438,27 @@
           "const": "git_worktrees"
          },
          "keep": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "stale_hours": {
+          "type": "number"
+         },
+         "stale_gb": {
+          "type": "number"
+         },
+         "superseded_marker": {
+          "type": "string",
+          "minLength": 1
+         },
+         "pins_file": {
+          "type": "string",
+          "minLength": 1
+         },
+         "pins": {
           "type": "array",
           "items": {
            "type": "string",
@@ -455,8 +477,83 @@
           ]
          }
         }
+       },
+       {
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "type": {
+          "const": "caches"
+         },
+         "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "max_gb": {
+          "type": "number"
+         },
+         "protected": {
+          "type": "boolean"
+         },
+         "queue_independent": {
+          "type": "boolean"
+         },
+         "min_age_hours": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "id",
+         "paths"
+        ],
+        "additionalProperties": false
        }
       ]
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "hygiene": {
+   "type": "object",
+   "description": "Whole-machine guards of mm reclaim (README.md, Worktree and cache hygiene).",
+   "properties": {
+    "holds_files": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "holds_keys": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "hold_command": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "hold_command_timeout_s": {
+     "type": "number"
+    },
+    "protect": {
+     "type": "array",
+     "description": "Absolute paths or fnmatch globs, each starting with /, ~ or a {placeholder}.",
+     "items": {
+      "type": "string",
+      "pattern": "^(/|~|\\{[a-z_]+\\})"
      }
     }
    },

@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ported direct-call Python tests for jobs, recovery, deletes, drills and the supervisor (work group T4). Tests only.
+[package]
+name = "mm-tests-jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+mm = { workspace = true }
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-read = { workspace = true }
+mm-plat = { workspace = true }
+mm-alerts = { workspace = true }
+mm-jobs = { workspace = true }
+mm-adapters = { workspace = true }
+mm-super = { workspace = true }
+serde_json = { workspace = true }
+rustix = { workspace = true }
+
+[[bin]]
+name = "mm-t4-drill-child"
+path = "src/bin/drill_child.rs"
+test = false
+
+[[bin]]
+name = "mm-t4-cachetrim"
+path = "src/bin/cachetrim.rs"
+test = false
+
+# Same CLI entry point, built locally even for a single-crate recovery test.
+[[bin]]
+name = "mm-r6-jobs-fixture"
+path = "../mm-tests-parity/src/bin/mm_t6_mm.rs"
+test = false

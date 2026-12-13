@@ -1,0 +1,27 @@
+[package]
+name = "mm-sys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# mm-sys alone holds foreign calls (PORT.md, Safety). It copies the workspace lints but allows `unsafe`;
+# every `unsafe` block carries a `// SAFETY:` comment (clippy::undocumented_unsafe_blocks is denied in lib.rs).
+[lints.rust]
+unsafe_code = "allow"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"
+arithmetic_side_effects = "warn"
+dbg_macro = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[dependencies]
+rustix = { workspace = true }
+libc = { workspace = true } # macOS foreign calls, and the password database on every system (passwd.rs)

@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-unmerged",
+ "expected": {
+  "detail": "",
+  "reason": "unmerged"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "unmerged": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

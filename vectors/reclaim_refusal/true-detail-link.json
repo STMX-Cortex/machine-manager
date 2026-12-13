@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-link",
+ "expected": {
+  "detail": "",
+  "reason": "link"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "link": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

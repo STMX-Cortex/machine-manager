@@ -1,0 +1,20 @@
+{
+ "case": "key-order-does-not-matter",
+ "expected": {
+  "detail": "held by /opt/example",
+  "reason": "held"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": "1 changed",
+   "fresh": "touched",
+   "held": "held by /opt/example",
+   "held_command": "exit 1",
+   "in_use": "pid 1",
+   "queue_busy": "busy: .slot.1"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

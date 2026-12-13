@@ -1,0 +1,225 @@
+{
+ "git": [
+  "/usr/bin/git",
+  "-c",
+  "user.name=t",
+  "-c",
+  "user.email=nobody",
+  "-c",
+  "commit.gpgsign=false"
+ ],
+ "cfg": {
+  "cleanup": [
+   {
+    "id": "trees",
+    "type": "git_worktrees",
+    "repo": "{t}/repo",
+    "roots": [
+     "{t}/wt"
+    ],
+    "merged_into": "main",
+    "keep": [
+     "keep*"
+    ],
+    "inner_caches": [
+     ".cache"
+    ],
+    "inner_id": "tree-cache"
+   },
+   {
+    "id": "branches",
+    "type": "git_branches",
+    "repo": "{t}/repo",
+    "patterns": [
+     "feat-*"
+    ]
+   }
+  ]
+ },
+ "steps": [
+  [
+   "mkdir",
+   "repo"
+  ],
+  [
+   "git",
+   "repo",
+   "init",
+   "-q",
+   "-b",
+   "main"
+  ],
+  [
+   "write",
+   "repo/f.txt",
+   "one\n"
+  ],
+  [
+   "git",
+   "repo",
+   "add",
+   "f.txt"
+  ],
+  [
+   "git",
+   "repo",
+   "commit",
+   "-q",
+   "-m",
+   "one"
+  ],
+  [
+   "mkdir",
+   "wt"
+  ],
+  [
+   "mkdir",
+   "wt/plain"
+  ],
+  [
+   "git",
+   "repo",
+   "worktree",
+   "add",
+   "-q",
+   "-b",
+   "feat-clean",
+   "{t}/wt/clean"
+  ],
+  [
+   "mkdir",
+   "wt/clean/.cache"
+  ],
+  [
+   "git",
+   "repo",
+   "worktree",
+   "add",
+   "-q",
+   "-b",
+   "feat-dirty",
+   "{t}/wt/dirty"
+  ],
+  [
+   "write",
+   "wt/dirty/new.txt",
+   "x"
+  ],
+  [
+   "git",
+   "repo",
+   "worktree",
+   "add",
+   "-q",
+   "-b",
+   "feat-keep",
+   "{t}/wt/keepme"
+  ],
+  [
+   "git",
+   "repo",
+   "worktree",
+   "add",
+   "-q",
+   "-b",
+   "feat-t",
+   "{t}/wt/tampered"
+  ],
+  [
+   "append",
+   "wt/tampered/.git",
+   " "
+  ],
+  [
+   "git",
+   "repo",
+   "worktree",
+   "add",
+   "-q",
+   "-b",
+   "feat-c2",
+   "{t}/wt/clean2"
+  ],
+  [
+   "link",
+   "wt/clean2/.cache",
+   "../.."
+  ]
+ ],
+ "items": [
+  {
+   "rule": "trees",
+   "path": "{T}/wt/clean",
+   "why": "merged into main and clean",
+   "bytes": null,
+   "command": "git -C {T}/repo worktree remove {T}/wt/clean"
+  },
+  {
+   "rule": "tree-cache",
+   "path": "{T}/wt/clean/.cache",
+   "why": "a worktree's own cache (goes with its worktree)",
+   "bytes": null,
+   "command": "rm -rf {T}/wt/clean/.cache"
+  },
+  {
+   "rule": "tree-cache",
+   "path": "{T}/wt/clean2/.cache",
+   "verb": "KEEP",
+   "why": "a link: {T}/wt/clean2/.cache",
+   "bytes": null,
+   "command": null,
+   "link": true
+  },
+  {
+   "rule": "trees",
+   "path": "{T}/wt/keepme",
+   "verb": "KEEP",
+   "why": "kept by the profile (keep: keep*)",
+   "bytes": null,
+   "command": null
+  },
+  {
+   "rule": "trees",
+   "path": "{T}/wt/tampered",
+   "verb": "KEEP",
+   "why": ".git does not read exactly its listed gitdir",
+   "bytes": null,
+   "command": null
+  },
+  {
+   "rule": "branches",
+   "path": "feat-c2",
+   "why": "local branch matching ['feat-*']",
+   "bytes": null,
+   "command": "git -C {T}/repo branch -D feat-c2"
+  },
+  {
+   "rule": "branches",
+   "path": "feat-clean",
+   "why": "local branch matching ['feat-*']",
+   "bytes": null,
+   "command": "git -C {T}/repo branch -D feat-clean"
+  },
+  {
+   "rule": "branches",
+   "path": "feat-dirty",
+   "why": "local branch matching ['feat-*']",
+   "bytes": null,
+   "command": "git -C {T}/repo branch -D feat-dirty"
+  },
+  {
+   "rule": "branches",
+   "path": "feat-keep",
+   "why": "local branch matching ['feat-*']",
+   "bytes": null,
+   "command": "git -C {T}/repo branch -D feat-keep"
+  },
+  {
+   "rule": "branches",
+   "path": "feat-t",
+   "why": "local branch matching ['feat-*']",
+   "bytes": null,
+   "command": "git -C {T}/repo branch -D feat-t"
+  }
+ ]
+}

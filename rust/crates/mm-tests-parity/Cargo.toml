@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ported Python tests for slot hysteresis (tests/test_slot_hysteresis.py) and IDLE_WITH_WORK / READY_WORK_STALE
+# (tests/test_idle_work.py), work group T6. Tests only; the fixtures of mm-tests-jobs are reused.
+[package]
+name = "mm-tests-parity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+mm-tests-jobs = { path = "../mm-tests-jobs" }
+mm-base = { workspace = true }
+mm-decide = { workspace = true }
+mm-read = { workspace = true }
+mm-alerts = { workspace = true }
+mm-jobs = { workspace = true }
+mm-super = { workspace = true }
+mm-export = { workspace = true }
+mm-storage = { workspace = true }
+mm = { workspace = true }
+serde_json = { workspace = true }
+rustix = { workspace = true }
+jiff = { workspace = true }
+regex = { workspace = true }
+
+# The `mm` command for the CLI cases (`mm on`, `mm restart --clear-safe`, `mm settings show`, `mm status --json`,
+# `mm explain`): the port's own entry point, built next to the test binaries.
+[[bin]]
+name = "mm-t6-mm"
+path = "src/bin/mm_t6_mm.rs"
+test = false

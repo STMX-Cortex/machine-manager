@@ -1,0 +1,14258 @@
+{
+"defaults": [
+[
+"mode.slot_writes",
+"off"
+],
+[
+"mode.slots_file",
+""
+],
+[
+"mode.observe",
+true
+],
+[
+"schedule.tick_s",
+10
+],
+[
+"schedule.disk_s",
+300
+],
+[
+"schedule.ps_s",
+30
+],
+[
+"schedule.minute_s",
+60
+],
+[
+"schedule.metrics_s",
+60
+],
+[
+"schedule.readings_check_hours",
+24
+],
+[
+"schedule.watchdog_s",
+60
+],
+[
+"slots.floor",
+2
+],
+[
+"slots.ceiling",
+8
+],
+[
+"slots.raise_green_minutes",
+15
+],
+[
+"slots.raise_requires_waiting",
+1
+],
+[
+"slots.hold_after_red_minutes",
+30
+],
+[
+"slots.hold_after_trim_minutes",
+30
+],
+[
+"slots.amber_step_interval_s",
+120
+],
+[
+"slots.raise_free_margin_pct",
+5
+],
+[
+"slots.raise_hold_after_down_minutes",
+15
+],
+[
+"slots.green_free_pct",
+55
+],
+[
+"slots.green_load5",
+8
+],
+[
+"slots.green_load1_per_core",
+0.8
+],
+[
+"slots.green_sys_pct",
+25
+],
+[
+"slots.amber_free_pct",
+50
+],
+[
+"slots.amber_swap_growth_mb_30m",
+100
+],
+[
+"slots.amber_comp_mb",
+5120
+],
+[
+"slots.amber_load5",
+14
+],
+[
+"slots.amber_sys_pct",
+30
+],
+[
+"slots.red_free_pct",
+35
+],
+[
+"slots.red_swap_growth_mb_60s",
+512
+],
+[
+"slots.red_comp_growth_mb_60s",
+1024
+],
+[
+"slots.red_segments_pct",
+70
+],
+[
+"slots.red_swap_used_of_total_pct",
+90
+],
+[
+"slots.red_sys_pct",
+40
+],
+[
+"slots.red_sys_needs_memory_sign",
+true
+],
+[
+"slots.red_sys_comp_growth_mb_60s",
+256
+],
+[
+"slots.red_load1_per_core",
+2.0
+],
+[
+"slots.red_disk_gb",
+20
+],
+[
+"slots.red_comp_mb",
+0
+],
+[
+"slots.green_disk_gb",
+0
+],
+[
+"slots.sustain_samples",
+2
+],
+[
+"slots.cores",
+0
+],
+[
+"launch_gate.enabled",
+false
+],
+[
+"launch_gate.max_minutes",
+5
+],
+[
+"pause_newest_call.enabled",
+false
+],
+[
+"pause_newest_call.resume_after_green_s",
+120
+],
+[
+"pause_newest_call.lsof_timeout_s",
+10
+],
+[
+"pause_newest_call.max_minutes",
+0
+],
+[
+"disk.low_gb",
+40
+],
+[
+"disk.recover_gb",
+45
+],
+[
+"disk.trend_hours",
+6
+],
+[
+"disk.cache_attention_gb",
+30
+],
+[
+"disk.cache_action_gb",
+45
+],
+[
+"disk.cache_action_disk_gb",
+50
+],
+[
+"disk.sizes_interval_minutes",
+30
+],
+[
+"usage.codex_attention_pct",
+95
+],
+[
+"usage.codex_action_pct",
+98
+],
+[
+"usage.claude_action_pct",
+98
+],
+[
+"usage.claude_projection_pct",
+95
+],
+[
+"usage.claude_5h_attention_pct",
+85
+],
+[
+"usage.watch_state_max_age_s",
+1800
+],
+[
+"usage.read_clock_allowance_s",
+5
+],
+[
+"queue.wait_minutes",
+20
+],
+[
+"queue.waits_over_20_per_hour",
+3
+],
+[
+"queue.long_call_minutes",
+20
+],
+[
+"queue.head_block_minutes",
+10
+],
+[
+"queue.slot_cpu_cores",
+4
+],
+[
+"queue.placement_max_mac_wait_minutes",
+20
+],
+[
+"queue.wide_free_pct",
+50
+],
+[
+"queue.idle_room_minutes",
+30
+],
+[
+"queue.default_run_minutes",
+10
+],
+[
+"ready_work.idle_minutes",
+15
+],
+[
+"ready_work.stale_minutes",
+90
+],
+[
+"github.included_minutes",
+3000
+],
+[
+"github.allowed_gross_usd",
+0
+],
+[
+"github.near_minutes",
+2400
+],
+[
+"github.pace_minutes",
+2700
+],
+[
+"github.reserve_minutes",
+300
+],
+[
+"github.stuck_queued_minutes",
+45
+],
+[
+"github.stuck_running_minutes",
+170
+],
+[
+"github.read_interval_s",
+600
+],
+[
+"github.stale_minutes",
+30
+],
+[
+"github.near_gross_pct",
+85
+],
+[
+"github.stop_minutes",
+3000
+],
+[
+"github.watch_interval_s",
+120
+],
+[
+"github.done_alert_minutes",
+60
+],
+[
+"other.fseventsd_mb",
+1000
+],
+[
+"other.cache_5m_share_pct",
+10
+],
+[
+"other.cache_5m_min_tokens_m",
+1
+],
+[
+"other.recipient_tool_wait_minutes",
+12
+],
+[
+"other.load_log_max_age_s",
+180
+],
+[
+"other.heartbeat_max_age_s",
+90
+],
+[
+"other.status_fresh_s",
+60
+],
+[
+"other.resume_gap_s",
+300
+],
+[
+"repeat.action_minutes",
+30
+],
+[
+"repeat.attention_hours",
+3
+],
+[
+"repeat.clear_after_minutes",
+5
+],
+[
+"banner.enabled",
+false
+],
+[
+"hook.log_input_keys",
+false
+],
+[
+"hook.remind_waiter_minutes",
+60
+],
+[
+"hook.subagent_model_replies",
+20
+],
+[
+"hook.subagent_model_scan_mb",
+16
+],
+[
+"deletes.enabled",
+false
+],
+[
+"deletes.interval_minutes",
+180
+],
+[
+"deletes.lsof_timeout_s",
+30
+],
+[
+"deletes.evidence_keep_days",
+7
+],
+[
+"deletes.cleanup_list_hours",
+24
+],
+[
+"deletes.cleanup_attention_gb",
+10
+],
+[
+"hygiene.apply_enabled",
+false
+],
+[
+"hygiene.scheduled",
+false
+],
+[
+"hygiene.lsof_timeout_s",
+20
+],
+[
+"hygiene.walk_limit_s",
+60
+],
+[
+"hygiene.walk_max_files",
+2000000
+],
+[
+"trim.age_minutes",
+360
+],
+[
+"trim.wait_s",
+60
+],
+[
+"trim.drained_minutes",
+2
+],
+[
+"trim.needed_after_minutes",
+60
+],
+[
+"evidence.slots",
+20
+],
+[
+"evidence.window_minutes",
+30
+],
+[
+"self.max_rss_mb",
+200
+],
+[
+"self.max_tick_s",
+30
+],
+[
+"self.slow_ticks",
+3
+],
+[
+"self.bad_reading_ticks",
+6
+],
+[
+"self.min_free_mb",
+200
+],
+[
+"self.max_slot_changes_per_hour",
+12
+],
+[
+"self.crash_loop_starts",
+3
+],
+[
+"self.crash_loop_minutes",
+15
+],
+[
+"self.watchdog_stale_s",
+180
+],
+[
+"self.resume_paused_after_s",
+120
+],
+[
+"self.restart_wait_s",
+30
+],
+[
+"self.start_grace_s",
+90
+],
+[
+"self.stop_deadline_s",
+8
+],
+[
+"safe_mode.slots",
+5
+],
+[
+"heartbeat.url",
+""
+],
+[
+"heartbeat.every_min",
+5
+],
+[
+"heartbeat.timeout_s",
+10
+],
+[
+"linux.psi_warn_pct",
+10
+],
+[
+"linux.psi_critical_pct",
+10
+]
+],
+"validate": [
+{
+"set": {
+"linux.psi_warn_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: -1000000000.0 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": true
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: True is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": -1
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: -1 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: 'a\"b' is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": "x"
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: 'x' is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": 0.1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"linux.psi_warn_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"linux.psi_warn_pct": -0.9
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: -0.9 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_warn_pct": 100.5
+},
+"drop": [],
+"bad": [
+"linux.psi_warn_pct: 100.5 is not num in 0.1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"linux.psi_warn_pct"
+],
+"bad": [
+"linux.psi_warn_pct: missing"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": true
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: True is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: {'a': 1} is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"linux.psi_critical_pct": ""
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: '' is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": 0
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: 0 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": 0.1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"linux.psi_critical_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"linux.psi_critical_pct": -0.9
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: -0.9 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"linux.psi_critical_pct": 100.5
+},
+"drop": [],
+"bad": [
+"linux.psi_critical_pct: 100.5 is not num in 0.1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"linux.psi_critical_pct"
+],
+"bad": [
+"linux.psi_critical_pct: missing"
+]
+},
+{
+"set": {
+"mode.slot_writes": ""
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: '' is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": "it's"
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: \"it's\" is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": 0.5
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: 0.5 is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": false
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: False is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": "x"
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: 'x' is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": null
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: None is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": null
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: None is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": 0
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: 0 is not choice:off|test|live"
+]
+},
+{
+"set": {
+"mode.slot_writes": 0
+},
+"drop": [],
+"bad": [
+"mode.slot_writes: 0 is not choice:off|test|live"
+]
+},
+{
+"set": {},
+"drop": [
+"mode.slot_writes"
+],
+"bad": [
+"mode.slot_writes: missing"
+]
+},
+{
+"set": {
+"mode.slots_file": true
+},
+"drop": [],
+"bad": [
+"mode.slots_file: True is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": -1
+},
+"drop": [],
+"bad": [
+"mode.slots_file: -1 is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": "it's"
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"mode.slots_file": ""
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"mode.slots_file": false
+},
+"drop": [],
+"bad": [
+"mode.slots_file: False is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": null
+},
+"drop": [],
+"bad": [
+"mode.slots_file: None is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": null
+},
+"drop": [],
+"bad": [
+"mode.slots_file: None is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": 0
+},
+"drop": [],
+"bad": [
+"mode.slots_file: 0 is not str"
+]
+},
+{
+"set": {
+"mode.slots_file": 0
+},
+"drop": [],
+"bad": [
+"mode.slots_file: 0 is not str"
+]
+},
+{
+"set": {},
+"drop": [
+"mode.slots_file"
+],
+"bad": [
+"mode.slots_file: missing"
+]
+},
+{
+"set": {
+"mode.observe": true
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"mode.observe": 0.5
+},
+"drop": [],
+"bad": [
+"mode.observe: 0.5 is not bool"
+]
+},
+{
+"set": {
+"mode.observe": -1
+},
+"drop": [],
+"bad": [
+"mode.observe: -1 is not bool"
+]
+},
+{
+"set": {
+"mode.observe": "x"
+},
+"drop": [],
+"bad": [
+"mode.observe: 'x' is not bool"
+]
+},
+{
+"set": {
+"mode.observe": 1000000000.0
+},
+"drop": [],
+"bad": [
+"mode.observe: 1000000000.0 is not bool"
+]
+},
+{
+"set": {
+"mode.observe": null
+},
+"drop": [],
+"bad": [
+"mode.observe: None is not bool"
+]
+},
+{
+"set": {
+"mode.observe": null
+},
+"drop": [],
+"bad": [
+"mode.observe: None is not bool"
+]
+},
+{
+"set": {
+"mode.observe": 0
+},
+"drop": [],
+"bad": [
+"mode.observe: 0 is not bool"
+]
+},
+{
+"set": {
+"mode.observe": 0
+},
+"drop": [],
+"bad": [
+"mode.observe: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"mode.observe"
+],
+"bad": [
+"mode.observe: missing"
+]
+},
+{
+"set": {
+"schedule.tick_s": false
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: False is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: 'a\"b' is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: -1000000000.0 is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: {'a': 1} is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: 1000000000.0 is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.tick_s": 30
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.tick_s": 4
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: 4 is not num in 5..30"
+]
+},
+{
+"set": {
+"schedule.tick_s": 30.5
+},
+"drop": [],
+"bad": [
+"schedule.tick_s: 30.5 is not num in 5..30"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.tick_s"
+],
+"bad": [
+"schedule.tick_s: missing"
+]
+},
+{
+"set": {
+"schedule.disk_s": ""
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: '' is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: 1000000000.0 is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": "it's"
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: \"it's\" is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": -1
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: -1 is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": "x"
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: 'x' is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.disk_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.disk_s": 59
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: 59 is not num in 60..600"
+]
+},
+{
+"set": {
+"schedule.disk_s": 600.5
+},
+"drop": [],
+"bad": [
+"schedule.disk_s: 600.5 is not num in 60..600"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.disk_s"
+],
+"bad": [
+"schedule.disk_s: missing"
+]
+},
+{
+"set": {
+"schedule.ps_s": 1
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: 1 is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": "x"
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: 'x' is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": 0.5
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: 0.5 is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": true
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: True is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": null
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: None is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.ps_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.ps_s": 9
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: 9 is not num in 10..60"
+]
+},
+{
+"set": {
+"schedule.ps_s": 60.5
+},
+"drop": [],
+"bad": [
+"schedule.ps_s: 60.5 is not num in 10..60"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.ps_s"
+],
+"bad": [
+"schedule.ps_s: missing"
+]
+},
+{
+"set": {
+"schedule.minute_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: {'a': 1} is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": true
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: True is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": 0.5
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: 0.5 is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": ""
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: '' is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: 1000000000.0 is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.minute_s": 300
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.minute_s": 9
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: 9 is not num in 10..300"
+]
+},
+{
+"set": {
+"schedule.minute_s": 300.5
+},
+"drop": [],
+"bad": [
+"schedule.minute_s: 300.5 is not num in 10..300"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.minute_s"
+],
+"bad": [
+"schedule.minute_s: missing"
+]
+},
+{
+"set": {
+"schedule.metrics_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: 1000000000.0 is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": 0.5
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: 0.5 is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: {'a': 1} is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: -1000000000.0 is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": true
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: True is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.metrics_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.metrics_s": 9
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: 9 is not num in 10..600"
+]
+},
+{
+"set": {
+"schedule.metrics_s": 600.5
+},
+"drop": [],
+"bad": [
+"schedule.metrics_s: 600.5 is not num in 10..600"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.metrics_s"
+],
+"bad": [
+"schedule.metrics_s: missing"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": false
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: False is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": 1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: 1000000000.0 is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": "it's"
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: \"it's\" is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": -1000000000.0
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: -1000000000.0 is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": "a\"b"
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: 'a\"b' is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.readings_check_hours": 168
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.readings_check_hours": 0
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: 0 is not num in 1..168"
+]
+},
+{
+"set": {
+"schedule.readings_check_hours": 168.5
+},
+"drop": [],
+"bad": [
+"schedule.readings_check_hours: 168.5 is not num in 1..168"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.readings_check_hours"
+],
+"bad": [
+"schedule.readings_check_hours: missing"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": 3.0
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: 3.0 is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": ""
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: '' is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": 0.5
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: 0.5 is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: 'a\"b' is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": "it's"
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: \"it's\" is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.watchdog_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"schedule.watchdog_s": 9
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: 9 is not int in 10..600"
+]
+},
+{
+"set": {
+"schedule.watchdog_s": 600.5
+},
+"drop": [],
+"bad": [
+"schedule.watchdog_s: 600.5 is not int in 10..600"
+]
+},
+{
+"set": {},
+"drop": [
+"schedule.watchdog_s"
+],
+"bad": [
+"schedule.watchdog_s: missing"
+]
+},
+{
+"set": {
+"slots.floor": ""
+},
+"drop": [],
+"bad": [
+"slots.floor: '' is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.floor": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.floor: 1000000000.0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.floor": false
+},
+"drop": [],
+"bad": [
+"slots.floor: False is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.floor": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.floor": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.floor: -1000000000.0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.floor": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.floor": 16
+},
+"drop": [],
+"bad": [
+"slots.floor > slots.ceiling"
+]
+},
+{
+"set": {
+"slots.floor": 0
+},
+"drop": [],
+"bad": [
+"slots.floor: 0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.floor": 16.5
+},
+"drop": [],
+"bad": [
+"slots.floor: 16.5 is not int in 1..16"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.floor"
+],
+"bad": [
+"slots.floor: missing"
+]
+},
+{
+"set": {
+"slots.ceiling": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.ceiling: {'a': 1} is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.ceiling": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.ceiling: [1] is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.ceiling": 0
+},
+"drop": [],
+"bad": [
+"slots.ceiling: 0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.ceiling": 1
+},
+"drop": [],
+"bad": [
+"slots.floor > slots.ceiling"
+]
+},
+{
+"set": {
+"slots.ceiling": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.ceiling: 1000000000.0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.ceiling": 1
+},
+"drop": [],
+"bad": [
+"slots.floor > slots.ceiling"
+]
+},
+{
+"set": {
+"slots.ceiling": 16
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.ceiling": 0
+},
+"drop": [],
+"bad": [
+"slots.ceiling: 0 is not int in 1..16"
+]
+},
+{
+"set": {
+"slots.ceiling": 16.5
+},
+"drop": [],
+"bad": [
+"slots.ceiling: 16.5 is not int in 1..16"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.ceiling"
+],
+"bad": [
+"slots.ceiling: missing"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: \"it's\" is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": 0
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: 0 is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": null
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: None is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": false
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: False is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": true
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: True is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_green_minutes": 240
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_green_minutes": 0
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: 0 is not num in 1..240"
+]
+},
+{
+"set": {
+"slots.raise_green_minutes": 240.5
+},
+"drop": [],
+"bad": [
+"slots.raise_green_minutes: 240.5 is not num in 1..240"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.raise_green_minutes"
+],
+"bad": [
+"slots.raise_green_minutes: missing"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_requires_waiting": ""
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: '' is not int in 0..100"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: 1000000000.0 is not int in 0..100"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": null
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: None is not int in 0..100"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": 0.5
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: 0.5 is not int in 0..100"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_requires_waiting": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_requires_waiting": -1
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: -1 is not int in 0..100"
+]
+},
+{
+"set": {
+"slots.raise_requires_waiting": 100.5
+},
+"drop": [],
+"bad": [
+"slots.raise_requires_waiting: 100.5 is not int in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.raise_requires_waiting"
+],
+"bad": [
+"slots.raise_requires_waiting: missing"
+]
+},
+{
+"set": {
+"slots.hold_after_red_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.hold_after_red_minutes: 'a\"b' is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_red_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"slots.hold_after_red_minutes: \"it's\" is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_red_minutes": -1
+},
+"drop": [],
+"bad": [
+"slots.hold_after_red_minutes: -1 is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_red_minutes": 600.5
+},
+"drop": [],
+"bad": [
+"slots.hold_after_red_minutes: 600.5 is not num in 0..600"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.hold_after_red_minutes"
+],
+"bad": [
+"slots.hold_after_red_minutes: missing"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: 1000000000.0 is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: 'a\"b' is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": ""
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: '' is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: {'a': 1} is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": -1
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: -1 is not num in 0..600"
+]
+},
+{
+"set": {
+"slots.hold_after_trim_minutes": 600.5
+},
+"drop": [],
+"bad": [
+"slots.hold_after_trim_minutes: 600.5 is not num in 0..600"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.hold_after_trim_minutes"
+],
+"bad": [
+"slots.hold_after_trim_minutes: missing"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: {'a': 1} is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": true
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: True is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: [1] is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": 0
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: 0 is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": "it's"
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: \"it's\" is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_step_interval_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_step_interval_s": 9
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: 9 is not num in 10..3600"
+]
+},
+{
+"set": {
+"slots.amber_step_interval_s": 3600.5
+},
+"drop": [],
+"bad": [
+"slots.amber_step_interval_s: 3600.5 is not num in 10..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_step_interval_s"
+],
+"bad": [
+"slots.amber_step_interval_s: missing"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: 'a\"b' is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: -1 is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": "x"
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: 'x' is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: -1000000000.0 is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": ""
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: '' is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_free_margin_pct": 50
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_free_margin_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: -1 is not num in 0..50"
+]
+},
+{
+"set": {
+"slots.raise_free_margin_pct": 50.5
+},
+"drop": [],
+"bad": [
+"slots.raise_free_margin_pct: 50.5 is not num in 0..50"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.raise_free_margin_pct"
+],
+"bad": [
+"slots.raise_free_margin_pct: missing"
+]
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.raise_hold_after_down_minutes: -1000000000.0 is not num in 0..240"
+]
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"slots.raise_hold_after_down_minutes: \"it's\" is not num in 0..240"
+]
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.raise_hold_after_down_minutes: 1000000000.0 is not num in 0..240"
+]
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 240
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": -1
+},
+"drop": [],
+"bad": [
+"slots.raise_hold_after_down_minutes: -1 is not num in 0..240"
+]
+},
+{
+"set": {
+"slots.raise_hold_after_down_minutes": 240.5
+},
+"drop": [],
+"bad": [
+"slots.raise_hold_after_down_minutes: 240.5 is not num in 0..240"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.raise_hold_after_down_minutes"
+],
+"bad": [
+"slots.raise_hold_after_down_minutes: missing"
+]
+},
+{
+"set": {
+"slots.green_free_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: 'a\"b' is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_free_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: 1000000000.0 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_free_pct": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: [1] is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_free_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_free_pct": ""
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: '' is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_free_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_free_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_free_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_free_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.green_free_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.green_free_pct"
+],
+"bad": [
+"slots.green_free_pct: missing"
+]
+},
+{
+"set": {
+"slots.green_load5": true
+},
+"drop": [],
+"bad": [
+"slots.green_load5: True is not num in 0..200"
+]
+},
+{
+"set": {
+"slots.green_load5": null
+},
+"drop": [],
+"bad": [
+"slots.green_load5: None is not num in 0..200"
+]
+},
+{
+"set": {
+"slots.green_load5": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load5": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load5": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.green_load5: -1000000000.0 is not num in 0..200"
+]
+},
+{
+"set": {
+"slots.green_load5": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load5": 200
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load5": -1
+},
+"drop": [],
+"bad": [
+"slots.green_load5: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"slots.green_load5": 200.5
+},
+"drop": [],
+"bad": [
+"slots.green_load5: 200.5 is not num in 0..200"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.green_load5"
+],
+"bad": [
+"slots.green_load5: missing"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": true
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: True is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": "x"
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: 'x' is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_sys_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: {'a': 1} is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": null
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: None is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_sys_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_sys_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.green_sys_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.green_sys_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.green_sys_pct"
+],
+"bad": [
+"slots.green_sys_pct: missing"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": "it's"
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: \"it's\" is not num in 0.1..4"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": null
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: None is not num in 0.1..4"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load1_per_core": -1
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: -1 is not num in 0.1..4"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: -1000000000.0 is not num in 0.1..4"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": 0.1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load1_per_core": 4
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_load1_per_core": -0.9
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: -0.9 is not num in 0.1..4"
+]
+},
+{
+"set": {
+"slots.green_load1_per_core": 4.5
+},
+"drop": [],
+"bad": [
+"slots.green_load1_per_core: 4.5 is not num in 0.1..4"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.green_load1_per_core"
+],
+"bad": [
+"slots.green_load1_per_core: missing"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 3.0
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": "x"
+},
+"drop": [],
+"bad": [
+"slots.amber_free_pct: 'x' is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 1
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 0
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": true
+},
+"drop": [],
+"bad": [
+"slots.amber_free_pct: True is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 0
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_free_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_free_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.amber_free_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_free_pct"
+],
+"bad": [
+"slots.amber_free_pct: missing"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": false
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: False is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": "x"
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: 'x' is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: 'a\"b' is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": null
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: None is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": 0
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: 0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_swap_growth_mb_30m": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.amber_swap_growth_mb_30m: 100000.5 is not num in 1..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_swap_growth_mb_30m"
+],
+"bad": [
+"slots.amber_swap_growth_mb_30m: missing"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": null
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: None is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_comp_mb": false
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: False is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: -1 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: [1] is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_comp_mb": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_comp_mb": 0
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: 0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.amber_comp_mb": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.amber_comp_mb: 100000.5 is not num in 1..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_comp_mb"
+],
+"bad": [
+"slots.amber_comp_mb: missing"
+]
+},
+{
+"set": {
+"slots.amber_load5": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: 'a\"b' is not num in 0..500"
+]
+},
+{
+"set": {
+"slots.amber_load5": ""
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: '' is not num in 0..500"
+]
+},
+{
+"set": {
+"slots.amber_load5": true
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: True is not num in 0..500"
+]
+},
+{
+"set": {
+"slots.amber_load5": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_load5": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: -1 is not num in 0..500"
+]
+},
+{
+"set": {
+"slots.amber_load5": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_load5": 500
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_load5": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: -1 is not num in 0..500"
+]
+},
+{
+"set": {
+"slots.amber_load5": 500.5
+},
+"drop": [],
+"bad": [
+"slots.amber_load5: 500.5 is not num in 0..500"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_load5"
+],
+"bad": [
+"slots.amber_load5: missing"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_sys_pct": "it's"
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: \"it's\" is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": true
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: True is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: 'a\"b' is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_sys_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.amber_sys_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.amber_sys_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.amber_sys_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.amber_sys_pct"
+],
+"bad": [
+"slots.amber_sys_pct: missing"
+]
+},
+{
+"set": {
+"slots.red_free_pct": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_free_pct": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_free_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_free_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_free_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct: -1000000000.0 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_free_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_free_pct": 100
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.red_free_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_free_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_free_pct"
+],
+"bad": [
+"slots.red_free_pct: missing"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: [1] is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": false
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: False is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": true
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: True is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": ""
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: '' is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: {'a': 1} is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": 0
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: 0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_swap_growth_mb_60s": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.red_swap_growth_mb_60s: 100000.5 is not num in 1..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_swap_growth_mb_60s"
+],
+"bad": [
+"slots.red_swap_growth_mb_60s: missing"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": null
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: None is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": false
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: False is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: -1000000000.0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": "it's"
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: \"it's\" is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": "x"
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: 'x' is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": 0
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: 0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_growth_mb_60s": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.red_comp_growth_mb_60s: 100000.5 is not num in 1..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_comp_growth_mb_60s"
+],
+"bad": [
+"slots.red_comp_growth_mb_60s: missing"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: 'a\"b' is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: {'a': 1} is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: 1000000000.0 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": true
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: True is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": null
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: None is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_segments_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_segments_pct": 0
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: 0 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_segments_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.red_segments_pct: 100.5 is not num in 1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_segments_pct"
+],
+"bad": [
+"slots.red_segments_pct: missing"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: 1000000000.0 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": "x"
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: 'x' is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": true
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: True is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: -1 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 0.5
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: 0.5 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 0
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: 0 is not num in 1..100"
+]
+},
+{
+"set": {
+"slots.red_swap_used_of_total_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.red_swap_used_of_total_pct: 100.5 is not num in 1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_swap_used_of_total_pct"
+],
+"bad": [
+"slots.red_swap_used_of_total_pct: missing"
+]
+},
+{
+"set": {
+"slots.red_sys_pct": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_sys_pct: 1000000000.0 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_sys_pct": "it's"
+},
+"drop": [],
+"bad": [
+"slots.red_sys_pct: \"it's\" is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_sys_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_pct": true
+},
+"drop": [],
+"bad": [
+"slots.red_sys_pct: True is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_sys_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_pct": -1
+},
+"drop": [],
+"bad": [
+"slots.red_sys_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"slots.red_sys_pct": 100.5
+},
+"drop": [],
+"bad": [
+"slots.red_sys_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_sys_pct"
+],
+"bad": [
+"slots.red_sys_pct: missing"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": ""
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: '' is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": 1
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: 1 is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: {'a': 1} is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: [1] is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: -1000000000.0 is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": null
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: None is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": null
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: None is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": 0
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: 0 is not bool"
+]
+},
+{
+"set": {
+"slots.red_sys_needs_memory_sign": 0
+},
+"drop": [],
+"bad": [
+"slots.red_sys_needs_memory_sign: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_sys_needs_memory_sign"
+],
+"bad": [
+"slots.red_sys_needs_memory_sign: missing"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: [1] is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": -1
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: -1 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": "it's"
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: \"it's\" is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: {'a': 1} is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": ""
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: '' is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": 0
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: 0 is not num in 1..100000"
+]
+},
+{
+"set": {
+"slots.red_sys_comp_growth_mb_60s": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: 100000.5 is not num in 1..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_sys_comp_growth_mb_60s"
+],
+"bad": [
+"slots.red_sys_comp_growth_mb_60s: missing"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: 'a\"b' is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: -1000000000.0 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": -1
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: -1 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": "x"
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: 'x' is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": false
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: False is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": 0.1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_load1_per_core": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_load1_per_core": -0.9
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: -0.9 is not num in 0.1..100"
+]
+},
+{
+"set": {
+"slots.red_load1_per_core": 100.5
+},
+"drop": [],
+"bad": [
+"slots.red_load1_per_core: 100.5 is not num in 0.1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_load1_per_core"
+],
+"bad": [
+"slots.red_load1_per_core: missing"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": true
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: True is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": false
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: False is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_disk_gb": "a\"b"
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: 'a\"b' is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": ""
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: '' is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_disk_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_disk_gb": -1
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: -1 is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.red_disk_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"slots.red_disk_gb: 10000.5 is not num in 0..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_disk_gb"
+],
+"bad": [
+"slots.red_disk_gb: missing"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: -1000000000.0 is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: 1000000000.0 is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": "x"
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: 'x' is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": ""
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: '' is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: {'a': 1} is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_comp_mb": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.red_comp_mb": -1
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: -1 is not num in 0..100000"
+]
+},
+{
+"set": {
+"slots.red_comp_mb": 100000.5
+},
+"drop": [],
+"bad": [
+"slots.red_comp_mb: 100000.5 is not num in 0..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.red_comp_mb"
+],
+"bad": [
+"slots.red_comp_mb: missing"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": null
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb: None is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 0.5
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb must be 0 or >= slots.red_disk_gb"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": ""
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb: '' is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_disk_gb": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb: 1000000000.0 is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_disk_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.green_disk_gb": -1
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb: -1 is not num in 0..10000"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb: 10000.5 is not num in 0..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.green_disk_gb"
+],
+"bad": [
+"slots.green_disk_gb: missing"
+]
+},
+{
+"set": {
+"slots.sustain_samples": "x"
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: 'x' is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": ""
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: '' is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: {'a': 1} is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": false
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: False is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": 1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: 1000000000.0 is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.sustain_samples": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.sustain_samples": 0
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: 0 is not int in 1..10"
+]
+},
+{
+"set": {
+"slots.sustain_samples": 10.5
+},
+"drop": [],
+"bad": [
+"slots.sustain_samples: 10.5 is not int in 1..10"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.sustain_samples"
+],
+"bad": [
+"slots.sustain_samples: missing"
+]
+},
+{
+"set": {
+"slots.cores": [
+1
+]
+},
+"drop": [],
+"bad": [
+"slots.cores: [1] is not int in 0..512"
+]
+},
+{
+"set": {
+"slots.cores": true
+},
+"drop": [],
+"bad": [
+"slots.cores: True is not int in 0..512"
+]
+},
+{
+"set": {
+"slots.cores": -1000000000.0
+},
+"drop": [],
+"bad": [
+"slots.cores: -1000000000.0 is not int in 0..512"
+]
+},
+{
+"set": {
+"slots.cores": null
+},
+"drop": [],
+"bad": [
+"slots.cores: None is not int in 0..512"
+]
+},
+{
+"set": {
+"slots.cores": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.cores": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.cores": 512
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.cores": -1
+},
+"drop": [],
+"bad": [
+"slots.cores: -1 is not int in 0..512"
+]
+},
+{
+"set": {
+"slots.cores": 512.5
+},
+"drop": [],
+"bad": [
+"slots.cores: 512.5 is not int in 0..512"
+]
+},
+{
+"set": {},
+"drop": [
+"slots.cores"
+],
+"bad": [
+"slots.cores: missing"
+]
+},
+{
+"set": {
+"launch_gate.enabled": 3.0
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: 3.0 is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": 1
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: 1 is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": ""
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: '' is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: {'a': 1} is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": "it's"
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: \"it's\" is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": null
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: None is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": null
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: None is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": 0
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"launch_gate.enabled": 0
+},
+"drop": [],
+"bad": [
+"launch_gate.enabled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"launch_gate.enabled"
+],
+"bad": [
+"launch_gate.enabled: missing"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: \"it's\" is not num in 0..120"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"launch_gate.max_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: 'a\"b' is not num in 0..120"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": null
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: None is not num in 0..120"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": ""
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: '' is not num in 0..120"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"launch_gate.max_minutes": 120
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"launch_gate.max_minutes": -1
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: -1 is not num in 0..120"
+]
+},
+{
+"set": {
+"launch_gate.max_minutes": 120.5
+},
+"drop": [],
+"bad": [
+"launch_gate.max_minutes: 120.5 is not num in 0..120"
+]
+},
+{
+"set": {},
+"drop": [
+"launch_gate.max_minutes"
+],
+"bad": [
+"launch_gate.max_minutes: missing"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": null
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: None is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": ""
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: '' is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": 3.0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: 3.0 is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": 0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: {'a': 1} is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": null
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: None is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": null
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: None is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": 0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"pause_newest_call.enabled": 0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.enabled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"pause_newest_call.enabled"
+],
+"bad": [
+"pause_newest_call.enabled: missing"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 0.5
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: 0.5 is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 1
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: 1 is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: {'a': 1} is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 3.0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: 3.0 is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": true
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: True is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 9
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: 9 is not num in 10..3600"
+]
+},
+{
+"set": {
+"pause_newest_call.resume_after_green_s": 3600.5
+},
+"drop": [],
+"bad": [
+"pause_newest_call.resume_after_green_s: 3600.5 is not num in 10..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"pause_newest_call.resume_after_green_s"
+],
+"bad": [
+"pause_newest_call.resume_after_green_s: missing"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": "x"
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: 'x' is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": false
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: False is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 0.5
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: 0.5 is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: 0 is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": true
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: True is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: 0 is not num in 1..60"
+]
+},
+{
+"set": {
+"pause_newest_call.lsof_timeout_s": 60.5
+},
+"drop": [],
+"bad": [
+"pause_newest_call.lsof_timeout_s: 60.5 is not num in 1..60"
+]
+},
+{
+"set": {},
+"drop": [
+"pause_newest_call.lsof_timeout_s"
+],
+"bad": [
+"pause_newest_call.lsof_timeout_s: missing"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": "x"
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: 'x' is not num in 0..1440"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": [
+1
+]
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: [1] is not num in 0..1440"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.max_minutes": null
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: None is not num in 0..1440"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: -1000000000.0 is not num in 0..1440"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.max_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"pause_newest_call.max_minutes": -1
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: -1 is not num in 0..1440"
+]
+},
+{
+"set": {
+"pause_newest_call.max_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"pause_newest_call.max_minutes: 1440.5 is not num in 0..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"pause_newest_call.max_minutes"
+],
+"bad": [
+"pause_newest_call.max_minutes: missing"
+]
+},
+{
+"set": {
+"banner.enabled": true
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"banner.enabled": 3.0
+},
+"drop": [],
+"bad": [
+"banner.enabled: 3.0 is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"banner.enabled: {'a': 1} is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": null
+},
+"drop": [],
+"bad": [
+"banner.enabled: None is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": 0.5
+},
+"drop": [],
+"bad": [
+"banner.enabled: 0.5 is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": null
+},
+"drop": [],
+"bad": [
+"banner.enabled: None is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": null
+},
+"drop": [],
+"bad": [
+"banner.enabled: None is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": 0
+},
+"drop": [],
+"bad": [
+"banner.enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"banner.enabled": 0
+},
+"drop": [],
+"bad": [
+"banner.enabled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"banner.enabled"
+],
+"bad": [
+"banner.enabled: missing"
+]
+},
+{
+"set": {
+"disk.low_gb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.low_gb": "it's"
+},
+"drop": [],
+"bad": [
+"disk.low_gb: \"it's\" is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.low_gb": true
+},
+"drop": [],
+"bad": [
+"disk.low_gb: True is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.low_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.low_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.low_gb": false
+},
+"drop": [],
+"bad": [
+"disk.low_gb: False is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.low_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.low_gb": 10000
+},
+"drop": [],
+"bad": [
+"disk.low_gb >= disk.recover_gb"
+]
+},
+{
+"set": {
+"disk.low_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.low_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.low_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"disk.low_gb: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.low_gb"
+],
+"bad": [
+"disk.low_gb: missing"
+]
+},
+{
+"set": {
+"disk.recover_gb": -1000000000.0
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: -1000000000.0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": "a\"b"
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: 'a\"b' is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": false
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: False is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": 1000000000.0
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: 1000000000.0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: {'a': 1} is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": 1
+},
+"drop": [],
+"bad": [
+"disk.low_gb >= disk.recover_gb"
+]
+},
+{
+"set": {
+"disk.recover_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.recover_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.recover_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"disk.recover_gb: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.recover_gb"
+],
+"bad": [
+"disk.recover_gb: missing"
+]
+},
+{
+"set": {
+"disk.trend_hours": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.trend_hours": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"disk.trend_hours: {'a': 1} is not num in 0.5..72"
+]
+},
+{
+"set": {
+"disk.trend_hours": -1
+},
+"drop": [],
+"bad": [
+"disk.trend_hours: -1 is not num in 0.5..72"
+]
+},
+{
+"set": {
+"disk.trend_hours": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.trend_hours": false
+},
+"drop": [],
+"bad": [
+"disk.trend_hours: False is not num in 0.5..72"
+]
+},
+{
+"set": {
+"disk.trend_hours": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.trend_hours": 72
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.trend_hours": -0.5
+},
+"drop": [],
+"bad": [
+"disk.trend_hours: -0.5 is not num in 0.5..72"
+]
+},
+{
+"set": {
+"disk.trend_hours": 72.5
+},
+"drop": [],
+"bad": [
+"disk.trend_hours: 72.5 is not num in 0.5..72"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.trend_hours"
+],
+"bad": [
+"disk.trend_hours: missing"
+]
+},
+{
+"set": {
+"disk.cache_attention_gb": -1
+},
+"drop": [],
+"bad": [
+"disk.cache_attention_gb: -1 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_attention_gb": 0.5
+},
+"drop": [],
+"bad": [
+"disk.cache_attention_gb: 0.5 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_attention_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_attention_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.cache_attention_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_attention_gb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_attention_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_attention_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_attention_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.cache_attention_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_attention_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"disk.cache_attention_gb: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.cache_attention_gb"
+],
+"bad": [
+"disk.cache_attention_gb: missing"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": "x"
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: 'x' is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": "a\"b"
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: 'a\"b' is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": [
+1
+]
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: [1] is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": null
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: None is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"disk.cache_action_gb: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.cache_action_gb"
+],
+"bad": [
+"disk.cache_action_gb: missing"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 0.5
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: 0.5 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": false
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: False is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 1000000000.0
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: 1000000000.0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 0
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"disk.cache_action_disk_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"disk.cache_action_disk_gb: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.cache_action_disk_gb"
+],
+"bad": [
+"disk.cache_action_disk_gb: missing"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": "it's"
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct: \"it's\" is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": [
+1
+]
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct: [1] is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.codex_attention_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.codex_attention_pct": "a\"b"
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct: 'a\"b' is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.codex_attention_pct": 200
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct > usage.codex_action_pct"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": 200.5
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct: 200.5 is not num in 0..200"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.codex_attention_pct"
+],
+"bad": [
+"usage.codex_attention_pct: missing"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": true
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: True is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": false
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: False is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": ""
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: '' is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": "it's"
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: \"it's\" is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": 1
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct > usage.codex_action_pct"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": 0
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct > usage.codex_action_pct"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": 200
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.codex_action_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.codex_action_pct": 200.5
+},
+"drop": [],
+"bad": [
+"usage.codex_action_pct: 200.5 is not num in 0..200"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.codex_action_pct"
+],
+"bad": [
+"usage.codex_action_pct: missing"
+]
+},
+{
+"set": {
+"usage.claude_action_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.claude_action_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_action_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_action_pct": false
+},
+"drop": [],
+"bad": [
+"usage.claude_action_pct: False is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_action_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_action_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"usage.claude_action_pct: 1000000000.0 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_action_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_action_pct": 200
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_action_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.claude_action_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_action_pct": 200.5
+},
+"drop": [],
+"bad": [
+"usage.claude_action_pct: 200.5 is not num in 0..200"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.claude_action_pct"
+],
+"bad": [
+"usage.claude_action_pct: missing"
+]
+},
+{
+"set": {
+"usage.claude_projection_pct": "x"
+},
+"drop": [],
+"bad": [
+"usage.claude_projection_pct: 'x' is not num in 0..1000"
+]
+},
+{
+"set": {
+"usage.claude_projection_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_projection_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"usage.claude_projection_pct: -1000000000.0 is not num in 0..1000"
+]
+},
+{
+"set": {
+"usage.claude_projection_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_projection_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"usage.claude_projection_pct: {'a': 1} is not num in 0..1000"
+]
+},
+{
+"set": {
+"usage.claude_projection_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_projection_pct": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_projection_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.claude_projection_pct: -1 is not num in 0..1000"
+]
+},
+{
+"set": {
+"usage.claude_projection_pct": 1000.5
+},
+"drop": [],
+"bad": [
+"usage.claude_projection_pct: 1000.5 is not num in 0..1000"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.claude_projection_pct"
+],
+"bad": [
+"usage.claude_projection_pct: missing"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": true
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: True is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: {'a': 1} is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: -1000000000.0 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": ""
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: '' is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": 200
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": -1
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: -1 is not num in 0..200"
+]
+},
+{
+"set": {
+"usage.claude_5h_attention_pct": 200.5
+},
+"drop": [],
+"bad": [
+"usage.claude_5h_attention_pct: 200.5 is not num in 0..200"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.claude_5h_attention_pct"
+],
+"bad": [
+"usage.claude_5h_attention_pct: missing"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": -1
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: -1 is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": 1
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: 1 is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": true
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: True is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: 'a\"b' is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: -1000000000.0 is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.watch_state_max_age_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.watch_state_max_age_s": 59
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: 59 is not num in 60..86400"
+]
+},
+{
+"set": {
+"usage.watch_state_max_age_s": 86400.5
+},
+"drop": [],
+"bad": [
+"usage.watch_state_max_age_s: 86400.5 is not num in 60..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.watch_state_max_age_s"
+],
+"bad": [
+"usage.watch_state_max_age_s: missing"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: -1000000000.0 is not num in 0..60"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": ""
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: '' is not num in 0..60"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: [1] is not num in 0..60"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.read_clock_allowance_s": -1
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: -1 is not num in 0..60"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.read_clock_allowance_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"usage.read_clock_allowance_s": -1
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: -1 is not num in 0..60"
+]
+},
+{
+"set": {
+"usage.read_clock_allowance_s": 60.5
+},
+"drop": [],
+"bad": [
+"usage.read_clock_allowance_s: 60.5 is not num in 0..60"
+]
+},
+{
+"set": {},
+"drop": [
+"usage.read_clock_allowance_s"
+],
+"bad": [
+"usage.read_clock_allowance_s: missing"
+]
+},
+{
+"set": {
+"queue.wait_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: \"it's\" is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.wait_minutes": -1
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: -1 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.wait_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.wait_minutes": ""
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: '' is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.wait_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: {'a': 1} is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.wait_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.wait_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.wait_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.wait_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"queue.wait_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.wait_minutes"
+],
+"bad": [
+"queue.wait_minutes: missing"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": 0
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": true
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: True is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": "it's"
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: \"it's\" is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": "x"
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: 'x' is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: {'a': 1} is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": 0
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"queue.waits_over_20_per_hour": 1000.5
+},
+"drop": [],
+"bad": [
+"queue.waits_over_20_per_hour: 1000.5 is not int in 1..1000"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.waits_over_20_per_hour"
+],
+"bad": [
+"queue.waits_over_20_per_hour: missing"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: \"it's\" is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": [
+1
+]
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: [1] is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": true
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: True is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: 1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.long_call_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.long_call_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.long_call_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"queue.long_call_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.long_call_minutes"
+],
+"bad": [
+"queue.long_call_minutes: missing"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: 'a\"b' is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": true
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: True is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.head_block_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.head_block_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.head_block_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"queue.head_block_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.head_block_minutes"
+],
+"bad": [
+"queue.head_block_minutes: missing"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": null
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: None is not num in 0.5..64"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": "x"
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: 'x' is not num in 0.5..64"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": "it's"
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: \"it's\" is not num in 0.5..64"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": [
+1
+]
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: [1] is not num in 0.5..64"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.slot_cpu_cores": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.slot_cpu_cores": 64
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.slot_cpu_cores": -0.5
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: -0.5 is not num in 0.5..64"
+]
+},
+{
+"set": {
+"queue.slot_cpu_cores": 64.5
+},
+"drop": [],
+"bad": [
+"queue.slot_cpu_cores: 64.5 is not num in 0.5..64"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.slot_cpu_cores"
+],
+"bad": [
+"queue.slot_cpu_cores: missing"
+]
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": false
+},
+"drop": [],
+"bad": [
+"queue.placement_max_mac_wait_minutes: False is not num in 0..1440"
+]
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": true
+},
+"drop": [],
+"bad": [
+"queue.placement_max_mac_wait_minutes: True is not num in 0..1440"
+]
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": -1
+},
+"drop": [],
+"bad": [
+"queue.placement_max_mac_wait_minutes: -1 is not num in 0..1440"
+]
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": -1
+},
+"drop": [],
+"bad": [
+"queue.placement_max_mac_wait_minutes: -1 is not num in 0..1440"
+]
+},
+{
+"set": {
+"queue.placement_max_mac_wait_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"queue.placement_max_mac_wait_minutes: 1440.5 is not num in 0..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.placement_max_mac_wait_minutes"
+],
+"bad": [
+"queue.placement_max_mac_wait_minutes: missing"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": -1
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: {'a': 1} is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": "it's"
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: \"it's\" is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": false
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: False is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": "x"
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: 'x' is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.wide_free_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.wide_free_pct": -1
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"queue.wide_free_pct": 100.5
+},
+"drop": [],
+"bad": [
+"queue.wide_free_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.wide_free_pct"
+],
+"bad": [
+"queue.wide_free_pct: missing"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": false
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: False is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": null
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: None is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: 'a\"b' is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: \"it's\" is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.idle_room_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.idle_room_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"queue.idle_room_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"queue.idle_room_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.idle_room_minutes"
+],
+"bad": [
+"queue.idle_room_minutes: missing"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: -1000000000.0 is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": null
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: None is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: 0.5 is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": -1
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: -1 is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": true
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: True is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"ready_work.idle_minutes": 120
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"ready_work.idle_minutes": 4
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: 4 is not num in 5..120"
+]
+},
+{
+"set": {
+"ready_work.idle_minutes": 120.5
+},
+"drop": [],
+"bad": [
+"ready_work.idle_minutes: 120.5 is not num in 5..120"
+]
+},
+{
+"set": {},
+"drop": [
+"ready_work.idle_minutes"
+],
+"bad": [
+"ready_work.idle_minutes: missing"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": ""
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: '' is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: \"it's\" is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": 3.0
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: 3.0 is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": 0
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: 0 is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": 1
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: 1 is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": 15
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"ready_work.stale_minutes": 720
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"ready_work.stale_minutes": 14
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: 14 is not num in 15..720"
+]
+},
+{
+"set": {
+"ready_work.stale_minutes": 720.5
+},
+"drop": [],
+"bad": [
+"ready_work.stale_minutes: 720.5 is not num in 15..720"
+]
+},
+{
+"set": {},
+"drop": [
+"ready_work.stale_minutes"
+],
+"bad": [
+"ready_work.stale_minutes: missing"
+]
+},
+{
+"set": {
+"github.reserve_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: {'a': 1} is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: 'a\"b' is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: 0.5 is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": true
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: True is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: \"it's\" is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.reserve_minutes": 1000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.reserve_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: -1 is not int in 0..1000000"
+]
+},
+{
+"set": {
+"github.reserve_minutes": 1000000.5
+},
+"drop": [],
+"bad": [
+"github.reserve_minutes: 1000000.5 is not int in 0..1000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.reserve_minutes"
+],
+"bad": [
+"github.reserve_minutes: missing"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": null
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: None is not num in 1..1000000"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": 0.5
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: 0.5 is not num in 1..1000000"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": "it's"
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: \"it's\" is not num in 1..1000000"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": "x"
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: 'x' is not num in 1..1000000"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.fseventsd_mb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.fseventsd_mb": 1000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.fseventsd_mb": 0
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: 0 is not num in 1..1000000"
+]
+},
+{
+"set": {
+"other.fseventsd_mb": 1000000.5
+},
+"drop": [],
+"bad": [
+"other.fseventsd_mb: 1000000.5 is not num in 1..1000000"
+]
+},
+{
+"set": {},
+"drop": [
+"other.fseventsd_mb"
+],
+"bad": [
+"other.fseventsd_mb: missing"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_share_pct": 1000000000.0
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: 1000000000.0 is not num in 0..100"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": "x"
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: 'x' is not num in 0..100"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": [
+1
+]
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: [1] is not num in 0..100"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": true
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: True is not num in 0..100"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_share_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_share_pct": -1
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: -1 is not num in 0..100"
+]
+},
+{
+"set": {
+"other.cache_5m_share_pct": 100.5
+},
+"drop": [],
+"bad": [
+"other.cache_5m_share_pct: 100.5 is not num in 0..100"
+]
+},
+{
+"set": {},
+"drop": [
+"other.cache_5m_share_pct"
+],
+"bad": [
+"other.cache_5m_share_pct: missing"
+]
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": true
+},
+"drop": [],
+"bad": [
+"other.cache_5m_min_tokens_m: True is not num in 0..100000"
+]
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 1000000000.0
+},
+"drop": [],
+"bad": [
+"other.cache_5m_min_tokens_m: 1000000000.0 is not num in 0..100000"
+]
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": -1
+},
+"drop": [],
+"bad": [
+"other.cache_5m_min_tokens_m: -1 is not num in 0..100000"
+]
+},
+{
+"set": {
+"other.cache_5m_min_tokens_m": 100000.5
+},
+"drop": [],
+"bad": [
+"other.cache_5m_min_tokens_m: 100000.5 is not num in 0..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"other.cache_5m_min_tokens_m"
+],
+"bad": [
+"other.cache_5m_min_tokens_m: missing"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": false
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: False is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": "x"
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: 'x' is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 0
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 0
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"other.recipient_tool_wait_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"other.recipient_tool_wait_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"other.recipient_tool_wait_minutes"
+],
+"bad": [
+"other.recipient_tool_wait_minutes: missing"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: 'a\"b' is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: [1] is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": "it's"
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: \"it's\" is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": ""
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: '' is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": 0.5
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: 0.5 is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": 30
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.load_log_max_age_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.load_log_max_age_s": 29
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: 29 is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.load_log_max_age_s": 86400.5
+},
+"drop": [],
+"bad": [
+"other.load_log_max_age_s: 86400.5 is not num in 30..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"other.load_log_max_age_s"
+],
+"bad": [
+"other.load_log_max_age_s: missing"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": ""
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: '' is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": false
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: False is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": "it's"
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: \"it's\" is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": null
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: None is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": "x"
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: 'x' is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": 20
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.heartbeat_max_age_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.heartbeat_max_age_s": 19
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: 19 is not num in 20..86400"
+]
+},
+{
+"set": {
+"other.heartbeat_max_age_s": 86400.5
+},
+"drop": [],
+"bad": [
+"other.heartbeat_max_age_s: 86400.5 is not num in 20..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"other.heartbeat_max_age_s"
+],
+"bad": [
+"other.heartbeat_max_age_s: missing"
+]
+},
+{
+"set": {
+"other.resume_gap_s": false
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: False is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": 0.5
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: 0.5 is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": 1
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: 1 is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": "it's"
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: \"it's\" is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": "x"
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: 'x' is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": 30
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.resume_gap_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.resume_gap_s": 29
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: 29 is not num in 30..86400"
+]
+},
+{
+"set": {
+"other.resume_gap_s": 86400.5
+},
+"drop": [],
+"bad": [
+"other.resume_gap_s: 86400.5 is not num in 30..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"other.resume_gap_s"
+],
+"bad": [
+"other.resume_gap_s: missing"
+]
+},
+{
+"set": {
+"other.status_fresh_s": true
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: True is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 1
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 1 is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 0
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 0 is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 1000000000.0 is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 0.5
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 0.5 is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 15
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.status_fresh_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"other.status_fresh_s": 14
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 14 is not num in 15..3600"
+]
+},
+{
+"set": {
+"other.status_fresh_s": 3600.5
+},
+"drop": [],
+"bad": [
+"other.status_fresh_s: 3600.5 is not num in 15..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"other.status_fresh_s"
+],
+"bad": [
+"other.status_fresh_s: missing"
+]
+},
+{
+"set": {
+"repeat.action_minutes": -1
+},
+"drop": [],
+"bad": [
+"repeat.action_minutes: -1 is not num in 1..1440"
+]
+},
+{
+"set": {
+"repeat.action_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.action_minutes": null
+},
+"drop": [],
+"bad": [
+"repeat.action_minutes: None is not num in 1..1440"
+]
+},
+{
+"set": {
+"repeat.action_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.action_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"repeat.action_minutes: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"repeat.action_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.action_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.action_minutes": 0
+},
+"drop": [],
+"bad": [
+"repeat.action_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"repeat.action_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"repeat.action_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"repeat.action_minutes"
+],
+"bad": [
+"repeat.action_minutes: missing"
+]
+},
+{
+"set": {
+"repeat.clear_after_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"repeat.clear_after_minutes: 'a\"b' is not num in 0..1440"
+]
+},
+{
+"set": {
+"repeat.clear_after_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.clear_after_minutes": false
+},
+"drop": [],
+"bad": [
+"repeat.clear_after_minutes: False is not num in 0..1440"
+]
+},
+{
+"set": {
+"repeat.clear_after_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.clear_after_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"repeat.clear_after_minutes: \"it's\" is not num in 0..1440"
+]
+},
+{
+"set": {
+"repeat.clear_after_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.clear_after_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.clear_after_minutes": -1
+},
+"drop": [],
+"bad": [
+"repeat.clear_after_minutes: -1 is not num in 0..1440"
+]
+},
+{
+"set": {
+"repeat.clear_after_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"repeat.clear_after_minutes: 1440.5 is not num in 0..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"repeat.clear_after_minutes"
+],
+"bad": [
+"repeat.clear_after_minutes: missing"
+]
+},
+{
+"set": {
+"repeat.attention_hours": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.attention_hours": "it's"
+},
+"drop": [],
+"bad": [
+"repeat.attention_hours: \"it's\" is not num in 0.1..168"
+]
+},
+{
+"set": {
+"repeat.attention_hours": "a\"b"
+},
+"drop": [],
+"bad": [
+"repeat.attention_hours: 'a\"b' is not num in 0.1..168"
+]
+},
+{
+"set": {
+"repeat.attention_hours": false
+},
+"drop": [],
+"bad": [
+"repeat.attention_hours: False is not num in 0.1..168"
+]
+},
+{
+"set": {
+"repeat.attention_hours": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.attention_hours": 0.1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.attention_hours": 168
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"repeat.attention_hours": -0.9
+},
+"drop": [],
+"bad": [
+"repeat.attention_hours: -0.9 is not num in 0.1..168"
+]
+},
+{
+"set": {
+"repeat.attention_hours": 168.5
+},
+"drop": [],
+"bad": [
+"repeat.attention_hours: 168.5 is not num in 0.1..168"
+]
+},
+{
+"set": {},
+"drop": [
+"repeat.attention_hours"
+],
+"bad": [
+"repeat.attention_hours: missing"
+]
+},
+{
+"set": {
+"hook.log_input_keys": null
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: None is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": -1
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: -1 is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": ""
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: '' is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": "it's"
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: \"it's\" is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": 1
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: 1 is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": null
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: None is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": null
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: None is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": 0
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: 0 is not bool"
+]
+},
+{
+"set": {
+"hook.log_input_keys": 0
+},
+"drop": [],
+"bad": [
+"hook.log_input_keys: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"hook.log_input_keys"
+],
+"bad": [
+"hook.log_input_keys: missing"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": ""
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: '' is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: 'a\"b' is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": false
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: False is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": -1
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: -1 is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.remind_waiter_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.remind_waiter_minutes": 0
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"hook.remind_waiter_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"hook.remind_waiter_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"hook.remind_waiter_minutes"
+],
+"bad": [
+"hook.remind_waiter_minutes: missing"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": true
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: True is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": false
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: False is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": -1000000000.0
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: -1000000000.0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": null
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: None is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": ""
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: '' is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.subagent_model_replies": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.subagent_model_replies": 0
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"hook.subagent_model_replies": 1000.5
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_replies: 1000.5 is not int in 1..1000"
+]
+},
+{
+"set": {},
+"drop": [
+"hook.subagent_model_replies"
+],
+"bad": [
+"hook.subagent_model_replies: missing"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": null
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: None is not num in 1..1024"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": -1000000000.0
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: -1000000000.0 is not num in 1..1024"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: {'a': 1} is not num in 1..1024"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 0
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: 0 is not num in 1..1024"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 1024
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 0
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: 0 is not num in 1..1024"
+]
+},
+{
+"set": {
+"hook.subagent_model_scan_mb": 1024.5
+},
+"drop": [],
+"bad": [
+"hook.subagent_model_scan_mb: 1024.5 is not num in 1..1024"
+]
+},
+{
+"set": {},
+"drop": [
+"hook.subagent_model_scan_mb"
+],
+"bad": [
+"hook.subagent_model_scan_mb: missing"
+]
+},
+{
+"set": {
+"deletes.enabled": null
+},
+"drop": [],
+"bad": [
+"deletes.enabled: None is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": "a\"b"
+},
+"drop": [],
+"bad": [
+"deletes.enabled: 'a\"b' is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": true
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.enabled": 1
+},
+"drop": [],
+"bad": [
+"deletes.enabled: 1 is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": false
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.enabled": null
+},
+"drop": [],
+"bad": [
+"deletes.enabled: None is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": null
+},
+"drop": [],
+"bad": [
+"deletes.enabled: None is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": 0
+},
+"drop": [],
+"bad": [
+"deletes.enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"deletes.enabled": 0
+},
+"drop": [],
+"bad": [
+"deletes.enabled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.enabled"
+],
+"bad": [
+"deletes.enabled: missing"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": false
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: False is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": -1
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: -1 is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": 1
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: 1 is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": true
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: True is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: -1000000000.0 is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.interval_minutes": 10080
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.interval_minutes": 9
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: 9 is not num in 10..10080"
+]
+},
+{
+"set": {
+"deletes.interval_minutes": 10080.5
+},
+"drop": [],
+"bad": [
+"deletes.interval_minutes: 10080.5 is not num in 10..10080"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.interval_minutes"
+],
+"bad": [
+"deletes.interval_minutes: missing"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 1
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: 1 is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": true
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: True is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 3.0
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: 3.0 is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": -1
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: -1 is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 0.5
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: 0.5 is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 300
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 4
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: 4 is not num in 5..300"
+]
+},
+{
+"set": {
+"deletes.lsof_timeout_s": 300.5
+},
+"drop": [],
+"bad": [
+"deletes.lsof_timeout_s: 300.5 is not num in 5..300"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.lsof_timeout_s"
+],
+"bad": [
+"deletes.lsof_timeout_s: missing"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": [
+1
+]
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: [1] is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": 0
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: 0 is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": -1
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: -1 is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": false
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: False is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": "it's"
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: \"it's\" is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.evidence_keep_days": 365
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.evidence_keep_days": 0
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: 0 is not num in 1..365"
+]
+},
+{
+"set": {
+"deletes.evidence_keep_days": 365.5
+},
+"drop": [],
+"bad": [
+"deletes.evidence_keep_days: 365.5 is not num in 1..365"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.evidence_keep_days"
+],
+"bad": [
+"deletes.evidence_keep_days: missing"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": -1000000000.0
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: -1000000000.0 is not num in 1..720"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": ""
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: '' is not num in 1..720"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 0
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: 0 is not num in 1..720"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": "x"
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: 'x' is not num in 1..720"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 720
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 0
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: 0 is not num in 1..720"
+]
+},
+{
+"set": {
+"deletes.cleanup_list_hours": 720.5
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_list_hours: 720.5 is not num in 1..720"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.cleanup_list_hours"
+],
+"bad": [
+"deletes.cleanup_list_hours: missing"
+]
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": -1000000000.0
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_attention_gb: -1000000000.0 is not num in 0..10000"
+]
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_attention_gb: {'a': 1} is not num in 0..10000"
+]
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": -1
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_attention_gb: -1 is not num in 0..10000"
+]
+},
+{
+"set": {
+"deletes.cleanup_attention_gb": 10000.5
+},
+"drop": [],
+"bad": [
+"deletes.cleanup_attention_gb: 10000.5 is not num in 0..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"deletes.cleanup_attention_gb"
+],
+"bad": [
+"deletes.cleanup_attention_gb: missing"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": "x"
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 'x' is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": -1
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: -1 is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": 0
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": 0.5
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 0.5 is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": 1000000000.0
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 1000000000.0 is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": null
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: None is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": null
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: None is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": 0
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 0 is not bool"
+]
+},
+{
+"set": {
+"hygiene.apply_enabled": 0
+},
+"drop": [],
+"bad": [
+"hygiene.apply_enabled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"hygiene.apply_enabled"
+],
+"bad": [
+"hygiene.apply_enabled: missing"
+]
+},
+{
+"set": {
+"hygiene.scheduled": 1000000000.0
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: 1000000000.0 is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": 0.5
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: 0.5 is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": ""
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: '' is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: {'a': 1} is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": false
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.scheduled": null
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: None is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": null
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: None is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": 0
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: 0 is not bool"
+]
+},
+{
+"set": {
+"hygiene.scheduled": 0
+},
+"drop": [],
+"bad": [
+"hygiene.scheduled: 0 is not bool"
+]
+},
+{
+"set": {},
+"drop": [
+"hygiene.scheduled"
+],
+"bad": [
+"hygiene.scheduled: missing"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": false
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: False is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": ""
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: '' is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": null
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: None is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: {'a': 1} is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": "x"
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: 'x' is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": 120
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": 0
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: 0 is not num in 1..120"
+]
+},
+{
+"set": {
+"hygiene.lsof_timeout_s": 120.5
+},
+"drop": [],
+"bad": [
+"hygiene.lsof_timeout_s: 120.5 is not num in 1..120"
+]
+},
+{
+"set": {},
+"drop": [
+"hygiene.lsof_timeout_s"
+],
+"bad": [
+"hygiene.lsof_timeout_s: missing"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": 0
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: 0 is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": null
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: None is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: [1] is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": true
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: True is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": -1
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: -1 is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.walk_limit_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.walk_limit_s": 0
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: 0 is not num in 1..600"
+]
+},
+{
+"set": {
+"hygiene.walk_limit_s": 600.5
+},
+"drop": [],
+"bad": [
+"hygiene.walk_limit_s: 600.5 is not num in 1..600"
+]
+},
+{
+"set": {},
+"drop": [
+"hygiene.walk_limit_s"
+],
+"bad": [
+"hygiene.walk_limit_s: missing"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": 0.5
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: 0.5 is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": -1
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: -1 is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": true
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: True is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": "a\"b"
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: 'a\"b' is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": [
+1
+]
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: [1] is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.walk_max_files": 10000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"hygiene.walk_max_files": 999
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: 999 is not num in 1000..10000000"
+]
+},
+{
+"set": {
+"hygiene.walk_max_files": 10000000.5
+},
+"drop": [],
+"bad": [
+"hygiene.walk_max_files: 10000000.5 is not num in 1000..10000000"
+]
+},
+{
+"set": {},
+"drop": [
+"hygiene.walk_max_files"
+],
+"bad": [
+"hygiene.walk_max_files: missing"
+]
+},
+{
+"set": {
+"trim.age_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: 'a\"b' is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": 3.0
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: 3.0 is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": 0
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: 0 is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": ""
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: '' is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": null
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: None is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.age_minutes": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.age_minutes": 59
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: 59 is not num in 60..100000"
+]
+},
+{
+"set": {
+"trim.age_minutes": 100000.5
+},
+"drop": [],
+"bad": [
+"trim.age_minutes: 100000.5 is not num in 60..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"trim.age_minutes"
+],
+"bad": [
+"trim.age_minutes: missing"
+]
+},
+{
+"set": {
+"trim.wait_s": ""
+},
+"drop": [],
+"bad": [
+"trim.wait_s: '' is not num in 0..600"
+]
+},
+{
+"set": {
+"trim.wait_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"trim.wait_s: [1] is not num in 0..600"
+]
+},
+{
+"set": {
+"trim.wait_s": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.wait_s": true
+},
+"drop": [],
+"bad": [
+"trim.wait_s: True is not num in 0..600"
+]
+},
+{
+"set": {
+"trim.wait_s": -1
+},
+"drop": [],
+"bad": [
+"trim.wait_s: -1 is not num in 0..600"
+]
+},
+{
+"set": {
+"trim.wait_s": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.wait_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.wait_s": -1
+},
+"drop": [],
+"bad": [
+"trim.wait_s: -1 is not num in 0..600"
+]
+},
+{
+"set": {
+"trim.wait_s": 600.5
+},
+"drop": [],
+"bad": [
+"trim.wait_s: 600.5 is not num in 0..600"
+]
+},
+{
+"set": {},
+"drop": [
+"trim.wait_s"
+],
+"bad": [
+"trim.wait_s: missing"
+]
+},
+{
+"set": {
+"trim.drained_minutes": true
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: True is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": null
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: None is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": "x"
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: 'x' is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: -1000000000.0 is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": ""
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: '' is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.drained_minutes": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.drained_minutes": -0.5
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: -0.5 is not num in 0.5..60"
+]
+},
+{
+"set": {
+"trim.drained_minutes": 60.5
+},
+"drop": [],
+"bad": [
+"trim.drained_minutes: 60.5 is not num in 0.5..60"
+]
+},
+{
+"set": {},
+"drop": [
+"trim.drained_minutes"
+],
+"bad": [
+"trim.drained_minutes: missing"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: 0.5 is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": ""
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: '' is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: 1000000000.0 is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": false
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: False is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: \"it's\" is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.needed_after_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"trim.needed_after_minutes": 4
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: 4 is not num in 5..1440"
+]
+},
+{
+"set": {
+"trim.needed_after_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"trim.needed_after_minutes: 1440.5 is not num in 5..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"trim.needed_after_minutes"
+],
+"bad": [
+"trim.needed_after_minutes: missing"
+]
+},
+{
+"set": {
+"evidence.slots": 0.5
+},
+"drop": [],
+"bad": [
+"evidence.slots: 0.5 is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"evidence.slots: {'a': 1} is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": ""
+},
+"drop": [],
+"bad": [
+"evidence.slots: '' is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": 1
+},
+"drop": [],
+"bad": [
+"evidence.slots: 1 is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": "x"
+},
+"drop": [],
+"bad": [
+"evidence.slots: 'x' is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": 2
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"evidence.slots": 200
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"evidence.slots": 1
+},
+"drop": [],
+"bad": [
+"evidence.slots: 1 is not int in 2..200"
+]
+},
+{
+"set": {
+"evidence.slots": 200.5
+},
+"drop": [],
+"bad": [
+"evidence.slots: 200.5 is not int in 2..200"
+]
+},
+{
+"set": {},
+"drop": [
+"evidence.slots"
+],
+"bad": [
+"evidence.slots: missing"
+]
+},
+{
+"set": {
+"evidence.window_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: -1000000000.0 is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: 0.5 is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": -1
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: -1 is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": null
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: None is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: 1000000000.0 is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"evidence.window_minutes": 240
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"evidence.window_minutes": 4
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: 4 is not num in 5..240"
+]
+},
+{
+"set": {
+"evidence.window_minutes": 240.5
+},
+"drop": [],
+"bad": [
+"evidence.window_minutes: 240.5 is not num in 5..240"
+]
+},
+{
+"set": {},
+"drop": [
+"evidence.window_minutes"
+],
+"bad": [
+"evidence.window_minutes: missing"
+]
+},
+{
+"set": {
+"github.included_minutes": null
+},
+"drop": [],
+"bad": [
+"github.included_minutes: None is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.included_minutes": "x"
+},
+"drop": [],
+"bad": [
+"github.included_minutes: 'x' is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.included_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.included_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.included_minutes": false
+},
+"drop": [],
+"bad": [
+"github.included_minutes: False is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.included_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.included_minutes": 10000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.included_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.included_minutes: -1 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.included_minutes": 10000000.5
+},
+"drop": [],
+"bad": [
+"github.included_minutes: 10000000.5 is not num in 0..10000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.included_minutes"
+],
+"bad": [
+"github.included_minutes: missing"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": false
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: False is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": true
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: True is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": null
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: None is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": "x"
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: 'x' is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": "it's"
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: \"it's\" is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.allowed_gross_usd": 1000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.allowed_gross_usd": -1
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: -1 is not num in 0..1000000"
+]
+},
+{
+"set": {
+"github.allowed_gross_usd": 1000000.5
+},
+"drop": [],
+"bad": [
+"github.allowed_gross_usd: 1000000.5 is not num in 0..1000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.allowed_gross_usd"
+],
+"bad": [
+"github.allowed_gross_usd: missing"
+]
+},
+{
+"set": {
+"github.near_gross_pct": -1
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: -1 is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": "it's"
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: \"it's\" is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": null
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: None is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": -1000000000.0
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: -1000000000.0 is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: {'a': 1} is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_gross_pct": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_gross_pct": 0
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: 0 is not num in 1..100"
+]
+},
+{
+"set": {
+"github.near_gross_pct": 100.5
+},
+"drop": [],
+"bad": [
+"github.near_gross_pct: 100.5 is not num in 1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"github.near_gross_pct"
+],
+"bad": [
+"github.near_gross_pct: missing"
+]
+},
+{
+"set": {
+"github.near_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.near_minutes: -1 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.near_minutes": null
+},
+"drop": [],
+"bad": [
+"github.near_minutes: None is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.near_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"github.near_minutes: -1000000000.0 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.near_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_minutes": 10000000
+},
+"drop": [],
+"bad": [
+"github.near_minutes > github.stop_minutes"
+]
+},
+{
+"set": {
+"github.near_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.near_minutes: -1 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.near_minutes": 10000000.5
+},
+"drop": [],
+"bad": [
+"github.near_minutes: 10000000.5 is not num in 0..10000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.near_minutes"
+],
+"bad": [
+"github.near_minutes: missing"
+]
+},
+{
+"set": {
+"github.stop_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.near_minutes > github.stop_minutes"
+]
+},
+{
+"set": {
+"github.stop_minutes": null
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: None is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.stop_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: 'a\"b' is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.stop_minutes": [
+1
+]
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: [1] is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.stop_minutes": "x"
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: 'x' is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.stop_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.near_minutes > github.stop_minutes"
+]
+},
+{
+"set": {
+"github.stop_minutes": 10000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stop_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: -1 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.stop_minutes": 10000000.5
+},
+"drop": [],
+"bad": [
+"github.stop_minutes: 10000000.5 is not num in 0..10000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.stop_minutes"
+],
+"bad": [
+"github.stop_minutes: missing"
+]
+},
+{
+"set": {
+"github.pace_minutes": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.pace_minutes": "x"
+},
+"drop": [],
+"bad": [
+"github.pace_minutes: 'x' is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.pace_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"github.pace_minutes: \"it's\" is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.pace_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.pace_minutes: {'a': 1} is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.pace_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.pace_minutes": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.pace_minutes": 10000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.pace_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.pace_minutes: -1 is not num in 0..10000000"
+]
+},
+{
+"set": {
+"github.pace_minutes": 10000000.5
+},
+"drop": [],
+"bad": [
+"github.pace_minutes: 10000000.5 is not num in 0..10000000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.pace_minutes"
+],
+"bad": [
+"github.pace_minutes: missing"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: -1 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: 0.5 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stuck_queued_minutes": false
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: False is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: {'a': 1} is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stuck_queued_minutes": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stuck_queued_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_queued_minutes": 10000.5
+},
+"drop": [],
+"bad": [
+"github.stuck_queued_minutes: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.stuck_queued_minutes"
+],
+"bad": [
+"github.stuck_queued_minutes: missing"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": false
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: False is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: -1000000000.0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: {'a': 1} is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": "it's"
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: \"it's\" is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: -1 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stuck_running_minutes": 10000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stuck_running_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: 0 is not num in 1..10000"
+]
+},
+{
+"set": {
+"github.stuck_running_minutes": 10000.5
+},
+"drop": [],
+"bad": [
+"github.stuck_running_minutes: 10000.5 is not num in 1..10000"
+]
+},
+{
+"set": {},
+"drop": [
+"github.stuck_running_minutes"
+],
+"bad": [
+"github.stuck_running_minutes: missing"
+]
+},
+{
+"set": {
+"github.read_interval_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: 'a\"b' is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": 0.5
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: 0.5 is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: {'a': 1} is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": -1
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: -1 is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": "it's"
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: \"it's\" is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.read_interval_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.read_interval_s": 59
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: 59 is not num in 60..86400"
+]
+},
+{
+"set": {
+"github.read_interval_s": 86400.5
+},
+"drop": [],
+"bad": [
+"github.read_interval_s: 86400.5 is not num in 60..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"github.read_interval_s"
+],
+"bad": [
+"github.read_interval_s: missing"
+]
+},
+{
+"set": {
+"github.stale_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: 1000000000.0 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": 3.0
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: 3.0 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": false
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: False is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: {'a': 1} is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: 0 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stale_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.stale_minutes": 4
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: 4 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.stale_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"github.stale_minutes: 1440.5 is not num in 5..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"github.stale_minutes"
+],
+"bad": [
+"github.stale_minutes: missing"
+]
+},
+{
+"set": {
+"github.watch_interval_s": -1
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: -1 is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: {'a': 1} is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": 3.0
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: 3.0 is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": "it's"
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: \"it's\" is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: -1000000000.0 is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": 30
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.watch_interval_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.watch_interval_s": 29
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: 29 is not num in 30..3600"
+]
+},
+{
+"set": {
+"github.watch_interval_s": 3600.5
+},
+"drop": [],
+"bad": [
+"github.watch_interval_s: 3600.5 is not num in 30..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"github.watch_interval_s"
+],
+"bad": [
+"github.watch_interval_s: missing"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": null
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: None is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": -1
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: -1 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": 0
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: 0 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": "x"
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: 'x' is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": true
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: True is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.done_alert_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.done_alert_minutes": 4
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: 4 is not num in 5..1440"
+]
+},
+{
+"set": {
+"github.done_alert_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"github.done_alert_minutes: 1440.5 is not num in 5..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"github.done_alert_minutes"
+],
+"bad": [
+"github.done_alert_minutes: missing"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": "x"
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: 'x' is not num in 1..600"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": ""
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: '' is not num in 1..600"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: -1000000000.0 is not num in 1..600"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.default_run_minutes": null
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: None is not num in 1..600"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.default_run_minutes": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"queue.default_run_minutes": 0
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: 0 is not num in 1..600"
+]
+},
+{
+"set": {
+"queue.default_run_minutes": 600.5
+},
+"drop": [],
+"bad": [
+"queue.default_run_minutes: 600.5 is not num in 1..600"
+]
+},
+{
+"set": {},
+"drop": [
+"queue.default_run_minutes"
+],
+"bad": [
+"queue.default_run_minutes: missing"
+]
+},
+{
+"set": {
+"self.max_rss_mb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: {'a': 1} is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": true
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: True is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": "x"
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: 'x' is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": ""
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: '' is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": -1000000000.0
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: -1000000000.0 is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": 10
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_rss_mb": 100000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_rss_mb": 9
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: 9 is not num in 10..100000"
+]
+},
+{
+"set": {
+"self.max_rss_mb": 100000.5
+},
+"drop": [],
+"bad": [
+"self.max_rss_mb: 100000.5 is not num in 10..100000"
+]
+},
+{
+"set": {},
+"drop": [
+"self.max_rss_mb"
+],
+"bad": [
+"self.max_rss_mb: missing"
+]
+},
+{
+"set": {
+"self.max_tick_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: [1] is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: {'a': 1} is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": 0.5
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: 0.5 is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: -1000000000.0 is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": null
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: None is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_tick_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_tick_s": 4
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: 4 is not num in 5..3600"
+]
+},
+{
+"set": {
+"self.max_tick_s": 3600.5
+},
+"drop": [],
+"bad": [
+"self.max_tick_s: 3600.5 is not num in 5..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"self.max_tick_s"
+],
+"bad": [
+"self.max_tick_s: missing"
+]
+},
+{
+"set": {
+"self.slow_ticks": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.slow_ticks": 3.0
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: 3.0 is not int in 1..100"
+]
+},
+{
+"set": {
+"self.slow_ticks": null
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: None is not int in 1..100"
+]
+},
+{
+"set": {
+"self.slow_ticks": "x"
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: 'x' is not int in 1..100"
+]
+},
+{
+"set": {
+"self.slow_ticks": "a\"b"
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: 'a\"b' is not int in 1..100"
+]
+},
+{
+"set": {
+"self.slow_ticks": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.slow_ticks": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.slow_ticks": 0
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: 0 is not int in 1..100"
+]
+},
+{
+"set": {
+"self.slow_ticks": 100.5
+},
+"drop": [],
+"bad": [
+"self.slow_ticks: 100.5 is not int in 1..100"
+]
+},
+{
+"set": {},
+"drop": [
+"self.slow_ticks"
+],
+"bad": [
+"self.slow_ticks: missing"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": 0
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": true
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: True is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": null
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: None is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.bad_reading_ticks": "x"
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: 'x' is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.bad_reading_ticks": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.bad_reading_ticks": 0
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.bad_reading_ticks": 1000.5
+},
+"drop": [],
+"bad": [
+"self.bad_reading_ticks: 1000.5 is not int in 1..1000"
+]
+},
+{
+"set": {},
+"drop": [
+"self.bad_reading_ticks"
+],
+"bad": [
+"self.bad_reading_ticks: missing"
+]
+},
+{
+"set": {
+"self.min_free_mb": 0.5
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: 0.5 is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": 0
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: 0 is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": "it's"
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: \"it's\" is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": "a\"b"
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: 'a\"b' is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: {'a': 1} is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.min_free_mb": 1000000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.min_free_mb": 0
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: 0 is not num in 1..1000000"
+]
+},
+{
+"set": {
+"self.min_free_mb": 1000000.5
+},
+"drop": [],
+"bad": [
+"self.min_free_mb: 1000000.5 is not num in 1..1000000"
+]
+},
+{
+"set": {},
+"drop": [
+"self.min_free_mb"
+],
+"bad": [
+"self.min_free_mb: missing"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": "x"
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: 'x' is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": null
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: None is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": false
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: False is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 0
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 1000
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 0
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: 0 is not int in 1..1000"
+]
+},
+{
+"set": {
+"self.max_slot_changes_per_hour": 1000.5
+},
+"drop": [],
+"bad": [
+"self.max_slot_changes_per_hour: 1000.5 is not int in 1..1000"
+]
+},
+{
+"set": {},
+"drop": [
+"self.max_slot_changes_per_hour"
+],
+"bad": [
+"self.max_slot_changes_per_hour: missing"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": 0
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: 0 is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": "x"
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: 'x' is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": "a\"b"
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: 'a\"b' is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": -1
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: -1 is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": ""
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: '' is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": 2
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.crash_loop_starts": 100
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.crash_loop_starts": 1
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: 1 is not int in 2..100"
+]
+},
+{
+"set": {
+"self.crash_loop_starts": 100.5
+},
+"drop": [],
+"bad": [
+"self.crash_loop_starts: 100.5 is not int in 2..100"
+]
+},
+{
+"set": {},
+"drop": [
+"self.crash_loop_starts"
+],
+"bad": [
+"self.crash_loop_starts: missing"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: 'a\"b' is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": null
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: None is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": 0.5
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": false
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: False is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.crash_loop_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.crash_loop_minutes": 0
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"self.crash_loop_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"self.crash_loop_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"self.crash_loop_minutes"
+],
+"bad": [
+"self.crash_loop_minutes: missing"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": 1
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: 1 is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": 0.5
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: 0.5 is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: [1] is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": "x"
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: 'x' is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": ""
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: '' is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": 90
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.watchdog_stale_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.watchdog_stale_s": 89
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: 89 is not num in 90..86400"
+]
+},
+{
+"set": {
+"self.watchdog_stale_s": 86400.5
+},
+"drop": [],
+"bad": [
+"self.watchdog_stale_s: 86400.5 is not num in 90..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"self.watchdog_stale_s"
+],
+"bad": [
+"self.watchdog_stale_s: missing"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": 0.5
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: 0.5 is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: {'a': 1} is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": ""
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: '' is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": true
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: True is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": -1
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: -1 is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": 30
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.resume_paused_after_s": 86400
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.resume_paused_after_s": 29
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: 29 is not num in 30..86400"
+]
+},
+{
+"set": {
+"self.resume_paused_after_s": 86400.5
+},
+"drop": [],
+"bad": [
+"self.resume_paused_after_s: 86400.5 is not num in 30..86400"
+]
+},
+{
+"set": {},
+"drop": [
+"self.resume_paused_after_s"
+],
+"bad": [
+"self.resume_paused_after_s: missing"
+]
+},
+{
+"set": {
+"self.restart_wait_s": ""
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: '' is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": -1
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: -1 is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": "x"
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: 'x' is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": null
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: None is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: [1] is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": 5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.restart_wait_s": 600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.restart_wait_s": 4
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: 4 is not num in 5..600"
+]
+},
+{
+"set": {
+"self.restart_wait_s": 600.5
+},
+"drop": [],
+"bad": [
+"self.restart_wait_s: 600.5 is not num in 5..600"
+]
+},
+{
+"set": {},
+"drop": [
+"self.restart_wait_s"
+],
+"bad": [
+"self.restart_wait_s: missing"
+]
+},
+{
+"set": {
+"self.start_grace_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.start_grace_s": ""
+},
+"drop": [],
+"bad": [
+"self.start_grace_s: '' is not num in 0..3600"
+]
+},
+{
+"set": {
+"self.start_grace_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"self.start_grace_s: 1000000000.0 is not num in 0..3600"
+]
+},
+{
+"set": {
+"self.start_grace_s": 0.5
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.start_grace_s": true
+},
+"drop": [],
+"bad": [
+"self.start_grace_s: True is not num in 0..3600"
+]
+},
+{
+"set": {
+"self.start_grace_s": 0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.start_grace_s": 3600
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.start_grace_s": -1
+},
+"drop": [],
+"bad": [
+"self.start_grace_s: -1 is not num in 0..3600"
+]
+},
+{
+"set": {
+"self.start_grace_s": 3600.5
+},
+"drop": [],
+"bad": [
+"self.start_grace_s: 3600.5 is not num in 0..3600"
+]
+},
+{
+"set": {},
+"drop": [
+"self.start_grace_s"
+],
+"bad": [
+"self.start_grace_s: missing"
+]
+},
+{
+"set": {
+"self.stop_deadline_s": [
+1
+]
+},
+"drop": [],
+"bad": [
+"self.stop_deadline_s: [1] is not num in 1..15"
+]
+},
+{
+"set": {
+"self.stop_deadline_s": "a\"b"
+},
+"drop": [],
+"bad": [
+"self.stop_deadline_s: 'a\"b' is not num in 1..15"
+]
+},
+{
+"set": {
+"self.stop_deadline_s": 0
+},
+"drop": [],
+"bad": [
+"self.stop_deadline_s: 0 is not num in 1..15"
+]
+},
+{
+"set": {
+"self.stop_deadline_s": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.stop_deadline_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.stop_deadline_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.stop_deadline_s": 15
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"self.stop_deadline_s": 0
+},
+"drop": [],
+"bad": [
+"self.stop_deadline_s: 0 is not num in 1..15"
+]
+},
+{
+"set": {
+"self.stop_deadline_s": 15.5
+},
+"drop": [],
+"bad": [
+"self.stop_deadline_s: 15.5 is not num in 1..15"
+]
+},
+{
+"set": {},
+"drop": [
+"self.stop_deadline_s"
+],
+"bad": [
+"self.stop_deadline_s: missing"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": null
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: None is not num in 1..1440"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": "a\"b"
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: 'a\"b' is not num in 1..1440"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 1000000000.0
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: 1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": -1000000000.0
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: -1000000000.0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 0
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"disk.sizes_interval_minutes": 1440.5
+},
+"drop": [],
+"bad": [
+"disk.sizes_interval_minutes: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"disk.sizes_interval_minutes"
+],
+"bad": [
+"disk.sizes_interval_minutes: missing"
+]
+},
+{
+"set": {
+"safe_mode.slots": null
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: None is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": "x"
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: 'x' is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: {'a': 1} is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": 3.0
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: 3.0 is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": 0.5
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: 0.5 is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"safe_mode.slots": 16
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"safe_mode.slots": 0
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: 0 is not int in 1..16"
+]
+},
+{
+"set": {
+"safe_mode.slots": 16.5
+},
+"drop": [],
+"bad": [
+"safe_mode.slots: 16.5 is not int in 1..16"
+]
+},
+{
+"set": {},
+"drop": [
+"safe_mode.slots"
+],
+"bad": [
+"safe_mode.slots: missing"
+]
+},
+{
+"set": {
+"heartbeat.url": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"heartbeat.url: {'a': 1} is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": 3.0
+},
+"drop": [],
+"bad": [
+"heartbeat.url: 3.0 is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": "it's"
+},
+"drop": [],
+"bad": [
+"heartbeat.url must be empty or an http(s) URL"
+]
+},
+{
+"set": {
+"heartbeat.url": [
+1
+]
+},
+"drop": [],
+"bad": [
+"heartbeat.url: [1] is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": 0.5
+},
+"drop": [],
+"bad": [
+"heartbeat.url: 0.5 is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": null
+},
+"drop": [],
+"bad": [
+"heartbeat.url: None is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": null
+},
+"drop": [],
+"bad": [
+"heartbeat.url: None is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": 0
+},
+"drop": [],
+"bad": [
+"heartbeat.url: 0 is not str"
+]
+},
+{
+"set": {
+"heartbeat.url": 0
+},
+"drop": [],
+"bad": [
+"heartbeat.url: 0 is not str"
+]
+},
+{
+"set": {},
+"drop": [
+"heartbeat.url"
+],
+"bad": [
+"heartbeat.url: missing"
+]
+},
+{
+"set": {
+"heartbeat.every_min": null
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: None is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": "it's"
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: \"it's\" is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": 0.5
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: 0.5 is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": [
+1
+]
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: [1] is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: {'a': 1} is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"heartbeat.every_min": 1440
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"heartbeat.every_min": 0
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: 0 is not num in 1..1440"
+]
+},
+{
+"set": {
+"heartbeat.every_min": 1440.5
+},
+"drop": [],
+"bad": [
+"heartbeat.every_min: 1440.5 is not num in 1..1440"
+]
+},
+{
+"set": {},
+"drop": [
+"heartbeat.every_min"
+],
+"bad": [
+"heartbeat.every_min: missing"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": "x"
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: 'x' is not num in 1..60"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": {
+"a": 1
+}
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: {'a': 1} is not num in 1..60"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": -1000000000.0
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: -1000000000.0 is not num in 1..60"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": 1000000000.0
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: 1000000000.0 is not num in 1..60"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": 3.0
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"heartbeat.timeout_s": 1
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"heartbeat.timeout_s": 60
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"heartbeat.timeout_s": 0
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: 0 is not num in 1..60"
+]
+},
+{
+"set": {
+"heartbeat.timeout_s": 60.5
+},
+"drop": [],
+"bad": [
+"heartbeat.timeout_s: 60.5 is not num in 1..60"
+]
+},
+{
+"set": {},
+"drop": [
+"heartbeat.timeout_s"
+],
+"bad": [
+"heartbeat.timeout_s: missing"
+]
+},
+{
+"set": {
+"slots.floor": 9,
+"slots.ceiling": 3
+},
+"drop": [],
+"bad": [
+"slots.floor > slots.ceiling"
+]
+},
+{
+"set": {
+"disk.low_gb": 45
+},
+"drop": [],
+"bad": [
+"disk.low_gb >= disk.recover_gb"
+]
+},
+{
+"set": {
+"usage.codex_attention_pct": 150
+},
+"drop": [],
+"bad": [
+"usage.codex_attention_pct > usage.codex_action_pct"
+]
+},
+{
+"set": {
+"slots.red_free_pct": 60
+},
+"drop": [],
+"bad": [
+"slots.red_free_pct > slots.amber_free_pct"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 5
+},
+"drop": [],
+"bad": [
+"slots.green_disk_gb must be 0 or >= slots.red_disk_gb"
+]
+},
+{
+"set": {
+"slots.green_disk_gb": 25
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"github.near_minutes": 1000000
+},
+"drop": [],
+"bad": [
+"github.near_minutes > github.stop_minutes"
+]
+},
+{
+"set": {
+"heartbeat.url": "ftp://x"
+},
+"drop": [],
+"bad": [
+"heartbeat.url must be empty or an http(s) URL"
+]
+},
+{
+"set": {
+"heartbeat.url": "https://x"
+},
+"drop": [],
+"bad": []
+},
+{
+"set": {
+"slots.floor": 9,
+"slots.ceiling": 3,
+"disk.low_gb": 45,
+"heartbeat.url": "x"
+},
+"drop": [],
+"bad": [
+"slots.floor > slots.ceiling",
+"disk.low_gb >= disk.recover_gb",
+"heartbeat.url must be empty or an http(s) URL"
+]
+}
+],
+"merge": [
+{
+"over": {},
+"flat": [
+[
+"mode.slot_writes",
+"off"
+],
+[
+"mode.slots_file",
+""
+],
+[
+"mode.observe",
+true
+],
+[
+"schedule.tick_s",
+10
+],
+[
+"schedule.disk_s",
+300
+],
+[
+"schedule.ps_s",
+30
+],
+[
+"schedule.minute_s",
+60
+],
+[
+"schedule.metrics_s",
+60
+],
+[
+"schedule.readings_check_hours",
+24
+],
+[
+"schedule.watchdog_s",
+60
+],
+[
+"slots.floor",
+2
+],
+[
+"slots.ceiling",
+8
+],
+[
+"slots.raise_green_minutes",
+15
+],
+[
+"slots.raise_requires_waiting",
+1
+],
+[
+"slots.hold_after_red_minutes",
+30
+],
+[
+"slots.hold_after_trim_minutes",
+30
+],
+[
+"slots.amber_step_interval_s",
+120
+],
+[
+"slots.raise_free_margin_pct",
+5
+],
+[
+"slots.raise_hold_after_down_minutes",
+15
+],
+[
+"slots.green_free_pct",
+55
+],
+[
+"slots.green_load5",
+8
+],
+[
+"slots.green_load1_per_core",
+0.8
+],
+[
+"slots.green_sys_pct",
+25
+],
+[
+"slots.amber_free_pct",
+50
+],
+[
+"slots.amber_swap_growth_mb_30m",
+100
+],
+[
+"slots.amber_comp_mb",
+5120
+],
+[
+"slots.amber_load5",
+14
+],
+[
+"slots.amber_sys_pct",
+30
+],
+[
+"slots.red_free_pct",
+35
+],
+[
+"slots.red_swap_growth_mb_60s",
+512
+],
+[
+"slots.red_comp_growth_mb_60s",
+1024
+],
+[
+"slots.red_segments_pct",
+70
+],
+[
+"slots.red_swap_used_of_total_pct",
+90
+],
+[
+"slots.red_sys_pct",
+40
+],
+[
+"slots.red_sys_needs_memory_sign",
+true
+],
+[
+"slots.red_sys_comp_growth_mb_60s",
+256
+],
+[
+"slots.red_load1_per_core",
+2.0
+],
+[
+"slots.red_disk_gb",
+20
+],
+[
+"slots.red_comp_mb",
+0
+],
+[
+"slots.green_disk_gb",
+0
+],
+[
+"slots.sustain_samples",
+2
+],
+[
+"slots.cores",
+0
+],
+[
+"launch_gate.enabled",
+false
+],
+[
+"launch_gate.max_minutes",
+5
+],
+[
+"pause_newest_call.enabled",
+false
+],
+[
+"pause_newest_call.resume_after_green_s",
+120
+],
+[
+"pause_newest_call.lsof_timeout_s",
+10
+],
+[
+"pause_newest_call.max_minutes",
+0
+],
+[
+"disk.low_gb",
+40
+],
+[
+"disk.recover_gb",
+45
+],
+[
+"disk.trend_hours",
+6
+],
+[
+"disk.cache_attention_gb",
+30
+],
+[
+"disk.cache_action_gb",
+45
+],
+[
+"disk.cache_action_disk_gb",
+50
+],
+[
+"disk.sizes_interval_minutes",
+30
+],
+[
+"usage.codex_attention_pct",
+95
+],
+[
+"usage.codex_action_pct",
+98
+],
+[
+"usage.claude_action_pct",
+98
+],
+[
+"usage.claude_projection_pct",
+95
+],
+[
+"usage.claude_5h_attention_pct",
+85
+],
+[
+"usage.watch_state_max_age_s",
+1800
+],
+[
+"usage.read_clock_allowance_s",
+5
+],
+[
+"queue.wait_minutes",
+20
+],
+[
+"queue.waits_over_20_per_hour",
+3
+],
+[
+"queue.long_call_minutes",
+20
+],
+[
+"queue.head_block_minutes",
+10
+],
+[
+"queue.slot_cpu_cores",
+4
+],
+[
+"queue.placement_max_mac_wait_minutes",
+20
+],
+[
+"queue.wide_free_pct",
+50
+],
+[
+"queue.idle_room_minutes",
+30
+],
+[
+"queue.default_run_minutes",
+10
+],
+[
+"ready_work.idle_minutes",
+15
+],
+[
+"ready_work.stale_minutes",
+90
+],
+[
+"github.included_minutes",
+3000
+],
+[
+"github.allowed_gross_usd",
+0
+],
+[
+"github.near_minutes",
+2400
+],
+[
+"github.pace_minutes",
+2700
+],
+[
+"github.reserve_minutes",
+300
+],
+[
+"github.stuck_queued_minutes",
+45
+],
+[
+"github.stuck_running_minutes",
+170
+],
+[
+"github.read_interval_s",
+600
+],
+[
+"github.stale_minutes",
+30
+],
+[
+"github.near_gross_pct",
+85
+],
+[
+"github.stop_minutes",
+3000
+],
+[
+"github.watch_interval_s",
+120
+],
+[
+"github.done_alert_minutes",
+60
+],
+[
+"other.fseventsd_mb",
+1000
+],
+[
+"other.cache_5m_share_pct",
+10
+],
+[
+"other.cache_5m_min_tokens_m",
+1
+],
+[
+"other.recipient_tool_wait_minutes",
+12
+],
+[
+"other.load_log_max_age_s",
+180
+],
+[
+"other.heartbeat_max_age_s",
+90
+],
+[
+"other.status_fresh_s",
+60
+],
+[
+"other.resume_gap_s",
+300
+],
+[
+"repeat.action_minutes",
+30
+],
+[
+"repeat.attention_hours",
+3
+],
+[
+"repeat.clear_after_minutes",
+5
+],
+[
+"banner.enabled",
+false
+],
+[
+"hook.log_input_keys",
+false
+],
+[
+"hook.remind_waiter_minutes",
+60
+],
+[
+"hook.subagent_model_replies",
+20
+],
+[
+"hook.subagent_model_scan_mb",
+16
+],
+[
+"deletes.enabled",
+false
+],
+[
+"deletes.interval_minutes",
+180
+],
+[
+"deletes.lsof_timeout_s",
+30
+],
+[
+"deletes.evidence_keep_days",
+7
+],
+[
+"deletes.cleanup_list_hours",
+24
+],
+[
+"deletes.cleanup_attention_gb",
+10
+],
+[
+"hygiene.apply_enabled",
+false
+],
+[
+"hygiene.scheduled",
+false
+],
+[
+"hygiene.lsof_timeout_s",
+20
+],
+[
+"hygiene.walk_limit_s",
+60
+],
+[
+"hygiene.walk_max_files",
+2000000
+],
+[
+"trim.age_minutes",
+360
+],
+[
+"trim.wait_s",
+60
+],
+[
+"trim.drained_minutes",
+2
+],
+[
+"trim.needed_after_minutes",
+60
+],
+[
+"evidence.slots",
+20
+],
+[
+"evidence.window_minutes",
+30
+],
+[
+"self.max_rss_mb",
+200
+],
+[
+"self.max_tick_s",
+30
+],
+[
+"self.slow_ticks",
+3
+],
+[
+"self.bad_reading_ticks",
+6
+],
+[
+"self.min_free_mb",
+200
+],
+[
+"self.max_slot_changes_per_hour",
+12
+],
+[
+"self.crash_loop_starts",
+3
+],
+[
+"self.crash_loop_minutes",
+15
+],
+[
+"self.watchdog_stale_s",
+180
+],
+[
+"self.resume_paused_after_s",
+120
+],
+[
+"self.restart_wait_s",
+30
+],
+[
+"self.start_grace_s",
+90
+],
+[
+"self.stop_deadline_s",
+8
+],
+[
+"safe_mode.slots",
+5
+],
+[
+"heartbeat.url",
+""
+],
+[
+"heartbeat.every_min",
+5
+],
+[
+"heartbeat.timeout_s",
+10
+],
+[
+"linux.psi_warn_pct",
+10
+],
+[
+"linux.psi_critical_pct",
+10
+]
+],
+"unknown": []
+},
+{
+"over": {
+"zz.top": 1,
+"slots.floor": 3
+},
+"flat": [
+[
+"mode.slot_writes",
+"off"
+],
+[
+"mode.slots_file",
+""
+],
+[
+"mode.observe",
+true
+],
+[
+"schedule.tick_s",
+10
+],
+[
+"schedule.disk_s",
+300
+],
+[
+"schedule.ps_s",
+30
+],
+[
+"schedule.minute_s",
+60
+],
+[
+"schedule.metrics_s",
+60
+],
+[
+"schedule.readings_check_hours",
+24
+],
+[
+"schedule.watchdog_s",
+60
+],
+[
+"slots.floor",
+3
+],
+[
+"slots.ceiling",
+8
+],
+[
+"slots.raise_green_minutes",
+15
+],
+[
+"slots.raise_requires_waiting",
+1
+],
+[
+"slots.hold_after_red_minutes",
+30
+],
+[
+"slots.hold_after_trim_minutes",
+30
+],
+[
+"slots.amber_step_interval_s",
+120
+],
+[
+"slots.raise_free_margin_pct",
+5
+],
+[
+"slots.raise_hold_after_down_minutes",
+15
+],
+[
+"slots.green_free_pct",
+55
+],
+[
+"slots.green_load5",
+8
+],
+[
+"slots.green_load1_per_core",
+0.8
+],
+[
+"slots.green_sys_pct",
+25
+],
+[
+"slots.amber_free_pct",
+50
+],
+[
+"slots.amber_swap_growth_mb_30m",
+100
+],
+[
+"slots.amber_comp_mb",
+5120
+],
+[
+"slots.amber_load5",
+14
+],
+[
+"slots.amber_sys_pct",
+30
+],
+[
+"slots.red_free_pct",
+35
+],
+[
+"slots.red_swap_growth_mb_60s",
+512
+],
+[
+"slots.red_comp_growth_mb_60s",
+1024
+],
+[
+"slots.red_segments_pct",
+70
+],
+[
+"slots.red_swap_used_of_total_pct",
+90
+],
+[
+"slots.red_sys_pct",
+40
+],
+[
+"slots.red_sys_needs_memory_sign",
+true
+],
+[
+"slots.red_sys_comp_growth_mb_60s",
+256
+],
+[
+"slots.red_load1_per_core",
+2.0
+],
+[
+"slots.red_disk_gb",
+20
+],
+[
+"slots.red_comp_mb",
+0
+],
+[
+"slots.green_disk_gb",
+0
+],
+[
+"slots.sustain_samples",
+2
+],
+[
+"slots.cores",
+0
+],
+[
+"launch_gate.enabled",
+false
+],
+[
+"launch_gate.max_minutes",
+5
+],
+[
+"pause_newest_call.enabled",
+false
+],
+[
+"pause_newest_call.resume_after_green_s",
+120
+],
+[
+"pause_newest_call.lsof_timeout_s",
+10
+],
+[
+"pause_newest_call.max_minutes",
+0
+],
+[
+"disk.low_gb",
+40
+],
+[
+"disk.recover_gb",
+45
+],
+[
+"disk.trend_hours",
+6
+],
+[
+"disk.cache_attention_gb",
+30
+],
+[
+"disk.cache_action_gb",
+45
+],
+[
+"disk.cache_action_disk_gb",
+50
+],
+[
+"disk.sizes_interval_minutes",
+30
+],
+[
+"usage.codex_attention_pct",
+95
+],
+[
+"usage.codex_action_pct",
+98
+],
+[
+"usage.claude_action_pct",
+98
+],
+[
+"usage.claude_projection_pct",
+95
+],
+[
+"usage.claude_5h_attention_pct",
+85
+],
+[
+"usage.watch_state_max_age_s",
+1800
+],
+[
+"usage.read_clock_allowance_s",
+5
+],
+[
+"queue.wait_minutes",
+20
+],
+[
+"queue.waits_over_20_per_hour",
+3
+],
+[
+"queue.long_call_minutes",
+20
+],
+[
+"queue.head_block_minutes",
+10
+],
+[
+"queue.slot_cpu_cores",
+4
+],
+[
+"queue.placement_max_mac_wait_minutes",
+20
+],
+[
+"queue.wide_free_pct",
+50
+],
+[
+"queue.idle_room_minutes",
+30
+],
+[
+"queue.default_run_minutes",
+10
+],
+[
+"ready_work.idle_minutes",
+15
+],
+[
+"ready_work.stale_minutes",
+90
+],
+[
+"github.included_minutes",
+3000
+],
+[
+"github.allowed_gross_usd",
+0
+],
+[
+"github.near_minutes",
+2400
+],
+[
+"github.pace_minutes",
+2700
+],
+[
+"github.reserve_minutes",
+300
+],
+[
+"github.stuck_queued_minutes",
+45
+],
+[
+"github.stuck_running_minutes",
+170
+],
+[
+"github.read_interval_s",
+600
+],
+[
+"github.stale_minutes",
+30
+],
+[
+"github.near_gross_pct",
+85
+],
+[
+"github.stop_minutes",
+3000
+],
+[
+"github.watch_interval_s",
+120
+],
+[
+"github.done_alert_minutes",
+60
+],
+[
+"other.fseventsd_mb",
+1000
+],
+[
+"other.cache_5m_share_pct",
+10
+],
+[
+"other.cache_5m_min_tokens_m",
+1
+],
+[
+"other.recipient_tool_wait_minutes",
+12
+],
+[
+"other.load_log_max_age_s",
+180
+],
+[
+"other.heartbeat_max_age_s",
+90
+],
+[
+"other.status_fresh_s",
+60
+],
+[
+"other.resume_gap_s",
+300
+],
+[
+"repeat.action_minutes",
+30
+],
+[
+"repeat.attention_hours",
+3
+],
+[
+"repeat.clear_after_minutes",
+5
+],
+[
+"banner.enabled",
+false
+],
+[
+"hook.log_input_keys",
+false
+],
+[
+"hook.remind_waiter_minutes",
+60
+],
+[
+"hook.subagent_model_replies",
+20
+],
+[
+"hook.subagent_model_scan_mb",
+16
+],
+[
+"deletes.enabled",
+false
+],
+[
+"deletes.interval_minutes",
+180
+],
+[
+"deletes.lsof_timeout_s",
+30
+],
+[
+"deletes.evidence_keep_days",
+7
+],
+[
+"deletes.cleanup_list_hours",
+24
+],
+[
+"deletes.cleanup_attention_gb",
+10
+],
+[
+"hygiene.apply_enabled",
+false
+],
+[
+"hygiene.scheduled",
+false
+],
+[
+"hygiene.lsof_timeout_s",
+20
+],
+[
+"hygiene.walk_limit_s",
+60
+],
+[
+"hygiene.walk_max_files",
+2000000
+],
+[
+"trim.age_minutes",
+360
+],
+[
+"trim.wait_s",
+60
+],
+[
+"trim.drained_minutes",
+2
+],
+[
+"trim.needed_after_minutes",
+60
+],
+[
+"evidence.slots",
+20
+],
+[
+"evidence.window_minutes",
+30
+],
+[
+"self.max_rss_mb",
+200
+],
+[
+"self.max_tick_s",
+30
+],
+[
+"self.slow_ticks",
+3
+],
+[
+"self.bad_reading_ticks",
+6
+],
+[
+"self.min_free_mb",
+200
+],
+[
+"self.max_slot_changes_per_hour",
+12
+],
+[
+"self.crash_loop_starts",
+3
+],
+[
+"self.crash_loop_minutes",
+15
+],
+[
+"self.watchdog_stale_s",
+180
+],
+[
+"self.resume_paused_after_s",
+120
+],
+[
+"self.restart_wait_s",
+30
+],
+[
+"self.start_grace_s",
+90
+],
+[
+"self.stop_deadline_s",
+8
+],
+[
+"safe_mode.slots",
+5
+],
+[
+"heartbeat.url",
+""
+],
+[
+"heartbeat.every_min",
+5
+],
+[
+"heartbeat.timeout_s",
+10
+],
+[
+"linux.psi_warn_pct",
+10
+],
+[
+"linux.psi_critical_pct",
+10
+],
+[
+"zz.top",
+1
+]
+],
+"unknown": [
+"zz.top"
+]
+},
+{
+"over": {
+"a.b": 1,
+"A.b": 2,
+"slots.cores": 4
+},
+"flat": [
+[
+"mode.slot_writes",
+"off"
+],
+[
+"mode.slots_file",
+""
+],
+[
+"mode.observe",
+true
+],
+[
+"schedule.tick_s",
+10
+],
+[
+"schedule.disk_s",
+300
+],
+[
+"schedule.ps_s",
+30
+],
+[
+"schedule.minute_s",
+60
+],
+[
+"schedule.metrics_s",
+60
+],
+[
+"schedule.readings_check_hours",
+24
+],
+[
+"schedule.watchdog_s",
+60
+],
+[
+"slots.floor",
+2
+],
+[
+"slots.ceiling",
+8
+],
+[
+"slots.raise_green_minutes",
+15
+],
+[
+"slots.raise_requires_waiting",
+1
+],
+[
+"slots.hold_after_red_minutes",
+30
+],
+[
+"slots.hold_after_trim_minutes",
+30
+],
+[
+"slots.amber_step_interval_s",
+120
+],
+[
+"slots.raise_free_margin_pct",
+5
+],
+[
+"slots.raise_hold_after_down_minutes",
+15
+],
+[
+"slots.green_free_pct",
+55
+],
+[
+"slots.green_load5",
+8
+],
+[
+"slots.green_load1_per_core",
+0.8
+],
+[
+"slots.green_sys_pct",
+25
+],
+[
+"slots.amber_free_pct",
+50
+],
+[
+"slots.amber_swap_growth_mb_30m",
+100
+],
+[
+"slots.amber_comp_mb",
+5120
+],
+[
+"slots.amber_load5",
+14
+],
+[
+"slots.amber_sys_pct",
+30
+],
+[
+"slots.red_free_pct",
+35
+],
+[
+"slots.red_swap_growth_mb_60s",
+512
+],
+[
+"slots.red_comp_growth_mb_60s",
+1024
+],
+[
+"slots.red_segments_pct",
+70
+],
+[
+"slots.red_swap_used_of_total_pct",
+90
+],
+[
+"slots.red_sys_pct",
+40
+],
+[
+"slots.red_sys_needs_memory_sign",
+true
+],
+[
+"slots.red_sys_comp_growth_mb_60s",
+256
+],
+[
+"slots.red_load1_per_core",
+2.0
+],
+[
+"slots.red_disk_gb",
+20
+],
+[
+"slots.red_comp_mb",
+0
+],
+[
+"slots.green_disk_gb",
+0
+],
+[
+"slots.sustain_samples",
+2
+],
+[
+"slots.cores",
+4
+],
+[
+"launch_gate.enabled",
+false
+],
+[
+"launch_gate.max_minutes",
+5
+],
+[
+"pause_newest_call.enabled",
+false
+],
+[
+"pause_newest_call.resume_after_green_s",
+120
+],
+[
+"pause_newest_call.lsof_timeout_s",
+10
+],
+[
+"pause_newest_call.max_minutes",
+0
+],
+[
+"disk.low_gb",
+40
+],
+[
+"disk.recover_gb",
+45
+],
+[
+"disk.trend_hours",
+6
+],
+[
+"disk.cache_attention_gb",
+30
+],
+[
+"disk.cache_action_gb",
+45
+],
+[
+"disk.cache_action_disk_gb",
+50
+],
+[
+"disk.sizes_interval_minutes",
+30
+],
+[
+"usage.codex_attention_pct",
+95
+],
+[
+"usage.codex_action_pct",
+98
+],
+[
+"usage.claude_action_pct",
+98
+],
+[
+"usage.claude_projection_pct",
+95
+],
+[
+"usage.claude_5h_attention_pct",
+85
+],
+[
+"usage.watch_state_max_age_s",
+1800
+],
+[
+"usage.read_clock_allowance_s",
+5
+],
+[
+"queue.wait_minutes",
+20
+],
+[
+"queue.waits_over_20_per_hour",
+3
+],
+[
+"queue.long_call_minutes",
+20
+],
+[
+"queue.head_block_minutes",
+10
+],
+[
+"queue.slot_cpu_cores",
+4
+],
+[
+"queue.placement_max_mac_wait_minutes",
+20
+],
+[
+"queue.wide_free_pct",
+50
+],
+[
+"queue.idle_room_minutes",
+30
+],
+[
+"queue.default_run_minutes",
+10
+],
+[
+"ready_work.idle_minutes",
+15
+],
+[
+"ready_work.stale_minutes",
+90
+],
+[
+"github.included_minutes",
+3000
+],
+[
+"github.allowed_gross_usd",
+0
+],
+[
+"github.near_minutes",
+2400
+],
+[
+"github.pace_minutes",
+2700
+],
+[
+"github.reserve_minutes",
+300
+],
+[
+"github.stuck_queued_minutes",
+45
+],
+[
+"github.stuck_running_minutes",
+170
+],
+[
+"github.read_interval_s",
+600
+],
+[
+"github.stale_minutes",
+30
+],
+[
+"github.near_gross_pct",
+85
+],
+[
+"github.stop_minutes",
+3000
+],
+[
+"github.watch_interval_s",
+120
+],
+[
+"github.done_alert_minutes",
+60
+],
+[
+"other.fseventsd_mb",
+1000
+],
+[
+"other.cache_5m_share_pct",
+10
+],
+[
+"other.cache_5m_min_tokens_m",
+1
+],
+[
+"other.recipient_tool_wait_minutes",
+12
+],
+[
+"other.load_log_max_age_s",
+180
+],
+[
+"other.heartbeat_max_age_s",
+90
+],
+[
+"other.status_fresh_s",
+60
+],
+[
+"other.resume_gap_s",
+300
+],
+[
+"repeat.action_minutes",
+30
+],
+[
+"repeat.attention_hours",
+3
+],
+[
+"repeat.clear_after_minutes",
+5
+],
+[
+"banner.enabled",
+false
+],
+[
+"hook.log_input_keys",
+false
+],
+[
+"hook.remind_waiter_minutes",
+60
+],
+[
+"hook.subagent_model_replies",
+20
+],
+[
+"hook.subagent_model_scan_mb",
+16
+],
+[
+"deletes.enabled",
+false
+],
+[
+"deletes.interval_minutes",
+180
+],
+[
+"deletes.lsof_timeout_s",
+30
+],
+[
+"deletes.evidence_keep_days",
+7
+],
+[
+"deletes.cleanup_list_hours",
+24
+],
+[
+"deletes.cleanup_attention_gb",
+10
+],
+[
+"hygiene.apply_enabled",
+false
+],
+[
+"hygiene.scheduled",
+false
+],
+[
+"hygiene.lsof_timeout_s",
+20
+],
+[
+"hygiene.walk_limit_s",
+60
+],
+[
+"hygiene.walk_max_files",
+2000000
+],
+[
+"trim.age_minutes",
+360
+],
+[
+"trim.wait_s",
+60
+],
+[
+"trim.drained_minutes",
+2
+],
+[
+"trim.needed_after_minutes",
+60
+],
+[
+"evidence.slots",
+20
+],
+[
+"evidence.window_minutes",
+30
+],
+[
+"self.max_rss_mb",
+200
+],
+[
+"self.max_tick_s",
+30
+],
+[
+"self.slow_ticks",
+3
+],
+[
+"self.bad_reading_ticks",
+6
+],
+[
+"self.min_free_mb",
+200
+],
+[
+"self.max_slot_changes_per_hour",
+12
+],
+[
+"self.crash_loop_starts",
+3
+],
+[
+"self.crash_loop_minutes",
+15
+],
+[
+"self.watchdog_stale_s",
+180
+],
+[
+"self.resume_paused_after_s",
+120
+],
+[
+"self.restart_wait_s",
+30
+],
+[
+"self.start_grace_s",
+90
+],
+[
+"self.stop_deadline_s",
+8
+],
+[
+"safe_mode.slots",
+5
+],
+[
+"heartbeat.url",
+""
+],
+[
+"heartbeat.every_min",
+5
+],
+[
+"heartbeat.timeout_s",
+10
+],
+[
+"linux.psi_warn_pct",
+10
+],
+[
+"linux.psi_critical_pct",
+10
+],
+[
+"a.b",
+1
+],
+[
+"A.b",
+2
+]
+],
+"unknown": [
+"A.b",
+"a.b"
+]
+}
+]
+}

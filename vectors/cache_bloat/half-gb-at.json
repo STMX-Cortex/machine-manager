@@ -1,0 +1,11 @@
+{
+ "case": "half-gb-at",
+ "expected": "BLOAT",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 0.5,
+  "nbytes": 500000000
+ },
+ "settings": "base",
+ "settings_over": {}
+}

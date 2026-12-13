@@ -1,0 +1,17 @@
+{
+ "case": "first-of-rest-held_command",
+ "expected": {
+  "detail": "first held_command",
+  "reason": "held_command"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "held_command": "first held_command",
+   "in_use": "later in_use",
+   "in_use_unknown": "later in_use_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

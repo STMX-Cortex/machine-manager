@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# machine-manager Rust port. The Python code is the reference; vectors/ and schemas/ are the contract (PORTING.md).
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The tool harness may create crates/.claude (its write records); it is not a crate.
+exclude = ["crates/.claude"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+# Only the coordinator edits this list. Ask for a new crate in your report; do not add one yourself.
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+indexmap = "2"
+toml = { version = "0.9", features = ["preserve_order"] }
+regex = "1"
+rustix = { version = "1", features = ["fs", "process", "system", "net"] } # net: mm serve listen backlog (C12)
+sha2 = "0.10"
+getrandom = "0.3"
+jiff = "0.2"
+libc = "0.2" # mm-sys ONLY
+# TLS for https deliveries (mm-notify; also C8, C12): TLS 1.2 or newer, system trust store (SSL_CERT_FILE honoured)
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
+rustls-native-certs = "0.8"
+signal-hook = "0.3" # the SIGTERM/SIGINT flag (mm-super; mm binary for serve)
+mm-base = { path = "crates/mm-base" }
+mm = { path = "crates/mm" }
+mm-sys = { path = "crates/mm-sys" }
+mm-plat = { path = "crates/mm-plat" }
+mm-read = { path = "crates/mm-read" }
+mm-decide = { path = "crates/mm-decide" }
+mm-alerts = { path = "crates/mm-alerts" }
+mm-storage = { path = "crates/mm-storage" }
+mm-storage-collect = { path = "crates/mm-storage-collect" }
+mm-super = { path = "crates/mm-super" }
+mm-jobs = { path = "crates/mm-jobs" }
+mm-adapters = { path = "crates/mm-adapters" }
+mm-notify = { path = "crates/mm-notify" }
+mm-export = { path = "crates/mm-export" }
+mm-conformance = { path = "crates/mm-conformance" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid" # mm-sys alone does not inherit these lints
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"
+arithmetic_side_effects = "warn"
+dbg_macro = "deny"
+
+# Smaller dev and test builds: line tables keep panic file:line, drop full debug info.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
+
+[profile.release]
+overflow-checks = true
+panic = "unwind"

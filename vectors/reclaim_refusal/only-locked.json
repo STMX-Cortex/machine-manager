@@ -1,0 +1,15 @@
+{
+ "case": "only-locked",
+ "expected": {
+  "detail": "fixture detail of locked",
+  "reason": "locked"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "locked": "fixture detail of locked"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

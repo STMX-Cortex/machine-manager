@@ -1,0 +1,15 @@
+{
+ "case": "only-queue_busy",
+ "expected": {
+  "detail": "fixture detail of queue_busy",
+  "reason": "queue_busy"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "queue_busy": "fixture detail of queue_busy"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

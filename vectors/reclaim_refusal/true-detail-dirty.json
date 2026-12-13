@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-dirty",
+ "expected": {
+  "detail": "",
+  "reason": "dirty"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

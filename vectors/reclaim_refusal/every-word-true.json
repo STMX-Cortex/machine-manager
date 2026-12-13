@@ -1,0 +1,31 @@
+{
+ "case": "every-word-true",
+ "expected": {
+  "detail": "",
+  "reason": "gone"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": true,
+   "dirty": true,
+   "fresh": true,
+   "gone": true,
+   "held": true,
+   "held_command": true,
+   "holds_unreadable": true,
+   "in_use": true,
+   "in_use_unknown": true,
+   "kept": true,
+   "link": true,
+   "locked": true,
+   "pinned": true,
+   "protected": true,
+   "queue_busy": true,
+   "unmerged": true,
+   "walk_unknown": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

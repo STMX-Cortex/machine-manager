@@ -1,0 +1,15 @@
+{
+ "case": "only-walk_unknown",
+ "expected": {
+  "detail": "fixture detail of walk_unknown",
+  "reason": "walk_unknown"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "walk_unknown": "fixture detail of walk_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

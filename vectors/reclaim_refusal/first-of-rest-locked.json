@@ -1,0 +1,22 @@
+{
+ "case": "first-of-rest-locked",
+ "expected": {
+  "detail": "first locked",
+  "reason": "locked"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": "later dirty",
+   "fresh": "later fresh",
+   "held_command": "later held_command",
+   "in_use": "later in_use",
+   "in_use_unknown": "later in_use_unknown",
+   "locked": "first locked",
+   "queue_busy": "later queue_busy",
+   "unmerged": "later unmerged"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,22 @@
+{
+ "case": "clean-missing-counts-as-dirty",
+ "expected": {
+  "immediate": false,
+  "state": "DIRTY",
+  "why": "uncommitted or untracked changes"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "locked": false,
+   "newest_mtime": 1797408000.0,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 24.0,
+   "superseded": false
+  },
+  "now": 1800000000.0
+ },
+ "settings": "base",
+ "settings_over": {}
+}

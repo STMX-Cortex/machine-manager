@@ -1,11 +1,13 @@
 # Porting machine-manager
 
 A port (for example to Rust) is correct when it passes every vector in `vectors/` and writes records that match the
-schemas in `schemas/`. The Python code is the reference; the vectors and schemas are the contract.
+schemas in `schemas/`. The vectors and schemas are the contract. The implementation is the Rust workspace in `rust/`
+(the first, Python implementation was the reference until it was retired; it stays in the git history). The module
+names below are those of that reference; each one has its Rust crate under `rust/crates/`.
 
 ## Layers
 
-| Layer | Python modules | Port rule |
+| Layer | Reference modules (retired) | Port rule |
 | --- | --- | --- |
 | Pure decisions | `core/mmdecide.py`, `core/mmalerts.py`, `core/mmreplay.py`, `core/mmtext.py` (cleaning, masking, cut lines), parsers in `core/mmread.py` and `adapters/` | Same inputs, same outputs: pass the vectors |
 | Records and files | `core/mmcore.py` (settings, alert store, atomic writes, line formats), `core/mmadapters.py` (`records`: each adapter's resource records, cut, masked, cleaned, strict JSON; a failure is one `UNKNOWN` record) | Match `schemas/`; atomic rename writes; `resources.json` written every good tick, even empty |
@@ -32,11 +34,10 @@ One file per case: `vectors/<function>/<case>.json`:
 ```
 
 Settings are `vectors/_settings/base.json` (a flat `section.key` map) with `settings_over` applied. It holds every
-key of the settings table (`python3 -I tests/gen_vectors.py --settings` writes it; `tests/test_vectors.py` fails when
-it differs), so a pure function reads each key it needs and keeps no default of its own. Compare the
+key of the settings table (the Rust tests fail when it differs), so a pure function reads each key it needs and keeps no default of its own. Compare the
 expected value after a JSON round trip (tuples are lists). A crash is a failure.
-`tests/run_vectors.py` is the reference runner; `tests/vector_functions.py` shows how each function takes its input.
-`python3 -I tests/run_vectors.py --list` prints the count per function.
+`rust/crates/mm-conformance` is the runner (`cargo test --locked -p mm-conformance --test vectors` in `rust/`); it
+shows how each function takes its input.
 A `place` pool's `guard` is null (the answer names it in `need_guard`; read the guard, then call again), `{rc, line}`,
 or `"skip"` (no guard round; it counts as passed).
 A candidate may supply `reserve_minutes`; otherwise placement uses `github.reserve_minutes`. A refused guard or
@@ -106,7 +107,7 @@ Both adapters retain the resource record contract, including the profile's reser
 
 JSON Schema (2020-12) files: `reading`, `status` (kind `machine` or `pool`), `resource` (`resources.json`), `alert`,
 `placement-request`, `placement`, `fleet` (collected peer snapshots), `storage` (standalone capacity), `storage-io` (standalone device activity), `delete-line`, `off`, `override`, `profile`, `pool-read`, `settings`. `settings.schema.json` is
-generated from the code's table (`mmcore.settings_json_schema()`); `tests/test_vectors.py` fails when they differ.
+generated from the code's settings table; the Rust tests fail when they differ.
 
 Every file the tool writes as a record, and every log record, carries `machine_id` and `schema_version` (now 1); the
 records inside `resources.json` do not. A reader refuses a record with a newer major version (`mm resources`: one

@@ -1,0 +1,28 @@
+{
+ "case": "every-word-none",
+ "expected": null,
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": null,
+   "dirty": null,
+   "fresh": null,
+   "gone": null,
+   "held": null,
+   "held_command": null,
+   "holds_unreadable": null,
+   "in_use": null,
+   "in_use_unknown": null,
+   "kept": null,
+   "link": null,
+   "locked": null,
+   "pinned": null,
+   "protected": null,
+   "queue_busy": null,
+   "unmerged": null,
+   "walk_unknown": null
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

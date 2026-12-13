@@ -1,0 +1,15 @@
+{
+ "case": "first-of-rest-in_use",
+ "expected": {
+  "detail": "first in_use",
+  "reason": "in_use"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "in_use": "first in_use"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

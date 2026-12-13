@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-queue_busy",
+ "expected": {
+  "detail": "",
+  "reason": "queue_busy"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "queue_busy": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

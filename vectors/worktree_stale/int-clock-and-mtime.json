@@ -1,0 +1,23 @@
+{
+ "case": "int-clock-and-mtime",
+ "expected": {
+  "immediate": false,
+  "state": "STALE",
+  "why": "untouched 25.0 h (limit 24 h)"
+ },
+ "function": "worktree_stale",
+ "input": {
+  "f": {
+   "clean": true,
+   "locked": false,
+   "newest_mtime": 1799910000,
+   "pin_unknown": false,
+   "pinned": false,
+   "stale_hours": 24.0,
+   "superseded": false
+  },
+  "now": 1800000000
+ },
+ "settings": "base",
+ "settings_over": {}
+}

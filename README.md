@@ -17,9 +17,9 @@ machine-manager watches one build machine (macOS; Linux in a reduced form, see P
 6. It can send its alerts, and messages from agents the owner granted, to the owner's phone (ntfy or Pushover; off by
    default; [NOTIFY.md](NOTIFY.md)).
 
-It is plain Python 3 (standard library only). The core knows no project: a **profile** (TOML) names the paths, and
-three **adapters** connect a job queue, a CI pool and an alert delivery. Every decision is a pure function with
-language-neutral test vectors, so the tool can be ported (PORTING.md).
+It is one Rust binary (the workspace in `rust/`; it replaced the first Python implementation). The core knows no
+project: a **profile** (TOML) names the paths, and three **adapters** connect a job queue, a CI pool and an alert
+delivery. Every decision is a pure function with language-neutral test vectors, so the tool can be ported (PORTING.md).
 
 Safety first: a new install runs in **observe mode**. It reads, alerts and writes `WOULD` lines; it changes nothing.
 
@@ -27,6 +27,8 @@ Safety first: a new install runs in **observe mode**. It reads, alerts and write
 
 ```sh
 git clone <this repository> ~/machine-manager && cd ~/machine-manager
+cargo build --release --locked --manifest-path rust/Cargo.toml -p mm   # rustup reads rust/rust-toolchain.toml
+mkdir -p bin && cp rust/target/release/mm bin/mm      # mm finds schemas/, vectors/, profiles/ one folder above bin/
 bin/mm init --profile lab1 --dir ~/mm-profiles        # a minimal profile; edit it (see profiles/example.toml)
 bin/mm check --profile ~/mm-profiles/lab1.toml          # one line per problem; "check=ok" when clean
 bin/mm selftest                                         # the quick test suite
@@ -41,19 +43,15 @@ on your PATH, records it in `install.json`, and gives the LaunchAgents a PATH of
 install in `~/Library/Application Support/machine-manager/install.json`. It refuses unless `mode.observe = true`.
 After its own line it prints `mm check`'s `W_SCHEDULE` timing lines (Settings, Schedules); they never stop it.
 
-### Python upgrade
+### Upgrade
 
-The LaunchAgents and the hooks run the Python that ran `mm install`, by its full path (`mm install` prints it as
-`python=`). It must be Python 3.11 or newer; `mm check` and `mm install` refuse an older one (`E_PYTHON`). A path inside a
-versioned package folder (Homebrew's `Cellar/<formula>/<version>/`) goes away at an upgrade; `mm check` warns
-(`W_PYTHON`). After a Python upgrade, or when that path no longer exists:
+The LaunchAgents and the hooks run the `mm` binary that ran `mm install`, by its full path. To upgrade:
 
 1. `mm stop`
-2. `/path/to/new/python3 -I bin/mm check --profile <profile>`
-3. `/path/to/new/python3 -I bin/mm install --profile <profile>` (it rewrites the LaunchAgents and the hook entries)
-4. `mm status`
-
-An old Python fails safe: `mm` prints one `E_PYTHON` line, and the hooks exit 0 and print nothing.
+2. `git pull`, then build and copy the binary to `bin/mm` again (Install)
+3. `bin/mm check --profile <profile>`
+4. `bin/mm install --profile <profile>` (it rewrites the LaunchAgents and the hook entries)
+5. `mm status`
 
 Code and live data are apart. The code folder is this repository. The live data folder is
 `~/Library/Application Support/machine-manager/<profile>/` (or `--data DIR`, or `MM_DATA`): `status.json`,
@@ -103,7 +101,7 @@ commands with fixtures. Cloud tests never install or start a persistent service.
 ## Status
 
 ```sh
-mm status        # at most 5 lines: state, mode, slots; readings; alert counts; why; staleness
+mm status        # at most 5 lines: state, mode, slots; readings; alert counts; why; staleness (+ hygiene line)
 mm alerts        # one line per active alert: LEVEL ID text | do: command (agent values cleaned and quoted)
 mm explain ID    # one alert in full, with its evidence folder
 mm place --kind go-test --shards 4      # place=MACHINE|POOL|WAIT, why= lines, do= lines (never run by the tool)
@@ -346,7 +344,8 @@ shows only as the `UNKNOWN` runner record `id=runners`, never a read error or an
 (`rules`, `cleanup`, `forbidden_parts`, `protected_roots`), `recovery` (`expected_jobs`: `{name, match}` regular
 expressions over process command lines, checked after a Mac reboot), `text_line_max` (default 4096, from 256 to
 1048576: the longest line any pattern sees, "Agent-written files", item 7), `ready_work_dir` (default `""` = off: the
-folder of ready-work files, "Ready work"), `ready_work_owners` (default `[]`: owners whose file must be there), `notify` (phone notifications, off unless
+folder of ready-work files, "Ready work"), `ready_work_owners` (default `[]`: owners whose file must be there),
+`hygiene` (the guards of `mm reclaim`, "Worktree and cache hygiene"), `notify` (phone notifications, off unless
 `enabled = true`; [NOTIFY.md](NOTIFY.md)). Placeholders: `{data}`, `{user_tmp}`,
 `{claude_tmp}`, `~`. The schema is `schemas/profile.schema.json`.
 
@@ -365,10 +364,178 @@ anywhere inside is refused (`holds a link`), and a slot that is a link gives a K
 names and links set up beforehand; they cannot stop another process of the same user that moves or replaces files in
 the data folder during a delete pass. `mm check` shows the name and type problems as `E_PROFILE`.
 
-Clean-up list rule types (`deletes.cleanup`) are `git_worktrees`, `git_branches`, `stale_children` and `paths`.
+Clean-up list rule types (`deletes.cleanup`) are `git_worktrees`, `git_branches`, `stale_children`, `paths` and
+`caches` ("Worktree and cache hygiene").
 A `git_worktrees` rule may set `keep = ["journal-*"]`: case-sensitive `fnmatch` patterns on each tree folder's
 base name. The first matching pattern gives a KEEP item with reason `kept by the profile (keep: <pattern>)`,
 no command and no inner cache candidates. An empty list, or no `keep`, preserves the usual merged-and-clean rule.
+
+## Worktree and cache hygiene
+
+Stale git worktrees and bloated caches: found in the cleanup-list pass, alerted, and removed only by `mm reclaim`.
+Every key is optional; a profile without them behaves exactly as before (cleanup list, alerts, `mm status`,
+`deletes.log`).
+
+Profile keys of a `git_worktrees` rule (`profiles/example.toml` shows each):
+
+- `stale_hours` (number > 0; the example uses 24): a clean tree untouched this long is STALE. Without it the rule
+  finds no stale tree (and its other hygiene keys have no effect). With it, `merged_into` is optional.
+- `stale_gb` (number > 0): a tree of this size or larger that is not STALE goes into the `large` list and counts
+  for `STALE_WORKTREES` ("M over stale_gb"); it never makes a tree eligible.
+- `superseded_marker` (a plain file name, no `/`): a tree whose top folder holds a regular file of this name (lstat,
+  no link) is superseded: STALE at once. That file, untracked, is not counted as a change, but `git worktree remove`
+  (never `--force`) refuses a tree with an untracked file: the marker must be ignored by git (`.gitignore` or
+  `info/exclude`), else the tree ends as `KEEP git_failed`.
+- `pins_file` (absolute path): a JSON list of absolute paths, or `{"paths": [...]}`: the pin set. A tree equal to,
+  under or above a listed path is PINNED (a pin inside a tree pins the tree); a tree related to no path of a
+  readable pin set is superseded. A pins file that is missing, unreadable, not JSON or of the wrong shape (a path
+  holding a NUL is not absolute) makes every tree of the rule PINNED (fail closed), with that reason.
+- `pins` (list of absolute paths): pinned too (added to the pins file's set). An entry that does not expand to an
+  absolute path when it is used makes the pin set unknown: every tree of the rule is PINNED (one bad entry never
+  drops the others silently).
+
+A dirty tree (uncommitted or untracked changes) is always `KEEP dirty`; there is no option to remove one (git refuses
+it anyway). `git worktree remove` also deletes the tree's **ignored** files (local data, `.env` files, build output),
+which "clean" does not count: keep such data out of worktrees, or pin or protect the tree. The last check right
+before the removal looks again at the tree's top folder only (it still exists and has the same identity), not inside
+it: an ignored file created inside the tree after its walk (while `hold_command` or `lsof` runs) is removed by
+`git worktree remove` without a protect or `forbidden_parts` check; tracked and untracked changes are still refused
+by git.
+
+A `caches` rule: `id` (required), `type = "caches"`, `paths` (absolute folders; a path that is `/`, is or holds the
+home folder, or is, holds or lies under the mm data folder, is an error), `max_gb` (at or above: `CACHE_BLOAT`; without it no bloat alert),
+`protected` (true: reported, never offered to reclaim), `queue_independent` (true: a busy queue does not hold this
+cache), `min_age_hours` (default 1: an entry is offered only when nothing in it changed for this long). Any other key
+is an error.
+
+The profile's `[hygiene]` table holds the whole-machine guards of `mm reclaim`: `holds_files` (JSON files of held
+roots), `holds_keys` (the list keys in them that hold paths, default none; every key starting with `added` whose
+value is an object, or a list of objects, with a list `paths` of absolute paths adds those paths; any other value
+of an `added*` key makes the holds file unreadable), `hold_command` (an argument list; the path is appended as the
+last word; no shell; exit 0 = not held), `hold_command_timeout_s` (default 10, at most 600) and `protect` (absolute
+paths, or `fnmatch` globs, e.g. `/*/kits/*` or `~/kits/*`; every entry, glob or not, starts with `/`, with `~` alone
+or `~/`, or with one of the placeholders `{claude_tmp}`, `{data}`, `{code}`, `{user_tmp}`, which are expanded before
+matching). A protect path or glob protects the path it names or matches, everything under it and everything above it
+(for a glob: a folder above the item matches, or the walk of the item meets an entry that matches). In a protect glob
+`*` (and `?`) also matches `/`: `/*/runner-tree` matches `/a/b/runner-tree` at any depth, so a glob protects more
+than it seems to, never less; write the literal folders out where that matters. A protect entry that does not expand
+to an absolute path when it is used refuses every item (`KEEP protected`, "unusable protect entry"). Every hygiene
+path is expanded again where it is used and is never used relative to the current folder (for example `~/...` while
+HOME is not absolute): a cache path that does not expand to an absolute path is one `KEEP protected` item ("unusable
+cache path"; its entries are never offered; detection counts it as `unknown`), a `pins_file` makes the pin set
+unknown (every tree of the rule PINNED), a `holds_files` entry refuses every item of the run (`holds_unreadable`,
+exit 3), the `hold_command` program refuses each item (`held_command`), and a stale rule's `repo` or a root is one
+`KEEP protected` item (detection counts it as `unknown`, so it raises no alert by itself; its cleanup-list item is a
+KEEP item with the reason `protected` and no command). A wrong type, a relative path or glob, an unknown
+`{placeholder}` or `~user` (in any hygiene path: `protect`, `pins`, `pins_file`, `holds_files`, `hold_command`, a
+cache path), a path whose placeholder expands to a relative path (a path that starts with `{user_tmp}` or `~` is
+judged where it is used, as above), `stale_hours <= 0`, a `caches` rule without `id`, or an unknown key in
+`[hygiene]` or a `caches` rule is `E_PROFILE` naming the key, on every load and in `mm check`. Every path compare
+(holds, pins, protect, the candidates) is case-sensitive, also on a case-insensitive volume: write the paths in their
+real case.
+
+Settings (`settings.default.toml`, `[hygiene]`; authority: the owner):
+`hygiene.apply_enabled` (default false; false: `mm reclaim --apply` refuses, exit 3, `apply_disabled`),
+`hygiene.scheduled` (default false; true with `apply_enabled` and actions on: the supervisor runs the same
+`mm reclaim --apply` after each cleanup-list pass, never otherwise), `hygiene.lsof_timeout_s` (default 20, range
+1-120 s: one in-use check of one tree or one cache entry), `hygiene.walk_limit_s` (default 60, range 1-600 s) and
+`hygiene.walk_max_files` (default 2000000, range 1000-10000000): one size and newest-change walk of one path; a longer
+walk is UNKNOWN.
+
+Detection runs inside the cleanup-list pass (`deletes.cleanup_list_hours`), never on the tick, and only reads. For
+each worktree the cleanup list accepts (listed by `git worktree list`, its `.git` file checked, not kept by `keep`):
+clean (`git status --porcelain`, untracked normal), merged (`merged_into`), locked (`git worktree list --porcelain`),
+pinned, superseded, and one bounded walk (no link followed, no `deletes.forbidden_parts` entry entered) for the
+newest change and the size (allocated blocks, as `du`). The age of an entry is its newest of mtime and ctime, so a
+tree copied or extracted with old mtimes is new. The state, first rule first: PINNED (also an unknown pin set),
+LOCKED, DIRTY, STALE at once (superseded), UNKNOWN (no age), STALE (untouched `stale_hours` or longer, the limit
+included), else FRESH (a newest change in the future is FRESH). A cache is BLOAT at `max_gb` (10^9 bytes) or more,
+UNKNOWN when its walk did not finish. A tree whose walk did not finish is never eligible, so a superseded one is
+UNKNOWN too: it counts under `unknown` (not `stale`), raises no alert by itself, and its cleanup-list item is a KEEP
+item with the reason `walk_unknown` and no command. A STALE tree that the merged-and-clean rule does not list, and a
+BLOAT cache, become cleanup-list items with `kind`, `state`, `immediate`, `newest_age_h` and the command
+`mm reclaim --apply --path <p>` (a protected cache: a KEEP item without a command); they never count in
+`CLEANUP_LIST`. `deletes-last.json`'s `list` gains `hygiene: {"stale": [[path, gb, age_h]...] (STALE trees), "large":
+[[path, gb, age_h]...] (at or over `stale_gb`, not STALE), "bloat": [[path, gb, limit_gb]...], "unknown": [path...]}`.
+
+Alerts (ATTENTION; only with a stale or caches rule): `STALE_WORKTREES` while `stale` or `large` is not empty:
+"N stale worktrees, X GB; M over stale_gb; oldest <path> (<age> h); run mm reclaim (dry run)" (X: the GB of the
+stale trees; the "M over stale_gb" part only when M > 0; oldest of the stale trees, else of the large ones; value
+N + M); `CACHE_BLOAT:<12 hex of the path's sha256>` "cache <path> holds X GB (limit Y GB)" (value: GB). Both say
+`mm reclaim`. A path that is only UNKNOWN raises neither. `mm status` then adds its own last line
+`hygiene stale_worktrees=N stale_gb=X cache_bloat=M` (from the last pass; `none` before the first), after the at
+most 5 usual lines, so it is never cut off.
+
+```sh
+mm reclaim                                   # dry run: one line per candidate, nothing deleted
+mm reclaim --apply                           # every eligible item (hygiene.apply_enabled = true)
+mm reclaim --apply --path /opt/example/worktrees/feature-a   # acts on this candidate only (its real path)
+mm reclaim [--apply] [--path P]... [--json]
+```
+
+The dry run scans afresh, checks every refusal, and prints `reclaim=WOULD-REMOVE kind=worktree|cache path=<p> gb=<x>
+why=<text>` or `reclaim=KEEP kind=... path=<p> why=<reason>` (a cache gives one line per direct entry; `--path` may
+name a configured cache folder for all its entries: an empty one gives `reclaim=none` and exit 0, one that is a link
+gives `KEEP link` and exit 3). Every candidate of the scan is listed, also with `--path`: only the named ones are
+acted on; the others keep their scan verb (`WOULD-REMOVE` or `KEEP`, also with `--apply`) and never change the exit
+code, with one exception: any error stops the run, also an error while the checks of an item that `--path` did not
+name ran (the items after it, named ones included, end `KEEP error` "not tried", exit 3). One `mm reclaim` runs at a
+time, manual or scheduled: each takes an exclusive lock on `state/reclaim.lock` of its data folder without waiting;
+while another run holds it, the run does nothing, keeps the old receipt and exits 4 (`reclaim_running`). A lock that
+cannot be taken (`state/reclaim.lock` is a folder, a FIFO or a link, or cannot be opened) ends the run with exit 3,
+reason `error`, nothing done and no receipt written (the old one is kept). The lock belongs to the data folder: two
+runs with different data folders (`--data`, `MM_DATA`) on one profile are not serialised. With `--apply`, each eligible item is checked again right before its
+action (a new scan of the item and every refusal), the cheap checks (identity, existence, the queue and its
+`.gate.lock`) once more right before the action itself, and then it is acted on. Refusals (a KEEP line in
+`deletes.log`, `guard=<reason>: <detail>`), in the order named: `gone` (no refusal for the exit code), `changed`
+(st_dev or st_ino differ from the scan, or git no longer lists the tree), `kept` (the rule's `keep` matches the tree
+at the re-check), `link` (a link in the path or a `.git` that is not the listed gitdir), `protected` (a `protect` path
+or glob, `deletes.forbidden_parts` (also an entry of that name inside the item), `deletes.protected_roots` (also a
+protected root or the mm data folder inside the item), a protected cache), `walk_unknown` (the item's bounded walk
+did not finish: over `hygiene.walk_max_files`, over `hygiene.walk_limit_s`, or an unreadable entry; the protect
+globs and `deletes.forbidden_parts` below it were not checked, so it is never eligible, a superseded tree included),
+`holds_unreadable` and `held` (equal to,
+under or above a held root), `pinned`, `locked`, `dirty`, `unmerged` (the rule has `merged_into`, HEAD is not in it,
+and no upstream of the branch holds HEAD), `fresh` (FRESH; a cache entry younger than `min_age_hours`; an UNKNOWN
+age comes from an unfinished walk and is already `walk_unknown`),
+`queue_busy` (a busy slot, a held `.gate.lock`, or a queue that cannot be read), `held_command` (exit other than 0, a
+timeout or a start error), `in_use_unknown` and `in_use` (a process has its working folder, an open file or a mapping
+in the path: `lsof -n -P +D <path>` per tree and per cache entry on macOS (a file entry: `lsof -n -P -- <path>`),
+each within `hygiene.lsof_timeout_s`;
+`/proc/<pid>/cwd`, `fd` and `maps` on Linux; a timeout, an error, lsof exit 1 with a message on stderr, or an
+unreadable entry of one of the user's own processes is `in_use_unknown`). On macOS, an mm that does not run as root
+sees only its own user's processes: R2 then covers that user's processes only. A holds file that is missing,
+unreadable, not JSON, whose named key is not a list of absolute paths, or whose `added*` key has another shape
+refuses every item of the run.
+
+Actions: a worktree goes only by `git -C <repo> worktree remove <path>` (the guarded git of the cleanup list; never
+`--force`, never a delete by mm; a failure is `KEEP git_failed`). A cache entry goes only through descriptors, from
+the top down: the real cache folder is opened without following a link, the entry is opened at it without following
+a link and must have the scan's (st_dev, st_ino), and its contents are walked with `os.fwalk` (no link followed) and
+removed with unlink and rmdir at each folder's descriptor; nothing below the cache folder is opened or removed by an
+absolute path. A link inside an entry, also one swapped in while the entry is being removed, is neither followed nor
+removed (`KEEP link`, with the bytes freed so far); an entry that is only partly removed is `KEEP partial` with the
+bytes freed. The cache folder stays. Because the delete works through the open descriptors, an entry (or a folder
+inside it) that someone moves out of the cache while mm clears it is still cleared where it now is: only its own
+files and folders (the inodes mm opened in the cache), never anything that was not in the cache; the item then ends
+`KEEP changed`. Never `git prune`,
+`git gc`, a branch deletion or a shell. Bytes are allocated blocks (as `du`), in the dry run and in apply. An error
+while an item is handled ends it as `KEEP error` and stops the run (no further action; exit 3); the receipt is always
+written, and `mm reclaim` prints no traceback (at worst one `E_RECLAIM` line). Each item is one `deletes.log` line:
+`RECLAIMED` (with `bytes=`), `WOULD-RECLAIM` or `KEEP`. The receipt `state/reclaim-last.json` (written atomically;
+`--json` prints it): `{"schema": "mm.reclaim-receipt.v1", "time" (epoch seconds), "machine", "mode":
+"dry-run"|"apply", "exit", "reason" (null, or the refusal of the whole run: `apply_disabled`, `not_a_candidate`,
+`holds_unreadable`, `profile`, `error`; `reclaim_running` and an `error` of the lock are printed and in `--json`
+only, the file is not written), "items": [{"kind", "rule", "path", "verb", "reason", "bytes"}],
+"freed_bytes"}`; a `KEEP` item's "reason" is the text of its `deletes.log` guard, `<word>: <detail>` (or `<word>`
+when there is no detail), whose first word is the stable reason word; the plain `reclaim=KEEP` line shows the word
+only. A path that vanished between the scan and the action (also while hold_command or lsof ran) is `KEEP gone`,
+which never makes the exit code 3. Exit codes: 0 every eligible item done (also none; a dry run without a refusal of the whole run);
+3 a refusal of an item `--path` named (a cache entry that is only `fresh` does not count for `--path <cache>`), an
+eligible item refused at its re-check or failed, an error, or a refusal of the whole run (`--path` not a candidate,
+`apply_disabled`, a holds file, the profile), also in a dry run; 4 the queue is busy and nothing was done, or another
+`mm reclaim` holds `state/reclaim.lock`. A scheduled
+run writes the same receipt and lines; a refused run raises no new alert.
 
 ## Pools
 
@@ -515,10 +682,20 @@ unknown key or section is one `E_USAGE` line (exit 2).
 stale (`READY_WORK_STALE`). Authority: the owner. See "Ready work".
 
 `deletes.cleanup_list_hours` controls how often the clean-up list is refreshed (default 24 h).
-`deletes.cleanup_attention_gb` makes `CLEANUP_LIST` ATTENTION when candidate bytes reach that many GB
-(10^9 bytes; default 10, range 0-10000, 0 = off; authority: the owner). Unknown sizes count as zero.
-The low-disk warning below `disk.cache_action_disk_gb` still applies independently. When only list size triggers
-the warning, its text ends with `; list over <N> GB`.
+`mm cleanup` shows the raw profile inventory. Its `du` sizes, tree and branch suggestions and shared temporary paths
+do not contribute to `CLEANUP_LIST`. The alert uses the exact owner-review rows below and measures APFS private
+bytes on Data. `deletes.cleanup_attention_gb` makes it ATTENTION at that many GB (10^9 bytes; default 10, range
+0-10000, 0 = off; authority: the owner). A nonempty review is also ATTENTION below `disk.cache_action_disk_gb`.
+The separate disk warning does not depend on a review.
+
+After checking ownership, readers and open record bindings, the storage manager can publish a local atomic
+`state/cleanup-reclaim.json` in the profile's MM data folder, mode 0600. It has `schema_version: 1`, `machine_id`,
+integer epoch seconds `measured_at`, and `rows`. Each row has `id`, `owner`, `review_sha256`, `disposition`
+(`reviewable` or `approved`), and `leaves`. Each leaf has a canonical absolute `path` on Data and `identity`
+as `[dev, ino, uid, mode, nlink, size, mtime_ns, ctime_ns]`. The storage manager removes held rows and refreshes the
+feed after checking again. The supervisor samples it every 30 seconds in a background worker. Missing, stale
+(10 minutes), duplicate, unreadable, linked or unsupported input cannot supply reclaim bytes. Changed leaves hold
+their entire row. Refs, directories and shared Claude temp do not qualify. This feed grants no deletion authority.
 
 System CPU above `slots.red_sys_pct` for `slots.sustain_samples` (defaults 40% and 2 samples) needs a current memory
 sign for RED: kernel pressure at least 2, any swap growth in the last 60 s, or compressor growth in the last 60 s
@@ -616,7 +793,7 @@ Counts of ticks, not seconds, so their time scales with `schedule.tick_s`: `self
 3 failed ticks in a row, and the ticks per state in `state/counts.json`.
 
 `mm check` prints one `W_SCHEDULE <what>; fix: <how>` line for each timing that does not fit
-(`mmdecide.timing_warnings`, with vectors). It is a warning like `W_PYTHON`: it never fails the check (with no
+(`mmdecide.timing_warnings`, with vectors). It is a warning: it never fails the check (with no
 problem, `check=ok` follows and the exit code is 0), it is never `SETTINGS_BAD`, and it never stops the last good
 values. The defaults give none. It reads the settings, not a `--tick-seconds` override. G is the longest status.json
 gap of a working supervisor: max(`schedule.tick_s`, `self.max_tick_s`) + `self.max_tick_s`, and at least 1.5 x
@@ -684,7 +861,7 @@ profile names:
    reach alert keys and texts, `mm cleanup` and `mm place`. In every output (alert lines, the hook, `mm wait`,
    `mm alerts`, `mm status`, `mm explain`, `mm ack`, `mm cleanup`, `mm place`, `mm resources`, each `--json` form) such
    a value shows cleaned: each control, format or line-separator character (Unicode Cc, Cf, Zl, Zp) and each `|`
-   shows as `?` (`core/mmtext.py`). A plain `key=value` value, an alert id in a line, and such a value inside an alert's text are
+   shows as `?`. A plain `key=value` value, an alert id in a line, and such a value inside an alert's text are
    JSON-quoted unless every character is a letter, a digit or one of `._/:@+,~-`. ` | do: ` comes only with the
    alert's own command. A command that would name a value cleaning changes, or that holds a control character, is
    withheld: a line shows `mm explain KEY` (the id shell-quoted when it needs it), `mm explain` shows
@@ -717,7 +894,8 @@ Alerts:
 `MEM_RED`, `MEM_AMBER` memory state; `KERNEL_SUSPEND` the kernel suspended a process; `GUARD_KILL` the memory guard
 ended a process; `GUARD_DOWN` the memory guard is not alive; `DISK_LOW`, `DISK_TREND` free disk; `CACHE_BIG` the build
 cache is large; `TRIM_NEEDED` a trim waits for a drained queue; `TRIM_DONE`, `TRIM_REFUSED` the trim's end;
-`CLEANUP_LIST` candidates for a person; `CODEX95`, `CODEX98`, `CLAUDE98`, `CLAUDE_PROJ`, `FIVE_H` plan usage;
+`CLEANUP_LIST` candidates for a person; `STALE_WORKTREES` stale git worktrees, `CACHE_BLOAT` a cache over its
+`max_gb` (both: `mm reclaim`); `CODEX95`, `CODEX98`, `CLAUDE98`, `CLAUDE_PROJ`, `FIVE_H` plan usage;
 `CACHE_5M` short prompt-cache writes; `QWAIT` queue calls wait long (one alert: the count and the oldest);
 `HEAD_BLOCK` an exclusive call blocks the queue; `PAUSE_REFUSED` the newest call's slot file is held by a process
 that is not the queue's launcher, or by a read-only lock; `PAUSE_MAX` a paused call continued (or was gone) after
@@ -739,8 +917,8 @@ restarted; `STOPPED` stopped by hand; `GH_FAIL`, `GH_STUCK`, `GH_DONE`, `GH_PACE
 the CI pool; `GUARD_NEAR`, `GUARD_STOP` the CI budget.
 
 Exit codes: 0 ok; 1 nothing found or problems listed; 2 error (one `E_` line); 3 stale; 10 `POOL`; 20 `WAIT`;
-75 the supervisor restarts itself (`mm run` only).
-Error codes: `E_PYTHON`, `E_RESTART`, `E_CLEAR`, `E_USAGE`, `E_RANGE`, `E_EXISTS`, `E_PROFILE`, `E_NO_PROFILE`, `E_SETTINGS`, `E_HOOKS`, `E_READINGS`,
+75 the supervisor restarts itself (`mm run` only). `mm reclaim` only: 3 refused, 4 the queue is busy.
+Error codes: `E_RESTART`, `E_CLEAR`, `E_USAGE`, `E_RANGE`, `E_EXISTS`, `E_PROFILE`, `E_NO_PROFILE`, `E_SETTINGS`, `E_HOOKS`, `E_READINGS`,
 `E_RECIPIENT`, `E_STALE`, `E_NO_STATUS`, `E_GATE_RED`, `E_DRILL`, `E_NOT_CACHE`, `E_PLATFORM`, `E_SERVE`, `E_STORAGE`,
 `E_NOTIFY_*` ([NOTIFY.md](NOTIFY.md)).
 
@@ -790,9 +968,14 @@ you add any resource with a profile entry, and a new kind of resource needs one 
 For Codex Cloud setup and the checks that still need a Mac, see [CLOUD.md](CLOUD.md).
 
 ```sh
-python3 -I tests/run_tests.py            # every group; one result file per group in tests/results/
-python3 -I tests/run_vectors.py          # the language-neutral vectors only
+cd rust
+cargo test --locked --workspace                       # every crate, every test (Linux needs lsof, git and ps)
+cargo test --locked -p mm-conformance --test vectors  # the language-neutral vectors only
+cargo clippy --locked --workspace --all-targets -- -D warnings
+MM_PUBLIC_DENY=<your list> cargo test --locked -p mm-tests-core --test public_tree   # add your own private names
 ```
+
+`mm selftest` runs the quick suite (`cargo test -p mm-decide`) on this checkout.
 
 ## Licence
 

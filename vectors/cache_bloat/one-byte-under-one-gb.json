@@ -1,0 +1,11 @@
+{
+ "case": "one-byte-under-one-gb",
+ "expected": "OK",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 1,
+  "nbytes": 999999999
+ },
+ "settings": "base",
+ "settings_over": {}
+}

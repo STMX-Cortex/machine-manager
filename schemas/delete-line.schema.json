@@ -30,7 +30,9 @@
     "RAN",
     "WOULD-RUN",
     "NOTE",
-    "WOULD-TRIM"
+    "WOULD-TRIM",
+    "RECLAIMED",
+    "WOULD-RECLAIM"
    ]
   },
   "rule": {

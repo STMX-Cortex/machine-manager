@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 
 CODE = Path(__file__).resolve().parent.parent
-MM = [sys.executable, "-I", str(CODE / "bin" / "mm")]
+MM = [os.environ.get("MM_BIN") or str(CODE / "bin" / "mm")]  # the Rust binary (README, Install)
 
 
 def port():

@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-protected",
+ "expected": {
+  "detail": "",
+  "reason": "protected"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "protected": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

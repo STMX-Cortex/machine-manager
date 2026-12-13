@@ -1,0 +1,27 @@
+{
+ "case": "first-of-rest-protected",
+ "expected": {
+  "detail": "first protected",
+  "reason": "protected"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "dirty": "later dirty",
+   "fresh": "later fresh",
+   "held": "later held",
+   "held_command": "later held_command",
+   "holds_unreadable": "later holds_unreadable",
+   "in_use": "later in_use",
+   "in_use_unknown": "later in_use_unknown",
+   "locked": "later locked",
+   "pinned": "later pinned",
+   "protected": "first protected",
+   "queue_busy": "later queue_busy",
+   "unmerged": "later unmerged",
+   "walk_unknown": "later walk_unknown"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

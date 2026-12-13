@@ -1,0 +1,15 @@
+{
+ "case": "true-detail-pinned",
+ "expected": {
+  "detail": "",
+  "reason": "pinned"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "pinned": true
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

@@ -1,0 +1,15 @@
+{
+ "case": "only-link",
+ "expected": {
+  "detail": "fixture detail of link",
+  "reason": "link"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "link": "fixture detail of link"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

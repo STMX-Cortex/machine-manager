@@ -1,0 +1,16 @@
+{
+ "case": "gone-before-changed",
+ "expected": {
+  "detail": "gone since the scan",
+  "reason": "gone"
+ },
+ "function": "reclaim_refusal",
+ "input": {
+  "f": {
+   "changed": "identity changed since the scan",
+   "gone": "gone since the scan"
+  }
+ },
+ "settings": "base",
+ "settings_over": {}
+}

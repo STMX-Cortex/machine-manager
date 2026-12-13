@@ -1,0 +1,11 @@
+{
+ "case": "half-gb-under",
+ "expected": "OK",
+ "function": "cache_bloat",
+ "input": {
+  "max_gb": 0.5,
+  "nbytes": 499999999
+ },
+ "settings": "base",
+ "settings_over": {}
+}
