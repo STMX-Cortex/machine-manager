@@ -16,6 +16,8 @@ pub struct ProbeFacts {
     pub monitors_asleep: Vec<String>,
     /// Active, unlocked interactive session users (Linux).
     pub persons: Vec<String>,
+    /// The users among `persons` whose session is remote (`Remote=yes`; Linux, contract 7.3). Empty on macOS.
+    pub remote_persons: Vec<String>,
     /// `yield_procs` names found in the process list (contract 5.2). The supervisor adds its own matches from the
     /// process list it already read; a test seam may set hits here too.
     pub procs_hit: Vec<String>,
@@ -89,10 +91,27 @@ pub fn merge_hits(into: &mut Vec<String>, extra: Vec<String>) {
     }
 }
 
+/// The user whose Linux sessions never count as a person (contract 6.2): `None` when `count_own_user` is true (the
+/// username is not looked up, so every session name counts unless `ignore_users` lists it); else the raw OS username
+/// bytes of the user mm runs as (`None` when that lookup fails, as before).
+pub fn probe_self_user(count_own_user: bool) -> Option<Vec<u8>> {
+    if count_own_user {
+        None
+    } else {
+        mm_sys::current_username_bytes()
+    }
+}
+
 /// Run the real platform probes for `[user_yield]`. Must only be called when `user_yield.enabled` is true.
-/// Own-user filtering compares raw OS username bytes (a non-UTF-8 username never matches a UTF-8 `loginctl` Name).
-/// The error text is not masked here: the supervisor masks it once.
-pub fn run_real_probe(platform: &str, timeout_s: f64, ignore_users: &str) -> ProbeFacts {
+/// Own-user filtering compares raw OS username bytes (a non-UTF-8 username never matches a UTF-8 `loginctl` Name);
+/// with `count_own_user` true there is no own-user filter (see [`probe_self_user`]). macOS ignores `ignore_users` and
+/// `count_own_user` (ioreg has no user filter). The error text is not masked here: the supervisor masks it once.
+pub fn run_real_probe(
+    platform: &str,
+    timeout_s: f64,
+    ignore_users: &str,
+    count_own_user: bool,
+) -> ProbeFacts {
     if platform == "darwin" {
         let runner = mm_read::BoundedRunner::new(mm_read::IOREG_MAX_BYTES);
         match mm_read::probe_mac_idle(&runner, timeout_s) {
@@ -113,17 +132,13 @@ pub fn run_real_probe(platform: &str, timeout_s: f64, ignore_users: &str) -> Pro
     } else {
         let drm = mm_read::read_drm_monitor_states(Path::new(mm_read::DRM_ROOT));
         let runner = mm_read::BoundedRunner::new(mm_read::LOGINCTL_MAX_BYTES);
-        let self_user = mm_sys::current_username_bytes();
-        match mm_read::probe_linux_sessions_bytes(
-            &runner,
-            ignore_users,
-            self_user.as_deref(),
-            timeout_s,
-        ) {
-            Ok(persons) => ProbeFacts {
+        let self_user = probe_self_user(count_own_user);
+        match mm_read::probe_linux_persons(&runner, ignore_users, self_user.as_deref(), timeout_s) {
+            Ok(found) => ProbeFacts {
                 monitors: drm.connected,
                 monitors_asleep: drm.asleep,
-                persons,
+                persons: found.persons,
+                remote_persons: found.remote_persons,
                 probe_ok: true,
                 ..ProbeFacts::default()
             },

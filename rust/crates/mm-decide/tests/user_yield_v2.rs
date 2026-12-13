@@ -114,6 +114,8 @@ mod api {
             ceiling: req.ceiling,
             prev: req.prev.clone(),
             now: req.now,
+            // U5b (contract 7.3) adds `remote_persons`; empty here (these U4 cases have no remote session)
+            ..UserYieldInput::default()
         };
         let out = user_yield_decide(&inp, s)?;
         let status = out.status_value();

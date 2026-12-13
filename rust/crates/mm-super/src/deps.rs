@@ -94,12 +94,14 @@ pub trait Host: Send + Sync {
         crate::pure::descendants(procs, root)
     }
     /// `[user_yield]` probes (Linux DRM + loginctl, or macOS ioreg). Called only when `user_yield.enabled` is true.
+    /// `count_own_user` true = sessions of the user mm runs as count as a person (Linux; contract 6.2).
     fn probe_user_yield(
         &self,
         timeout_s: f64,
         ignore_users: &str,
+        count_own_user: bool,
     ) -> crate::user_yield::ProbeFacts {
-        crate::user_yield::run_real_probe(&self.platform(), timeout_s, ignore_users)
+        crate::user_yield::run_real_probe(&self.platform(), timeout_s, ignore_users, count_own_user)
     }
     /// `[user_yield]` `manual_flags` check (contract 5.2): the present paths, or Err for an error other than not
     /// found. Called only when `user_yield.enabled` is true and `manual_flags` is not empty.

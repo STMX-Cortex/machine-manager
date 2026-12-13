@@ -1,0 +1,6 @@
+Type=wayland
+State=active
+Class=user
+Name=person1
+LockedHint=no
+Remote=yes

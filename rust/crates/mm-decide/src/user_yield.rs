@@ -80,6 +80,9 @@ pub struct UserYieldInput {
     pub manual_hit: Vec<String>,
     /// Active interactive session user names (Linux).
     pub persons: Vec<String>,
+    /// The names among `persons` whose session is remote (`Remote=yes`; Linux, contract 7.3). With
+    /// `user_yield.headless_remote_only` true and no awake monitor, only these count.
+    pub remote_persons: Vec<String>,
     /// macOS console and HID idle facts.
     pub mac_idle: Option<MacIdleFacts>,
     /// False when a probe failed (missing command, timeout, exit != 0, output too large, parse error).
@@ -217,6 +220,7 @@ pub fn user_yield_decide(inp: &UserYieldInput, s: &Settings) -> Result<UserYield
     let mac_yield_slots = s.int("user_yield.mac_yield_slots")?;
     let mac_idle_s = s.num("user_yield.mac_idle_s")?;
     let drain_eta_default_s = s.int("user_yield.drain_eta_default_s")?;
+    let headless_remote_only = s.bool("user_yield.headless_remote_only")?;
 
     let is_darwin = inp.platform == "darwin";
     let user_active_cap = if is_darwin {
@@ -254,11 +258,20 @@ pub fn user_yield_decide(inp: &UserYieldInput, s: &Settings) -> Result<UserYield
                 active_reasons.push("console active".to_string());
             }
         } else {
-            // contract 5.2: at least one connected monitor and none awake = all monitors asleep: sessions do not
-            // count this tick (headless). No connected monitor at all: sessions count (remote desktop).
-            let all_asleep = awake.is_empty() && !inp.monitors_asleep.is_empty();
-            if !all_asleep && !inp.persons.is_empty() {
-                active_reasons.push(format!("{} active session(s)", inp.persons.len()));
+            // contract 7.3: with headless_remote_only and no awake monitor (none connected, or all asleep), only
+            // remote sessions count.
+            // contract 5.2 (otherwise): at least one connected monitor and none awake = all monitors asleep:
+            // sessions do not count this tick (headless). No connected monitor at all: sessions count (remote
+            // desktop).
+            if headless_remote_only && awake.is_empty() {
+                if !inp.remote_persons.is_empty() {
+                    active_reasons.push(format!("{} remote session(s)", inp.remote_persons.len()));
+                }
+            } else {
+                let all_asleep = awake.is_empty() && !inp.monitors_asleep.is_empty();
+                if !all_asleep && !inp.persons.is_empty() {
+                    active_reasons.push(format!("{} active session(s)", inp.persons.len()));
+                }
             }
         }
         if !active_reasons.is_empty() {

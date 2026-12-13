@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //! U1 supervisor integration tests: defaults (T1), controller state repair & restart (T7),
 //! USER_YIELD alert (T8), banner safety & content (T9), and the U2 polish P-tests (contract 2.6: N-A, N-B in T14,
-//! N-C, N-E).
+//! N-C, N-E), and U5 `count_own_user` (contract 6.2, tests 6.4.4 and 6.4.5: the fake Host takes the new
+//! `count_own_user` argument and records it), and U5b `headless_remote_only` (contract 7.3, tests 7.1 safe-off and
+//! 7.5.6: the seam's `remote_persons` reach the decision).
 //!
 //! Signature assumptions not fixed verbatim in the specification are isolated in `mod api` below, in one block.
 #![allow(
@@ -22,6 +24,7 @@ use std::sync::{Arc, Mutex};
 use common::*;
 use mm_base::MmError;
 use mm_super::deps::{Deps, Host, Obj, Proc, TailFile};
+use mm_super::user_yield::ProbeFacts;
 use mm_super::{Options, Supervisor};
 use serde_json::{Value, json};
 
@@ -117,12 +120,14 @@ mod api {
 }
 
 /// Wraps `FakeHost` to override platform ("linux" / "darwin") and count `Host::run` and `Host::probe_user_yield`.
+/// It also records the `count_own_user` value of each `Host::probe_user_yield` call (U5, contract 6.2).
 #[derive(Clone)]
 struct CountingHost {
     inner: FakeHost,
     platform: String,
     run_calls: Arc<AtomicUsize>,
     probe_user_yield_calls: Arc<AtomicUsize>,
+    count_own_user_seen: Arc<Mutex<Vec<bool>>>,
 }
 
 impl CountingHost {
@@ -132,6 +137,7 @@ impl CountingHost {
             platform: platform.to_string(),
             run_calls: Arc::new(AtomicUsize::new(0)),
             probe_user_yield_calls: Arc::new(AtomicUsize::new(0)),
+            count_own_user_seen: Arc::new(Mutex::new(Vec::new())),
         }
     }
 }
@@ -222,8 +228,13 @@ impl Host for CountingHost {
         &self,
         _timeout_s: f64,
         _ignore_users: &str,
+        count_own_user: bool,
     ) -> mm_super::user_yield::ProbeFacts {
         self.probe_user_yield_calls.fetch_add(1, Ordering::SeqCst);
+        self.count_own_user_seen
+            .lock()
+            .unwrap()
+            .push(count_own_user);
         mm_super::user_yield::ProbeFacts {
             probe_ok: true,
             ..Default::default()
@@ -1732,5 +1743,260 @@ fn s1_red_step_down_holds_the_ramp_for_raise_hold_then_one_slot_per_step() {
         prev >= 3,
         "S1: the ramp must resume after the hold with the kept restore_to; still at {prev}; status {}",
         d.read(&["status.json"])
+    );
+}
+
+// ------------------------------------------------------------------------------------------------ U5: count_own_user
+
+/// The settings of the U5 supervisor cases: a Linux machine, 8 slots, a probe each 10 s, plus `extra`.
+fn u5_settings(d: &TempData, extra: &[(&str, &str)]) {
+    let mut kv: Vec<(&str, &str)> = vec![
+        ("slots.cores", "10"),
+        ("slots.floor", "1"),
+        ("slots.ceiling", "8"),
+        ("schedule.ps_s", "10"),
+    ];
+    kv.extend_from_slice(extra);
+    d.settings(&kv);
+}
+
+/// Ticks `n` times, 30 s apart (each tick is a probe tick at `schedule.ps_s` = 10).
+fn u5_ticks(s: &mut Supervisor, t: &Arc<Mutex<f64>>, n: usize) {
+    for _ in 0..n {
+        *t.lock().unwrap() += 30.0;
+        s.tick().unwrap();
+    }
+}
+
+/// Contract 6.2 / test 6.4.4: `run_user_yield_probe` reads `user_yield.count_own_user` and passes it to
+/// `Host::probe_user_yield`: `false` with the defaults, `true` when set, `false` again when set back.
+#[test]
+fn u5_sup1_host_receives_count_own_user_false_by_default_and_true_when_set() {
+    let d = TempData::new();
+    u5_settings(&d, &[("user_yield.enabled", "true")]);
+    let q = FakeQueue::new(&d.file(&["queue"]), 8);
+    let f = Fakes::new(Some(q));
+    let host = CountingHost::new("linux");
+    let calls = Arc::clone(&host.probe_user_yield_calls);
+    let seen = Arc::clone(&host.count_own_user_seen);
+    let t = Arc::new(Mutex::new(NOW));
+    // no seam: every probe goes to Host::probe_user_yield
+    let mut s = build_sup(&f, host, &t, 80.0);
+
+    s.tick().unwrap();
+    u5_ticks(&mut s, &t, 2);
+    let got = std::mem::take(&mut *seen.lock().unwrap());
+    assert!(
+        !got.is_empty() && calls.load(Ordering::SeqCst) == got.len(),
+        "the Host probe runs when enabled: {got:?}"
+    );
+    assert!(
+        got.iter().all(|v| !v),
+        "defaults (no count_own_user line): the Host receives false: {got:?}"
+    );
+
+    for (value, want) in [("true", true), ("false", false), ("true", true)] {
+        u5_settings(
+            &d,
+            &[
+                ("user_yield.enabled", "true"),
+                ("user_yield.count_own_user", value),
+            ],
+        );
+        u5_ticks(&mut s, &t, 2);
+        let got = std::mem::take(&mut *seen.lock().unwrap());
+        assert!(!got.is_empty(), "count_own_user = {value}: the probe runs");
+        assert!(
+            got.iter().all(|v| *v == want),
+            "count_own_user = {value}: the Host receives {want} on every probe: {got:?}"
+        );
+    }
+}
+
+/// Contract 6.2: the `seams.user_yield_probe` seam path is unchanged: with a seam, `count_own_user = true` still
+/// never reaches `Host::probe_user_yield`.
+#[test]
+fn u5_sup2_the_seam_path_is_unchanged_and_never_calls_the_host_probe() {
+    let d = TempData::new();
+    u5_settings(
+        &d,
+        &[
+            ("user_yield.enabled", "true"),
+            ("user_yield.count_own_user", "true"),
+        ],
+    );
+    let q = FakeQueue::new(&d.file(&["queue"]), 8);
+    let f = Fakes::new(Some(q));
+    let host = CountingHost::new("linux");
+    let host_calls = Arc::clone(&host.probe_user_yield_calls);
+    let seen = Arc::clone(&host.count_own_user_seen);
+    let t = Arc::new(Mutex::new(NOW));
+    let mut s = build_sup(&f, host, &t, 80.0);
+    let seam_calls = Arc::new(AtomicUsize::new(0));
+    api::set_probe_seam(&mut s, Arc::clone(&seam_calls), || api::FakeProbeOut {
+        persons: vec!["person1".into()],
+        ..Default::default()
+    });
+
+    s.tick().unwrap();
+    u5_ticks(&mut s, &t, 2);
+    assert!(seam_calls.load(Ordering::SeqCst) >= 1, "the seam runs");
+    assert_eq!(
+        host_calls.load(Ordering::SeqCst),
+        0,
+        "no Host probe with a seam"
+    );
+    assert_eq!(*seen.lock().unwrap(), Vec::<bool>::new());
+    assert_eq!(
+        d.json(&["status.json"])["user_yield"]["state"],
+        json!("USER_ACTIVE"),
+        "the seam's person counts as before"
+    );
+}
+
+/// status.json of the U5 safe-off case (Linux CountingHost, 3 ticks) as main d586153 wrote it; `{PID}` stands for
+/// this test process's id (the heartbeat).
+const U5_MAIN_STATUS: &str = r#"{"alerts": {"ACTION": 0, "ATTENTION": 1, "INFO": 0}, "busy": 6, "calls": 0, "disk_gb": 500.0, "facts": {"cores": 10, "cpu_model": "Fake?CPU", "disk_gb_total": 994.7, "e_cores": 2, "p_cores": 8, "ram_mb": 65536}, "heartbeat": {"note": "ok", "pid": {PID}, "tick": 3}, "idle_minutes": null, "kind": "machine", "machine_id": "test-machine", "mode": "observe", "readings": {"comp_mb": 300, "cpu_pct": null, "free_pct": 80.0, "load5": 2, "pressure": 1, "psi_full_pct": null, "psi_some_pct": null, "seg_pct": 1, "swap_total_mb": 2048, "swap_used_mb": 100, "sys_pct": 10}, "reasons": ["all readings in the green band"], "red_since": null, "sampler": "fast", "schema_version": 1, "slots": 8, "slots_would": 8, "state": "GREEN", "time": 1800000060.0, "user_yield": {"cap": null, "drain_eta_s": null, "last_active_epoch": null, "reasons": [], "since": null, "state": "OFF"}, "waiting": 1}"#;
+
+/// status.json text, the decisions log, Host probe calls and Host run calls after 3 ticks with `extra` settings.
+fn u5_safe_off_run(extra: &[(&str, &str)]) -> (String, String, usize, usize) {
+    let d = TempData::new();
+    u5_settings(&d, extra);
+    let q = FakeQueue::new(&d.file(&["queue"]), 8);
+    set_queue_busy(&q, 6, 1);
+    let f = Fakes::new(Some(q));
+    let host = CountingHost::new("linux");
+    let probe = Arc::clone(&host.probe_user_yield_calls);
+    let run = Arc::clone(&host.run_calls);
+    let t = Arc::new(Mutex::new(NOW));
+    let mut s = build_sup(&f, host, &t, 80.0);
+    s.tick().unwrap();
+    u5_ticks(&mut s, &t, 2);
+    (
+        d.read(&["status.json"]),
+        d.decisions(),
+        probe.load(Ordering::SeqCst),
+        run.load(Ordering::SeqCst),
+    )
+}
+
+/// Tests 6.4.5 and 7.1 (status part): with the defaults status.json is byte-for-byte main d586153's, and setting
+/// `count_own_user` and/or `headless_remote_only` (true or false) with the feature off changes no byte and runs no
+/// probe or command.
+#[test]
+fn u5_sup3_safe_off_status_json_equals_main_with_and_without_the_keys() {
+    let want = U5_MAIN_STATUS.replace("{PID}", &std::process::id().to_string());
+    for extra in [
+        vec![],
+        vec![("user_yield.count_own_user", "false")],
+        vec![("user_yield.count_own_user", "true")],
+        vec![
+            ("user_yield.enabled", "false"),
+            ("user_yield.count_own_user", "true"),
+        ],
+        vec![("user_yield.headless_remote_only", "false")],
+        vec![("user_yield.headless_remote_only", "true")],
+        vec![
+            ("user_yield.count_own_user", "false"),
+            ("user_yield.headless_remote_only", "false"),
+        ],
+        vec![
+            ("user_yield.enabled", "false"),
+            ("user_yield.count_own_user", "true"),
+            ("user_yield.headless_remote_only", "true"),
+        ],
+    ] {
+        let (status, decisions, probes, runs) = u5_safe_off_run(&extra);
+        assert_eq!(status, want, "{extra:?}: status.json as on main d586153");
+        assert_eq!(decisions, "", "{extra:?}: no decision line (as on main)");
+        assert_eq!(probes, 0, "{extra:?}: disabled, no Host probe");
+        assert_eq!(runs, 0, "{extra:?}: disabled, no command");
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ U5b: headless_remote_only
+
+/// status.json `user_yield`, the status.json text and the decisions log after 3 ticks on a Linux host with
+/// `user_yield.enabled = true` + `extra`, the probe seam returning `facts` (no Host probe).
+fn u5b_seam_run(extra: &[(&str, &str)], facts: &ProbeFacts) -> (Value, String, String) {
+    let d = TempData::new();
+    let mut kv = vec![("user_yield.enabled", "true")];
+    kv.extend_from_slice(extra);
+    u5_settings(&d, &kv);
+    let q = FakeQueue::new(&d.file(&["queue"]), 8);
+    set_queue_busy(&q, 2, 0);
+    let f = Fakes::new(Some(q));
+    let host = CountingHost::new("linux");
+    let host_calls = Arc::clone(&host.probe_user_yield_calls);
+    let t = Arc::new(Mutex::new(NOW));
+    let mut s = build_sup(&f, host, &t, 80.0);
+    let facts = facts.clone();
+    s.seams.user_yield_probe = Some(Box::new(move || facts.clone()));
+    s.tick().unwrap();
+    u5_ticks(&mut s, &t, 2);
+    assert_eq!(host_calls.load(Ordering::SeqCst), 0, "the seam path only");
+    let text = d.read(&["status.json"]);
+    let uy = d.json(&["status.json"])["user_yield"].clone();
+    (uy, text, d.decisions())
+}
+
+/// Contract 7.3 / test 7.5.6: the seam's `ProbeFacts.remote_persons` reach the decision. No monitor connected,
+/// two active sessions (person1 remote, person2 local): with `headless_remote_only = true` only the remote one counts;
+/// with no remote session the host is IDLE_FULL; with `false` (and with the key absent) today's rule counts both, and
+/// the key set to false changes no byte of status.json or the decisions log.
+#[test]
+fn u5b_sup4_seam_remote_persons_reach_the_decision() {
+    let both = ProbeFacts {
+        persons: vec!["person1".into(), "person2".into()],
+        remote_persons: vec!["person1".into()],
+        probe_ok: true,
+        ..ProbeFacts::default()
+    };
+    let local_only = ProbeFacts {
+        persons: vec!["person2".into()],
+        remote_persons: Vec::new(),
+        probe_ok: true,
+        ..ProbeFacts::default()
+    };
+
+    let (uy, _, _) = u5b_seam_run(&[("user_yield.headless_remote_only", "true")], &both);
+    assert_eq!(uy["state"], json!("USER_ACTIVE"), "{uy}");
+    assert_eq!(
+        uy["cap"],
+        json!(6),
+        "the normal cap (8 - drain_pairs 2): {uy}"
+    );
+    assert_eq!(uy["reasons"], json!(["1 remote session(s)"]), "{uy}");
+
+    let (uy, _, _) = u5b_seam_run(&[("user_yield.headless_remote_only", "true")], &local_only);
+    assert_eq!(
+        (uy["state"].clone(), uy["cap"].clone()),
+        (json!("IDLE_FULL"), Value::Null),
+        "headless, local session only: not a person: {uy}"
+    );
+
+    let (uy_false, text_false, log_false) =
+        u5b_seam_run(&[("user_yield.headless_remote_only", "false")], &both);
+    assert_eq!(uy_false["state"], json!("USER_ACTIVE"), "{uy_false}");
+    assert_eq!(
+        uy_false["reasons"],
+        json!(["2 active session(s)"]),
+        "false: today's rule counts every person: {uy_false}"
+    );
+    let (_, text_absent, log_absent) = u5b_seam_run(&[], &both);
+    assert_eq!(
+        text_false, text_absent,
+        "false = absent: status.json identical"
+    );
+    assert_eq!(
+        log_false, log_absent,
+        "false = absent: decisions log identical"
+    );
+
+    let (uy, _, _) = u5b_seam_run(&[("user_yield.headless_remote_only", "false")], &local_only);
+    assert_eq!(
+        (uy["state"].clone(), uy["reasons"].clone()),
+        (json!("USER_ACTIVE"), json!(["1 active session(s)"])),
+        "false: no monitor + a local session = USER_ACTIVE as on main: {uy}"
     );
 }

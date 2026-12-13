@@ -104,7 +104,7 @@ fn is_executable_file(path: &Path) -> bool {
     std::fs::metadata(path).is_ok_and(|m| m.is_file())
 }
 
-/// Parsed fields of `loginctl show-session <id> -p Type -p State -p Class -p Name -p LockedHint`.
+/// Parsed fields of `loginctl show-session <id> -p Type -p State -p Class -p Name -p LockedHint -p Remote`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SessionInfo {
     pub session_type: String,
@@ -114,6 +114,20 @@ pub struct SessionInfo {
     /// `LockedHint=yes` (any case): the session is locked and is not a person (contract 5.2). A missing
     /// `LockedHint` key (older systemd) is `false`.
     pub locked: bool,
+    /// `Remote=yes` (any case): logind marks the session remote (contract 7.2). Only `wayland`/`x11` sessions can be
+    /// persons, so an SSH (`tty`) session never counts. A missing `Remote` key or any other text is `false` (never an
+    /// error).
+    pub remote: bool,
+}
+
+/// The persons a Linux `loginctl` probe found (contract 7.2).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct LinuxPersons {
+    /// Every counted person name, sorted and without repeats.
+    pub persons: Vec<String>,
+    /// The names of the persons whose session is remote (`Remote=yes`): a subset of `persons`, sorted and without
+    /// repeats.
+    pub remote_persons: Vec<String>,
 }
 
 /// Connected Linux DRM monitors and the ones among them whose screen sleeps (contract 5.2).
@@ -222,7 +236,8 @@ pub fn parse_loginctl_sessions(list_out: &str) -> Vec<String> {
 
 /// Parse `loginctl show-session` output, requiring all four keys (`Type`, `State`, `Class`, `Name`) to be present
 /// (R2-4 S3). An empty value (e.g. `Name=`) is allowed and counts as "not a person". `LockedHint` is optional
-/// (contract 5.2): `yes` in any case = locked; missing or any other text = not locked.
+/// (contract 5.2): `yes` in any case = locked; missing or any other text = not locked. `Remote` is optional too
+/// (contract 7.2): `yes` in any case = remote; missing or any other text = local.
 pub fn parse_loginctl_show_checked(show_out: &str) -> Result<SessionInfo, String> {
     let mut info = SessionInfo::default();
     let (mut has_type, mut has_state, mut has_class, mut has_name) = (false, false, false, false);
@@ -251,6 +266,9 @@ pub fn parse_loginctl_show_checked(show_out: &str) -> Result<SessionInfo, String
             }
             "LockedHint" => {
                 info.locked = v.eq_ignore_ascii_case("yes");
+            }
+            "Remote" => {
+                info.remote = v.eq_ignore_ascii_case("yes");
             }
             _ => {}
         }
@@ -323,20 +341,14 @@ fn overall_deadline(timeout_s: f64) -> Duration {
 /// Probe active Linux interactive sessions via `loginctl` at [`LOGINCTL_PATHS`] (contract 1.3 & 1.9), with the raw
 /// `self_user` bytes (R2-12: the only person path; there is no `&str` variant). A non-UTF-8 OS username
 /// never matches a UTF-8 `loginctl` `Name` text. Uses at most [`MAX_SESSIONS`] sessions and an overall deadline of
-/// `3 * timeout_s`.
+/// `3 * timeout_s`. The person names only: [`probe_linux_persons`] also gives the remote ones.
 pub fn probe_linux_sessions_bytes(
     runner: &dyn Runner,
     ignore_users: &str,
     self_user: Option<&[u8]>,
     timeout_s: f64,
 ) -> Result<Vec<String>, String> {
-    probe_linux_sessions_bytes_with_paths(
-        runner,
-        ignore_users,
-        self_user,
-        timeout_s,
-        LOGINCTL_PATHS,
-    )
+    probe_linux_persons(runner, ignore_users, self_user, timeout_s).map(|p| p.persons)
 }
 
 /// [`probe_linux_sessions_bytes`] with an explicit candidate path list (R2-1 B1, R2-12 N8).
@@ -348,6 +360,30 @@ pub fn probe_linux_sessions_bytes_with_paths(
     timeout_s: f64,
     candidates: &[&str],
 ) -> Result<Vec<String>, String> {
+    probe_linux_persons_with_paths(runner, ignore_users, self_user, timeout_s, candidates)
+        .map(|p| p.persons)
+}
+
+/// The Linux persons, and among them the ones in a remote session (contract 7.2), via `loginctl` at
+/// [`LOGINCTL_PATHS`]. The same rules and limits as [`probe_linux_sessions_bytes`].
+pub fn probe_linux_persons(
+    runner: &dyn Runner,
+    ignore_users: &str,
+    self_user: Option<&[u8]>,
+    timeout_s: f64,
+) -> Result<LinuxPersons, String> {
+    probe_linux_persons_with_paths(runner, ignore_users, self_user, timeout_s, LOGINCTL_PATHS)
+}
+
+/// [`probe_linux_persons`] with an explicit candidate path list. Returns `Err` (UNKNOWN) if no candidate is an
+/// existing regular executable file.
+pub fn probe_linux_persons_with_paths(
+    runner: &dyn Runner,
+    ignore_users: &str,
+    self_user: Option<&[u8]>,
+    timeout_s: f64,
+    candidates: &[&str],
+) -> Result<LinuxPersons, String> {
     let Some(prog_path) = first_fixed_program(candidates) else {
         return Err("loginctl not found".to_string());
     };
@@ -377,6 +413,7 @@ pub fn probe_linux_sessions_bytes_with_paths(
         .collect();
 
     let mut persons = Vec::new();
+    let mut remote_persons = Vec::new();
     for id in ids {
         let elapsed = started.elapsed();
         if elapsed >= overall {
@@ -397,17 +434,27 @@ pub fn probe_linux_sessions_bytes_with_paths(
             "Name".to_string(),
             "-p".to_string(),
             "LockedHint".to_string(),
+            "-p".to_string(),
+            "Remote".to_string(),
         ];
         let (rc, show_out) = runner.run(&show_argv, rem);
         let show_text = check_runner_out(rc, show_out, LOGINCTL_MAX_BYTES, "loginctl")?;
         let info = parse_loginctl_show_checked(&show_text)?;
         if is_active_person_bytes(&info, &ignore, self_user) {
+            if info.remote {
+                remote_persons.push(info.name.clone());
+            }
             persons.push(info.name);
         }
     }
     persons.sort();
     persons.dedup();
-    Ok(persons)
+    remote_persons.sort();
+    remote_persons.dedup();
+    Ok(LinuxPersons {
+        persons,
+        remote_persons,
+    })
 }
 
 /// Depth-first search for the first occurrence of `key` in a parsed plist JSON tree.
