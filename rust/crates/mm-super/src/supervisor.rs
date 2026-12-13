@@ -2338,7 +2338,10 @@ impl Supervisor {
         } else {
             let timeout_s = s.num("user_yield.probe_timeout_s")?;
             let ignore_users = s_str(s, "user_yield.ignore_users")?;
-            self.deps.host.probe_user_yield(timeout_s, &ignore_users)
+            let count_own_user = s_true(s, "user_yield.count_own_user")?;
+            self.deps
+                .host
+                .probe_user_yield(timeout_s, &ignore_users, count_own_user)
         };
         let names = mm_read::split_name_list(&s_str(s, "user_yield.yield_procs")?);
         if !names.is_empty() {
@@ -2506,6 +2509,7 @@ impl Supervisor {
             procs_hit: probe.procs_hit.clone(),
             manual_hit: probe.manual_hit.clone(),
             persons: probe.persons.clone(),
+            remote_persons: probe.remote_persons.clone(),
             mac_idle,
             probe_ok: probe.probe_ok,
             probe_error,

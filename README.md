@@ -774,12 +774,18 @@ The probes run once per `schedule.ps_s`:
    asleep. Only awake monitors count for `MONITOR_DRAINING` and `MONITOR_READY`. When at least one monitor is
    connected and every connected monitor sleeps, the machine counts as headless: Linux sessions do not count for that
    tick (`IDLE_FULL`, even with the cable in), but `yield_procs` and `manual_flags` still do. With no connected
-   monitor at all, sessions count as before (a remote desktop).
+   monitor at all, sessions count as before (a remote desktop). With `headless_remote_only = true` and no awake
+   monitor (none connected, or all asleep), only remote graphical sessions count (`wayland` or `x11` with `loginctl`
+   `Remote=yes`, for example a remote desktop server that starts its own session), with the reason
+   `<n> remote session(s)`. Use it when a local desktop session stays open and unlocked on a machine with no
+   monitor. SSH logins are `tty` sessions and never count as a person (with either setting); use `yield_procs` or
+   `manual_flags` for them. `yield_procs` and `manual_flags` still count.
 2. Linux sessions: `loginctl list-sessions` and `loginctl show-session` for each session. A person is a `wayland` or
    `x11` session that is `active`, has class `user`, is not locked, and whose user is not in `ignore_users` and is
-   not the user mm runs as. Lock rule: `LockedHint=yes` (any case) means the screen is locked and the session is not
-   a person; a missing `LockedHint` (older systemd) means not locked. `loginctl` runs only from `/usr/bin/loginctl`,
-   `/bin/loginctl` or `/run/current-system/sw/bin/loginctl` (never from `PATH`).
+   not the user mm runs as, unless `count_own_user = true` (then that user's sessions count too). Lock rule:
+   `LockedHint=yes` (any case) means the screen is locked and the session is not a person; a missing `LockedHint`
+   (older systemd) means not locked. `loginctl` runs only from `/usr/bin/loginctl`, `/bin/loginctl` or
+   `/run/current-system/sw/bin/loginctl` (never from `PATH`).
 3. macOS: `/usr/sbin/ioreg` gives the HID idle time and the console session. A person is active when the console
    session is not locked and the idle time is less than `mac_idle_s`.
 4. Processes (Linux and macOS): `yield_procs` is a comma list of exact process names. mm compares them with the
@@ -835,6 +841,8 @@ or on the first tick after a start with the feature off and the file present, mm
 | `drain_eta_default_s` | 180 | 0-3600 | the rough drain time shown while draining |
 | `ramp_up_step_s` | 60 | 10-3600 | one slot back per this many seconds, GREEN only |
 | `ignore_users` | `"greeter,gdm,sddm,lightdm,root"` | - | Linux session users that never count as a person |
+| `count_own_user` | `false` | - | Linux: count sessions of the user mm runs as (when the person and mm share an account) |
+| `headless_remote_only` | `false` | - | Linux: with no awake monitor, only remote graphical (`Remote=yes`) sessions count |
 | `probe_timeout_s` | 5 | 0.5-30 | the time limit of one probe command |
 | `banner_file` | `""` | `""` or `^[A-Za-z0-9][A-Za-z0-9_-]{0,58}\.txt$` | the banner file in the data folder |
 | `yield_procs` | `""` | at most 32 names of at most 64 bytes | comma list of exact process names; any one running = a person (`""` = off) |

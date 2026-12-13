@@ -883,6 +883,18 @@ pub static SCHEMA: &[SchemaEntry] = &[
         hi: None,
     },
     SchemaEntry {
+        key: "user_yield.count_own_user",
+        kind: "bool",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
+        key: "user_yield.headless_remote_only",
+        kind: "bool",
+        lo: None,
+        hi: None,
+    },
+    SchemaEntry {
         key: "user_yield.probe_timeout_s",
         kind: "num",
         lo: Some(Lim::F(0.5)),

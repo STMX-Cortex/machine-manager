@@ -1,0 +1,6 @@
+Type=x11
+State=active
+Class=user
+Name=person2
+LockedHint=no
+Remote=no

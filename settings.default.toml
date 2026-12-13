@@ -227,6 +227,8 @@ drain_pairs = 2  # slots; Linux slots to give up when a monitor connects before 
 drain_eta_default_s = 180  # s; rough drain time shown while draining
 ramp_up_step_s = 60  # s; one slot back per this many seconds in GREEN after the person leaves
 ignore_users = "greeter,gdm,sddm,lightdm,root"  # Linux session users that never count as a person
+count_own_user = false  # bool; Linux: true = sessions of the user mm runs as count as a person
+headless_remote_only = false  # bool; Linux: true = with no awake monitor only remote (Remote=yes) sessions count
 probe_timeout_s = 5  # s; per external probe command (loginctl, ioreg)
 banner_file = ""  # file name inside the data folder (no `/`, no `..`), or "" for no banner
 yield_procs = ""  # comma list of exact process names; any one running = a person is active; "" = off

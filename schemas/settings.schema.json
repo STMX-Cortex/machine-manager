@@ -159,9 +159,11 @@
   "usage.watch_state_max_age_s",
   "user_yield.active_slots",
   "user_yield.banner_file",
+  "user_yield.count_own_user",
   "user_yield.drain_eta_default_s",
   "user_yield.drain_pairs",
   "user_yield.enabled",
+  "user_yield.headless_remote_only",
   "user_yield.ignore_users",
   "user_yield.mac_idle_s",
   "user_yield.mac_yield_slots",
@@ -923,6 +925,9 @@
   "user_yield.banner_file": {
    "type": "string"
   },
+  "user_yield.count_own_user": {
+   "type": "boolean"
+  },
   "user_yield.drain_eta_default_s": {
    "type": "integer",
    "minimum": 0,
@@ -934,6 +939,9 @@
    "maximum": 8
   },
   "user_yield.enabled": {
+   "type": "boolean"
+  },
+  "user_yield.headless_remote_only": {
    "type": "boolean"
   },
   "user_yield.ignore_users": {
