@@ -93,6 +93,19 @@ pub trait Host: Send + Sync {
     fn descendants(&self, procs: &[Proc], root: i64) -> Vec<i64> {
         crate::pure::descendants(procs, root)
     }
+    /// `[user_yield]` probes (Linux DRM + loginctl, or macOS ioreg). Called only when `user_yield.enabled` is true.
+    fn probe_user_yield(
+        &self,
+        timeout_s: f64,
+        ignore_users: &str,
+    ) -> crate::user_yield::ProbeFacts {
+        crate::user_yield::run_real_probe(&self.platform(), timeout_s, ignore_users)
+    }
+    /// `[user_yield]` `manual_flags` check (contract 5.2): the present paths, or Err for an error other than not
+    /// found. Called only when `user_yield.enabled` is true and `manual_flags` is not empty.
+    fn probe_manual_flags(&self, paths: &[String]) -> Result<Vec<String>, String> {
+        mm_read::check_manual_flags(paths)
+    }
 }
 
 /// The result of `mmrecover.note_start`: the crash-loop record and whether the run before ended uncleanly.

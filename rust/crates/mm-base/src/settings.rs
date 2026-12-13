@@ -52,7 +52,7 @@ impl Lim {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SchemaEntry {
     pub key: &'static str,
-    /// int, num, bool, str or choice:a|b
+    /// int, num, bool, str, list (of texts), peers (a list of tables) or choice:a|b
     pub kind: &'static str,
     pub lo: Option<Lim>,
     pub hi: Option<Lim>,
@@ -492,6 +492,10 @@ fn kind_ok(kind: &str, v: &Value) -> bool {
         "bool" => v.is_boolean(),
         "str" => v.is_string(),
         "int" => is_int(v),
+        // a list of texts (Rust-only `[capacity]` keys); each item's form is checked in `validate`
+        "list" => v.as_array().is_some_and(|a| a.iter().all(Value::is_string)),
+        // a list of tables (Rust-only `transport.peers`); each table's keys are checked in `validate`
+        "peers" => v.as_array().is_some_and(|a| a.iter().all(Value::is_object)),
         k if k.starts_with("choice:") => {
             let choices = k.get(7..).unwrap_or("");
             v.as_str()
@@ -499,6 +503,325 @@ fn kind_ok(kind: &str, v: &Value) -> bool {
         }
         _ => is_number(v),
     }
+}
+
+/// True when `name` is a safe banner file name inside the data folder: matches
+/// `^[A-Za-z0-9][A-Za-z0-9_-]{0,58}\.txt$` (ends in `.txt`, never starts with `.`, no path separators or `..`).
+/// Note: `mm` writes no `.txt` files directly in the data folder root (only `.json`, `.toml`, `.log`, `.csv`, etc.).
+pub fn is_valid_banner_name(name: &str) -> bool {
+    let Some(stem) = name.strip_suffix(".txt") else {
+        return false;
+    };
+    let bytes = stem.as_bytes();
+    let Some((&first, rest)) = bytes.split_first() else {
+        return false;
+    };
+    first.is_ascii_alphanumeric()
+        && rest.len() <= 58
+        && rest
+            .iter()
+            .all(|&b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+/// The most pairs in `capacity.p_pairs` and in `capacity.e_pairs` (each).
+pub const CAPACITY_PAIRS_MAX: usize = 64;
+/// The most tags in `capacity.tags`.
+pub const CAPACITY_TAGS_MAX: usize = 16;
+/// The pattern of `capacity.host_name` (and of the host key in status.json `capacity.hosts`).
+pub const CAPACITY_HOST_PATTERN: &str = "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$";
+/// The pattern of one pin pair in `capacity.p_pairs` / `capacity.e_pairs`.
+pub const CAPACITY_PAIR_PATTERN: &str = "^[0-9]{1,4},[0-9]{1,4}$";
+/// The pattern of one tag in `capacity.tags`.
+pub const CAPACITY_TAG_PATTERN: &str = "^[a-z0-9][a-z0-9._-]{0,31}$";
+
+/// True when `name` matches [`CAPACITY_HOST_PATTERN`] (ASCII only; 1 to 63 characters).
+pub fn is_valid_capacity_host(name: &str) -> bool {
+    let Some((&first, rest)) = name.as_bytes().split_first() else {
+        return false;
+    };
+    first.is_ascii_alphanumeric()
+        && rest.len() <= 62
+        && rest
+            .iter()
+            .all(|&b| b.is_ascii_alphanumeric() || b == b'.' || b == b'_' || b == b'-')
+}
+
+/// True when `tag` matches [`CAPACITY_TAG_PATTERN`] (lower-case ASCII only; 1 to 32 characters).
+pub fn is_valid_capacity_tag(tag: &str) -> bool {
+    let low = |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit();
+    let Some((&first, rest)) = tag.as_bytes().split_first() else {
+        return false;
+    };
+    low(first)
+        && rest.len() <= 31
+        && rest
+            .iter()
+            .all(|&b| low(b) || b == b'.' || b == b'_' || b == b'-')
+}
+
+/// The two CPU numbers of a pin pair that matches [`CAPACITY_PAIR_PATTERN`] (`"0,1"` -> (0, 1)), or None. The two
+/// numbers may still be equal: the caller refuses that.
+pub fn cpu_pair(pair: &str) -> Option<(u16, u16)> {
+    let (a, b) = pair.split_once(',')?;
+    let num = |t: &str| -> Option<u16> {
+        if t.is_empty() || t.len() > 4 || !t.bytes().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        t.parse::<u16>().ok()
+    };
+    Some((num(a)?, num(b)?))
+}
+
+/// Longest name allowed in `user_yield.yield_procs` (contract 5.1).
+const YIELD_PROC_NAME_MAX_BYTES: usize = 64;
+/// Most items in `user_yield.yield_procs` and in `user_yield.manual_flags`: each is matched or looked up on every
+/// probe run, and each hit is one reason.
+pub const USER_YIELD_LIST_MAX: usize = 32;
+
+/// `[user_yield]` list checks (contract 5.1): a `yield_procs` name longer than 64 bytes; an empty item or a path
+/// that is not absolute in `manual_flags` ("" is off and valid); more than [`USER_YIELD_LIST_MAX`] items in either
+/// key. Each text names the key.
+fn user_yield_list_problems(flat: &Map<String, Value>) -> Vec<String> {
+    let mut bad = Vec::new();
+    let procs = flat
+        .get("user_yield.yield_procs")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let proc_items = procs
+        .split(',')
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+        .count();
+    if proc_items > USER_YIELD_LIST_MAX {
+        bad.push(format!(
+            "user_yield.yield_procs: {proc_items} names; at most {USER_YIELD_LIST_MAX}"
+        ));
+    }
+    for name in procs.split(',').map(str::trim) {
+        if name.len() > YIELD_PROC_NAME_MAX_BYTES {
+            bad.push(format!(
+                "user_yield.yield_procs: {} is longer than {YIELD_PROC_NAME_MAX_BYTES} bytes",
+                py::repr(&Value::String(name.to_string()))
+            ));
+        }
+    }
+    let flags = flat
+        .get("user_yield.manual_flags")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    if !flags.trim().is_empty() {
+        let flag_items = flags.split(',').count();
+        if flag_items > USER_YIELD_LIST_MAX {
+            bad.push(format!(
+                "user_yield.manual_flags: {flag_items} paths; at most {USER_YIELD_LIST_MAX}"
+            ));
+        }
+        for item in flags.split(',').map(str::trim) {
+            if item.is_empty() {
+                bad.push("user_yield.manual_flags: an empty item; give absolute paths separated by commas".to_string());
+            } else if !item.starts_with('/') {
+                bad.push(format!(
+                    "user_yield.manual_flags: {} is not an absolute path",
+                    py::repr(&Value::String(item.to_string()))
+                ));
+            }
+        }
+    }
+    bad
+}
+
+/// The `[capacity]` problems: host_name form; each pair's form, two different numbers, at most
+/// [`CAPACITY_PAIRS_MAX`] per list, and no CPU number in two pairs (inside one list or across both); each tag's
+/// form and at most [`CAPACITY_TAGS_MAX`]. The refused value is named with `py::repr`.
+fn capacity_problems(flat: &Map<String, Value>) -> Vec<String> {
+    let mut bad = Vec::new();
+    let host = flat
+        .get("capacity.host_name")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    if !host.is_empty() && !is_valid_capacity_host(host) {
+        bad.push(format!(
+            "capacity.host_name: {} must be empty or match {CAPACITY_HOST_PATTERN}",
+            py::repr(&Value::String(host.to_string()))
+        ));
+    }
+    let mut seen: Vec<u16> = Vec::new();
+    for key in ["capacity.p_pairs", "capacity.e_pairs"] {
+        let Some(items) = flat.get(key).and_then(Value::as_array) else {
+            continue;
+        };
+        if items.len() > CAPACITY_PAIRS_MAX {
+            bad.push(format!(
+                "{key}: {} pairs, at most {CAPACITY_PAIRS_MAX}",
+                items.len()
+            ));
+            continue;
+        }
+        for (i, v) in items.iter().enumerate() {
+            let text = v.as_str().unwrap_or("");
+            match cpu_pair(text) {
+                Some((a, b)) if a != b => {
+                    for n in [a, b] {
+                        if seen.contains(&n) {
+                            bad.push(format!(
+                                "{key}[{i}]: {} uses CPU {n} again (one CPU in two pairs)",
+                                py::repr(v)
+                            ));
+                        } else {
+                            seen.push(n);
+                        }
+                    }
+                }
+                _ => bad.push(format!(
+                    "{key}[{i}]: {} must match {CAPACITY_PAIR_PATTERN} with two different numbers",
+                    py::repr(v)
+                )),
+            }
+        }
+    }
+    if let Some(items) = flat.get("capacity.tags").and_then(Value::as_array) {
+        if items.len() > CAPACITY_TAGS_MAX {
+            bad.push(format!(
+                "capacity.tags: {} tags, at most {CAPACITY_TAGS_MAX}",
+                items.len()
+            ));
+        } else {
+            for (i, v) in items.iter().enumerate() {
+                if !v.as_str().is_some_and(is_valid_capacity_tag) {
+                    bad.push(format!(
+                        "capacity.tags[{i}]: {} must match {CAPACITY_TAG_PATTERN}",
+                        py::repr(v)
+                    ));
+                }
+            }
+        }
+    }
+    bad
+}
+
+/// The most peers in `transport.peers`.
+pub const TRANSPORT_PEERS_MAX: usize = 8;
+/// The pattern of a `[transport]` path label (`control`, `fallback`, a peer's `fast`).
+pub const TRANSPORT_LABEL_PATTERN: &str = "^[a-z0-9_]{1,32}$";
+/// The keys a `transport.peers` table may have.
+pub const TRANSPORT_PEER_KEYS: [&str; 4] = ["name", "address", "port", "fast"];
+/// A peer's `port` when it is not set.
+pub const TRANSPORT_DEFAULT_PORT: u16 = 22;
+/// A peer's `fast` label when it is not set.
+pub const TRANSPORT_DEFAULT_FAST: &str = "fast";
+
+/// True when `label` matches [`TRANSPORT_LABEL_PATTERN`] (lower-case ASCII letters, digits and `_`; 1 to 32).
+pub fn is_valid_transport_label(label: &str) -> bool {
+    !label.is_empty()
+        && label.len() <= 32
+        && label
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+}
+
+/// A peer's `address` as an IP address: an IPv4 or IPv6 literal only (`std::net::IpAddr`); a DNS name is None, so
+/// no name lookup can ever block a tick.
+pub fn transport_address(text: &str) -> Option<std::net::IpAddr> {
+    text.parse::<std::net::IpAddr>().ok()
+}
+
+/// A peer's `port` value as a port: a JSON integer 1-65535 (not a bool, not a float), or None.
+pub fn transport_port(v: &Value) -> Option<u16> {
+    if !is_int(v) {
+        return None;
+    }
+    v.as_u64()
+        .and_then(|p| u16::try_from(p).ok())
+        .filter(|p| *p > 0)
+}
+
+/// The `[transport]` problems: the `control` and `fallback` labels; at most [`TRANSPORT_PEERS_MAX`] peers; in each
+/// peer only the keys [`TRANSPORT_PEER_KEYS`], a `name` that matches [`CAPACITY_HOST_PATTERN`] and is unique, an
+/// `address` that is an IP literal, a `port` 1-65535 and a `fast` label. The refused value is named with `py::repr`.
+fn transport_problems(flat: &Map<String, Value>) -> Vec<String> {
+    let mut bad = Vec::new();
+    for key in ["transport.control", "transport.fallback"] {
+        if let Some(v) = flat.get(key)
+            && !v.as_str().is_some_and(is_valid_transport_label)
+        {
+            bad.push(format!(
+                "{key}: {} must match {TRANSPORT_LABEL_PATTERN}",
+                py::repr(v)
+            ));
+        }
+    }
+    let Some(peers) = flat.get("transport.peers").and_then(Value::as_array) else {
+        return bad;
+    };
+    if peers.len() > TRANSPORT_PEERS_MAX {
+        bad.push(format!(
+            "transport.peers: {} peers, at most {TRANSPORT_PEERS_MAX}",
+            peers.len()
+        ));
+        return bad;
+    }
+    let mut names: Vec<&str> = Vec::new();
+    for (i, peer) in peers.iter().enumerate() {
+        let Some(m) = peer.as_object() else {
+            bad.push(format!("transport.peers[{i}]: not a table"));
+            continue;
+        };
+        for k in m.keys() {
+            if !TRANSPORT_PEER_KEYS.contains(&k.as_str()) {
+                bad.push(format!(
+                    "transport.peers[{i}]: unknown key {}",
+                    py::repr(&Value::String(k.clone()))
+                ));
+            }
+        }
+        match m.get("name") {
+            None => bad.push(format!("transport.peers[{i}].name: missing")),
+            Some(v) => match v.as_str() {
+                Some(name) if is_valid_capacity_host(name) => {
+                    if names.contains(&name) {
+                        bad.push(format!(
+                            "transport.peers[{i}].name: {} is used twice",
+                            py::repr(v)
+                        ));
+                    } else {
+                        names.push(name);
+                    }
+                }
+                _ => bad.push(format!(
+                    "transport.peers[{i}].name: {} must match {CAPACITY_HOST_PATTERN}",
+                    py::repr(v)
+                )),
+            },
+        }
+        match m.get("address") {
+            None => bad.push(format!("transport.peers[{i}].address: missing")),
+            Some(v) => {
+                if v.as_str().and_then(transport_address).is_none() {
+                    bad.push(format!(
+                        "transport.peers[{i}].address: {} must be an IPv4 or IPv6 address (no host name)",
+                        py::repr(v)
+                    ));
+                }
+            }
+        }
+        if let Some(v) = m.get("port")
+            && transport_port(v).is_none()
+        {
+            bad.push(format!(
+                "transport.peers[{i}].port: {} is not int in 1..65535",
+                py::repr(v)
+            ));
+        }
+        if let Some(v) = m.get("fast")
+            && !v.as_str().is_some_and(is_valid_transport_label)
+        {
+            bad.push(format!(
+                "transport.peers[{i}].fast: {} must match {TRANSPORT_LABEL_PATTERN}",
+                py::repr(v)
+            ));
+        }
+    }
+    bad
 }
 
 /// A list of problems; empty when every checked value has its type and range and the pairs agree.
@@ -558,6 +881,27 @@ pub fn validate(flat: &Map<String, Value>, real_slots: Option<&Path>) -> Vec<Str
         if !url.is_empty() && !(url.starts_with("https://") || url.starts_with("http://")) {
             bad.push("heartbeat.url must be empty or an http(s) URL".to_string());
         }
+        let uy_enabled = flat
+            .get("user_yield.enabled")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let drain_pairs = n("user_yield.drain_pairs");
+        if uy_enabled && drain_pairs > 0.0 && drain_pairs >= n("slots.ceiling") {
+            bad.push("user_yield.drain_pairs >= slots.ceiling".to_string());
+        }
+        let banner = flat
+            .get("user_yield.banner_file")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        if !banner.is_empty() && !is_valid_banner_name(banner) {
+            bad.push(format!(
+                "user_yield.banner_file: {} must be empty or match ^[A-Za-z0-9][A-Za-z0-9_-]{{0,58}}\\.txt$",
+                py::repr(&Value::String(banner.to_string()))
+            ));
+        }
+        bad.extend(user_yield_list_problems(flat));
+        bad.extend(capacity_problems(flat));
+        bad.extend(transport_problems(flat));
         let writes = flat.get("mode.slot_writes").and_then(Value::as_str);
         if let (Some("test"), Some(real)) = (writes, real_slots) {
             let real = real.to_string_lossy();
@@ -718,6 +1062,14 @@ pub fn settings_json_schema() -> Value {
             }
             "str" => {
                 p.insert("type".into(), json!("string"));
+            }
+            "list" => {
+                p.insert("type".into(), json!("array"));
+                p.insert("items".into(), json!({"type": "string"}));
+            }
+            "peers" => {
+                p.insert("type".into(), json!("array"));
+                p.insert("items".into(), json!({"type": "object"}));
             }
             k if k.starts_with("choice:") => {
                 let choices: Vec<Value> = k
@@ -1102,5 +1454,33 @@ mod tests {
         let (_, unknown) =
             merge(&serde_json::from_str::<Map<String, Value>>(r#"{"z.z": 1, "a.a": 2}"#).unwrap());
         assert_eq!(unknown, vec!["a.a", "z.z"]);
+    }
+}
+
+#[cfg(test)]
+mod user_yield_list_tests {
+    use super::*;
+
+    fn probs(procs: &str, flags: &str) -> Vec<String> {
+        let mut flat = Map::new();
+        flat.insert("user_yield.yield_procs".into(), Value::from(procs));
+        flat.insert("user_yield.manual_flags".into(), Value::from(flags));
+        user_yield_list_problems(&flat)
+    }
+
+    #[test]
+    fn yield_procs_and_manual_flags_checks() {
+        assert!(probs("", "").is_empty());
+        assert!(probs("steam,gamescope", "/var/tmp/example/paused.manual, /tmp/b").is_empty());
+        let long = "x".repeat(65);
+        let p = probs(&long, "");
+        assert_eq!(p.len(), 1);
+        assert!(p[0].starts_with("user_yield.yield_procs: "), "{p:?}");
+        assert!(probs(&"x".repeat(64), "").is_empty());
+        let p = probs("", "relative/path");
+        assert_eq!(p.len(), 1);
+        assert!(p[0].starts_with("user_yield.manual_flags: "), "{p:?}");
+        assert_eq!(probs("", "/a,,/b").len(), 1);
+        assert_eq!(probs("", "/a,").len(), 1);
     }
 }

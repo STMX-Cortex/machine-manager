@@ -176,7 +176,17 @@ fn schema_messages_match_python() {
             Some(name) => schema::load_from(&dir, name).unwrap(),
             None => case["inline"].clone(),
         };
-        let got = schema::validate(&case["doc"], &sch);
+        // the retired Python snapshot predates the Rust-only [user_yield], [capacity] and [transport] keys: their "missing" lines are not in it
+        let got = schema::validate(&case["doc"], &sch).map(|g| {
+            g.into_iter()
+                .filter(|m| {
+                    !((m.starts_with("$: user_yield.")
+                        || m.starts_with("$: capacity.")
+                        || m.starts_with("$: transport."))
+                        && m.ends_with(" is missing"))
+                })
+                .collect::<Vec<_>>()
+        });
         match (got, case.get("expected")) {
             (Ok(g), Some(e)) if py_eq(&json!(g), e) => {}
             (Ok(g), e) => fails.push(format!(

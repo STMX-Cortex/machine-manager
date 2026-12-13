@@ -4,6 +4,14 @@
  "type": "object",
  "required": [
   "banner.enabled",
+  "capacity.e_pairs",
+  "capacity.enabled",
+  "capacity.host_name",
+  "capacity.max_fsync_slots",
+  "capacity.p_pairs",
+  "capacity.per_slot_gb",
+  "capacity.ram_reserve_gb",
+  "capacity.tags",
   "deletes.cleanup_attention_gb",
   "deletes.cleanup_list_hours",
   "deletes.enabled",
@@ -130,6 +138,14 @@
   "slots.red_sys_needs_memory_sign",
   "slots.red_sys_pct",
   "slots.sustain_samples",
+  "transport.control",
+  "transport.down_after",
+  "transport.enabled",
+  "transport.fallback",
+  "transport.peers",
+  "transport.probe_s",
+  "transport.timeout_ms",
+  "transport.up_after",
   "trim.age_minutes",
   "trim.drained_minutes",
   "trim.needed_after_minutes",
@@ -140,11 +156,62 @@
   "usage.codex_action_pct",
   "usage.codex_attention_pct",
   "usage.read_clock_allowance_s",
-  "usage.watch_state_max_age_s"
+  "usage.watch_state_max_age_s",
+  "user_yield.active_slots",
+  "user_yield.banner_file",
+  "user_yield.drain_eta_default_s",
+  "user_yield.drain_pairs",
+  "user_yield.enabled",
+  "user_yield.ignore_users",
+  "user_yield.mac_idle_s",
+  "user_yield.mac_yield_slots",
+  "user_yield.manual_flags",
+  "user_yield.probe_timeout_s",
+  "user_yield.ramp_up_step_s",
+  "user_yield.yield_procs"
  ],
  "properties": {
   "banner.enabled": {
    "type": "boolean"
+  },
+  "capacity.e_pairs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "capacity.enabled": {
+   "type": "boolean"
+  },
+  "capacity.host_name": {
+   "type": "string"
+  },
+  "capacity.max_fsync_slots": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 64
+  },
+  "capacity.p_pairs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "capacity.per_slot_gb": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1024
+  },
+  "capacity.ram_reserve_gb": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1024
+  },
+  "capacity.tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
   },
   "deletes.cleanup_attention_gb": {
    "type": "number",
@@ -758,6 +825,41 @@
    "minimum": 1,
    "maximum": 10
   },
+  "transport.control": {
+   "type": "string"
+  },
+  "transport.down_after": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 10
+  },
+  "transport.enabled": {
+   "type": "boolean"
+  },
+  "transport.fallback": {
+   "type": "string"
+  },
+  "transport.peers": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "transport.probe_s": {
+   "type": "integer",
+   "minimum": 5,
+   "maximum": 300
+  },
+  "transport.timeout_ms": {
+   "type": "integer",
+   "minimum": 50,
+   "maximum": 500
+  },
+  "transport.up_after": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 10
+  },
   "trim.age_minutes": {
    "type": "number",
    "minimum": 60,
@@ -812,6 +914,56 @@
    "type": "number",
    "minimum": 60,
    "maximum": 86400
+  },
+  "user_yield.active_slots": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 16
+  },
+  "user_yield.banner_file": {
+   "type": "string"
+  },
+  "user_yield.drain_eta_default_s": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 3600
+  },
+  "user_yield.drain_pairs": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 8
+  },
+  "user_yield.enabled": {
+   "type": "boolean"
+  },
+  "user_yield.ignore_users": {
+   "type": "string"
+  },
+  "user_yield.mac_idle_s": {
+   "type": "integer",
+   "minimum": 30,
+   "maximum": 3600
+  },
+  "user_yield.mac_yield_slots": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 8
+  },
+  "user_yield.manual_flags": {
+   "type": "string"
+  },
+  "user_yield.probe_timeout_s": {
+   "type": "number",
+   "minimum": 0.5,
+   "maximum": 30
+  },
+  "user_yield.ramp_up_step_s": {
+   "type": "integer",
+   "minimum": 10,
+   "maximum": 3600
+  },
+  "user_yield.yield_procs": {
+   "type": "string"
   }
  },
  "additionalProperties": false

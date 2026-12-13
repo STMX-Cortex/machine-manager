@@ -29,7 +29,14 @@ fn pairs(v: &Value) -> Vec<(String, Value)> {
 #[test]
 fn defaults_match_python_in_order() {
     let want = pairs(&data()["defaults"]);
-    let got: Vec<(String, Value)> = settings::defaults().into_iter().collect();
+    let got: Vec<(String, Value)> = settings::defaults()
+        .into_iter()
+        .filter(|(k, _)| {
+            !k.starts_with("user_yield.")
+                && !k.starts_with("capacity.")
+                && !k.starts_with("transport.")
+        })
+        .collect();
     assert_eq!(got, want);
 }
 
@@ -57,7 +64,14 @@ fn merge_matches_python() {
     for c in data()["merge"].as_array().unwrap() {
         let over: Map<String, Value> = c["over"].as_object().unwrap().clone();
         let (flat, unknown) = settings::merge(&over);
-        let got: Vec<(String, Value)> = flat.into_iter().collect();
+        let got: Vec<(String, Value)> = flat
+            .into_iter()
+            .filter(|(k, _)| {
+                !k.starts_with("user_yield.")
+                    && !k.starts_with("capacity.")
+                    && !k.starts_with("transport.")
+            })
+            .collect();
         assert_eq!(got, pairs(&c["flat"]));
         assert_eq!(json!(unknown), c["unknown"]);
     }

@@ -203,6 +203,17 @@ pub fn passwd_home(name: Option<&str>) -> Option<String> {
     passwd::home(name)
 }
 
+/// The raw username bytes of the current process's real UID (`pwd.getpwuid(os.getuid()).pw_name`), or `None`.
+pub fn current_username_bytes() -> Option<Vec<u8>> {
+    passwd::current_username_bytes()
+}
+
+/// The UTF-8 username of the current process's real UID (`pwd.getpwuid(os.getuid()).pw_name`), or `None` when
+/// missing or not valid UTF-8.
+pub fn current_username() -> Option<String> {
+    passwd::current_username()
+}
+
 /// Make `cmd`'s child the leader of a new session (`setsid()` before exec), as
 /// `subprocess.Popen(start_new_session=True)` does. The child's process group id is then its pid.
 pub fn set_new_session(cmd: &mut Command) {

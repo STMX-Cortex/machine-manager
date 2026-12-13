@@ -245,6 +245,8 @@ are fixed and contain no request placeholders. Without SSH transport, use a trus
 argument boundaries. Direct `ssh` or shell `-c` templates in `start_argv` are rejected. Unreadable or stale peers
 never cause a signal, deletion, slot change or recovery action on another machine.
 
+To report whether a fast bulk link (for example a direct cable) to a peer is up, see `[transport]` under Settings.
+
 ## Stop
 
 ```sh
@@ -751,6 +753,205 @@ unreadable (<error>), its copy failed (<error>); the file is kept and not replac
 least `slots.red_disk_gb`). `queue.slot_cpu_cores` is the CPU cap per held slot: each call's process tree is counted
 once, with one alert per call after two readings over its cap.
 
+### User yield
+
+`[user_yield]` (default off: `enabled = false`) lowers the slot ceiling while a person uses the machine, and ramps
+it back up after the person leaves. It changes only the slot count that the slot controller already writes. It never
+stops, signals or kills a process, and it writes nothing outside the data folder (no pause file). With
+`enabled = false` no probe runs, no command starts and status.json shows
+`"user_yield": {"state": "OFF", "cap": null, "reasons": [], "drain_eta_s": null, "since": null,
+"last_active_epoch": null}`.
+
+Never run mm with `user_yield` beside another program that also sets the same slot count (for example an older
+host script that lowers the slots file while a person works). Two slot owners fight: each one undoes the other.
+Stop the other program first, then turn `user_yield` on; never both.
+
+The probes run once per `schedule.ps_s`:
+
+1. Linux monitors: each `/sys/class/drm/card*-*/status` that reads `connected` (at most 64 bytes per file). Screen
+   sleep: for each connected monitor mm reads the `dpms` file beside `status` (also at most 64 bytes). `on` (any
+   case) is awake; a missing or unreadable `dpms` file is awake too; any other text (`Off`, `Standby`, `Suspend`) is
+   asleep. Only awake monitors count for `MONITOR_DRAINING` and `MONITOR_READY`. When at least one monitor is
+   connected and every connected monitor sleeps, the machine counts as headless: Linux sessions do not count for that
+   tick (`IDLE_FULL`, even with the cable in), but `yield_procs` and `manual_flags` still do. With no connected
+   monitor at all, sessions count as before (a remote desktop).
+2. Linux sessions: `loginctl list-sessions` and `loginctl show-session` for each session. A person is a `wayland` or
+   `x11` session that is `active`, has class `user`, is not locked, and whose user is not in `ignore_users` and is
+   not the user mm runs as. Lock rule: `LockedHint=yes` (any case) means the screen is locked and the session is not
+   a person; a missing `LockedHint` (older systemd) means not locked. `loginctl` runs only from `/usr/bin/loginctl`,
+   `/bin/loginctl` or `/run/current-system/sw/bin/loginctl` (never from `PATH`).
+3. macOS: `/usr/sbin/ioreg` gives the HID idle time and the console session. A person is active when the console
+   session is not locked and the idle time is less than `mac_idle_s`.
+4. Processes (Linux and macOS): `yield_procs` is a comma list of exact process names. mm compares them with the
+   process list it already reads each `schedule.ps_s` (no new command). A name matches the process name, the last
+   part of its path, or (Linux) the `ps` name. On Linux only the first 15 bytes are compared, because the kernel cuts
+   process names to 15 bytes. Any match is a person (reason `process <name>`). When the process list is not
+   available and `yield_procs` is set, the probe `procs` fails (`UNKNOWN`).
+5. Manual flags (Linux and macOS): `manual_flags` is a comma list of absolute paths. A path that exists (a file, a
+   folder, or a link, even a broken link) is a person (reason `manual flag <path>`). mm only looks; it never creates
+   or removes these files. An error other than "not found" (for example no permission) fails the probe
+   `manual_flags` (`UNKNOWN`). Use local paths (for example under `/var/tmp` or `/run`): a path on a network mount
+   can block mm's tick while the mount does not answer.
+
+The states: `OFF` (feature off), `IDLE_FULL` (no person: no cap), `USER_ACTIVE` (a person: cap `active_slots`, or
+`max(1, ceiling - drain_pairs)` when `active_slots` is 0; macOS: `max(1, ceiling - mac_yield_slots)`),
+`MONITOR_DRAINING` and `MONITOR_READY` (Linux: a monitor is connected before a login; cap
+`max(1, ceiling - drain_pairs)`), and `UNKNOWN` (a probe failed: the `USER_ACTIVE` cap, so the person comes first).
+The order: a failed probe (`UNKNOWN`) comes first, then a manual flag, a process or a person (`USER_ACTIVE`, the
+platform's `USER_ACTIVE` cap), then the monitor drain, then `IDLE_FULL`.
+
+`last_active_epoch` in the `user_yield` object (status.json and `mm resources --json`) is the time in whole Unix
+seconds of the latest tick whose state was `USER_ACTIVE` or `UNKNOWN`, or `null` if there was none. It stays after the
+person leaves and over a restart (it is kept in the controller state), and it is `null` while the feature is off. A
+reader that wants to know if a person was active since a run started checks `last_active_epoch >= run_start`, and
+uses the status record's `time` to see that the record is fresh.
+A probe fails when the command is missing, times out (`probe_timeout_s`; all commands of one probe run together get
+at most 3 x `probe_timeout_s`), ends with an exit code that is not 0, gives more than 64 KiB, or gives text that does
+not parse. More than 64 sessions (for example many SSH or tmux sessions) also give `UNKNOWN`.
+
+The cap is always 1 to `slots.ceiling` and wins over a pin and the ceiling; below `slots.floor` the floor follows the
+cap. The count goes down to the cap at once. After the cap ends, the first step up comes one `ramp_up_step_s` later,
+then one slot per `ramp_up_step_s`, only in GREEN, up to the count saved when the cap started, never above the
+ceiling or a pin. A raise hold from a RED or AMBER step down, or from a repaired controller state, also stops the ramp
+until `slots.raise_hold_after_down_minutes` has passed; the saved count stays and the ramp goes on after the hold. A
+lowering by the cap itself starts no hold. After the feature is turned off, an old `user_yield` object can stay in the
+controller state, and a RED or AMBER step down can still stamp it. This does no harm: nothing reads it while the
+feature is off.
+
+`USER_YIELD` (ATTENTION) comes after 3 failed probe runs in a row and clears after a good run; its text names the
+probe and its error (masked). `mm explain USER_YIELD` shows what it means and what to check, also when it is not
+active. `banner_file` (default `""` = no banner) names a `.txt` file in the data folder (`login-banner.txt`; no `/`, no
+leading `.`, not a file mm writes itself). mm writes one plain line there when the state changes (at most once per
+60 s otherwise), never through a link. After a failed write the next try waits 60 s. When the feature is turned off,
+or on the first tick after a start with the feature off and the file present, mm writes the `IDLE` line once.
+
+| key | default | range | meaning |
+| --- | --- | --- | --- |
+| `enabled` | `false` | - | the master switch |
+| `active_slots` | 0 | 0-16 | Linux cap while a person is active; 0 = `max(1, ceiling - drain_pairs)` |
+| `mac_yield_slots` | 2 | 0-8 | macOS: slots to give up while a person is active |
+| `mac_idle_s` | 300 | 30-3600 | macOS: idle seconds after which the person counts as away |
+| `drain_pairs` | 2 | 0-8 | Linux: slots to give up when a monitor connects before a login (0 = off); must be less than `slots.ceiling` |
+| `drain_eta_default_s` | 180 | 0-3600 | the rough drain time shown while draining |
+| `ramp_up_step_s` | 60 | 10-3600 | one slot back per this many seconds, GREEN only |
+| `ignore_users` | `"greeter,gdm,sddm,lightdm,root"` | - | Linux session users that never count as a person |
+| `probe_timeout_s` | 5 | 0.5-30 | the time limit of one probe command |
+| `banner_file` | `""` | `""` or `^[A-Za-z0-9][A-Za-z0-9_-]{0,58}\.txt$` | the banner file in the data folder |
+| `yield_procs` | `""` | at most 32 names of at most 64 bytes | comma list of exact process names; any one running = a person (`""` = off) |
+| `manual_flags` | `""` | at most 32 absolute paths, no empty item | comma list of files; any one present = a person (`""` = off) |
+
+### Capacity
+
+`[capacity]` (default off: `enabled = false`) tells a job dispatcher what this machine can take now. It only reports.
+It changes no slot count, no slots file, no controller state and no alert. With `enabled = false`, status.json and
+`mm resources` stay as they were: no `capacity` key and no line.
+
+One mm, one host entry. Each mm writes only its own machine, as `status.json` -> `capacity.hosts.<host>`. The host
+key is `host_name`, or the status record's `machine_id` when `host_name` is `""`. To see several machines, the
+dispatcher reads the status of each machine and joins them itself.
+
+The entry gives:
+
+1. `available`: free slots now. It is the smallest of the slot count, the `[user_yield]` cap and the RAM ceiling,
+   minus the busy entries. It is never less than 0.
+2. `paused`: `true` when the machine state is RED, the tick has no queue record, or the queue record has no slot
+   count (`slots unknown`). Then `available` is 0 and both pair lists are empty.
+3. `free_p_pairs` and `free_e_pairs`: at most `available` pairs from `p_pairs` and `e_pairs`, copied as you wrote
+   them. While a person may use the machine (`USER_ACTIVE`, `MONITOR_DRAINING`, `MONITOR_READY`, `UNKNOWN`), mm drops
+   P pairs first (from the end of the list), then E pairs: the fast cores stay with the person. Otherwise mm drops E
+   pairs first, then P pairs: the fast cores stay with the work.
+4. `max_fsync_slots`: the setting, but not more than the number of offered pairs.
+5. `capabilities.tags`: the platform tag (for example `linux-x86_64` or `darwin-arm64`) and `tags`, sorted.
+6. `ram`: `available_gb` = machine memory x free % (1 decimal). When `per_slot_gb` is more than 0,
+   `ram_ceiling` = busy + floor((`available_gb` - `ram_reserve_gb`) / `per_slot_gb`), at least busy. When that
+   floor is more than 1024, `ram_ceiling` is null (no RAM limit).
+   `mem_avail_mb` is in the entry only when the memory is known.
+7. `reasons`: each limit that is below `slots.ceiling` (the user_yield cap, the RAM ceiling, `slots now`), and
+   `machine state RED`, `no queue record` or `slots unknown` when they apply; at most 8.
+
+mm does not know which pairs are in use. Running jobs pin their own CPUs; mm counts busy entries, not pairs. The
+pair lists say only how many pairs, and which ones, the dispatcher may give to new jobs.
+
+`mm resources --json` copies the `capacity` object beside `resources`, but only from a fresh status.json whose
+`capacity` passes `schemas/capacity.schema.json`. `mm resources` shows one line, for example
+`capacity build-host-1: available 3 of 10 (p 0, e 3), user_yield USER_ACTIVE, ram ceiling 6`, or
+`capacity unknown: <why>` when the status is stale or the object does not pass the schema.
+
+| key | default | range | meaning |
+| --- | --- | --- | --- |
+| `enabled` | `false` | - | the master switch |
+| `host_name` | `""` | `""` or `^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$` | the host key; `""` = the status record's `machine_id` |
+| `p_pairs` | `[]` | each `"a,b"` (two different CPU numbers, 0-9999); at most 64 | performance-core pin pairs, for example `["0,1", "2,3"]` |
+| `e_pairs` | `[]` | as `p_pairs` | efficiency-core pin pairs, for example `["8,9"]` |
+| `max_fsync_slots` | 1 | 0-64 | most fsync-heavy jobs at once |
+| `tags` | `[]` | each `^[a-z0-9][a-z0-9._-]{0,31}$`; at most 16 | extra capability tags, for example `["ext4"]` |
+| `per_slot_gb` | 0 | 0-1024 | memory one slot needs; 0 = no RAM ceiling |
+| `ram_reserve_gb` | 4 | 0-1024 | memory kept free for the system and the person |
+
+One CPU number in two pairs (in one list, or in `p_pairs` and `e_pairs`) is refused.
+
+### Transport
+
+`[transport]` (default off: `enabled = false`) tells a job dispatcher, for each peer, whether a fast bulk link (for
+example a 40 Gb/s cable) answers now. mm reports; the consumer chooses the path. mm moves no data and changes no
+route, slot count, alert or notify setting. With `enabled = false`, status.json and `mm resources` stay as they
+were: no `transport` key and no line. No probe runs and no thread starts.
+
+How it works:
+
+1. Every `probe_s` seconds (on a supervisor tick; the first tick after a start runs one), mm makes one TCP connect
+   to each peer's `address` and `port`, all peers at once, each with the time limit `timeout_ms`. It closes the
+   connection at once and sends no byte. The probe runs in every mode (act, observe, off, safe, dry run): it is a
+   reading.
+2. A peer starts at `UNKNOWN`. After `up_after` good probes in a row it becomes `UP`. After `down_after` failed
+   probes in a row it becomes `DOWN`. Each change sets `since`; only a change between `UP` and `DOWN` counts in
+   `changes`.
+3. While a peer is `UP`, `bulk` is its `fast` label and `tb_connected` is `true`. Otherwise `bulk` is `fallback`
+   and `tb_connected` is `false`. A failed probe switches back to `fallback` at once (with `down_after = 1`).
+4. `control` is a label only. mm does not probe the control path.
+
+Addresses are IP literals only (IPv4 or IPv6). A host name is a settings error, so no name lookup can block a tick.
+The address and the port never appear in status.json or in `mm resources`. A connect error text never reaches an
+output. The state is in memory only: a restart starts every peer at `UNKNOWN` with 0 changes. A changed `address`
+or `port` starts that peer again at `UNKNOWN`; a removed peer is dropped.
+
+status.json gets `transport` = `{"schema_version": 1, "time": ..., "peers": {"<name>": {"peer", "state", "bulk",
+"control", "tb_connected", "probe_ms", "last_probe", "since", "changes"}}}` (`peers` is `{}` with no peers).
+`mm resources --json` copies it beside `resources`, but only from a fresh status.json whose `transport` passes
+`schemas/transport.schema.json`. `mm resources` shows one line per peer, for example
+`transport build-host-1: bulk thunderbolt_40g, UP since 2026-01-01 10:00:00, 3 changes, probe 2 ms`, or
+`transport unknown: <why>` when the status is stale or the object does not pass the schema.
+
+```toml
+[transport]
+enabled = true
+fallback = "tailscale"
+
+[[transport.peers]]
+name = "build-host-1"      # use the [[machines]] id as the name when the peer is also a fleet machine
+address = "192.0.2.10"     # an IP literal; never a host name
+port = 22
+fast = "thunderbolt_40g"
+```
+
+| key | default | range | meaning |
+| --- | --- | --- | --- |
+| `enabled` | `false` | - | the master switch; `false` = no key, no probe, no thread |
+| `probe_s` | 10 | 5-300 | at most one probe round per this many seconds |
+| `timeout_ms` | 400 | 50-500 | the connect time limit of one probe |
+| `up_after` | 2 | 1-10 | good probes in a row before `UNKNOWN` or `DOWN` becomes `UP` |
+| `down_after` | 1 | 1-10 | failed probes in a row before `UNKNOWN` or `UP` becomes `DOWN` |
+| `control` | `"tailscale"` | `^[a-z0-9_]{1,32}$` | the control path label (never probed) |
+| `fallback` | `"tailscale"` | as `control` | the bulk label while the fast path is not `UP` |
+| `peers` | `[]` | at most 8 tables | `[[transport.peers]]` tables (or inline tables) |
+
+Each peer: `name` (required; `^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$`; unique), `address` (required; an IPv4 or IPv6
+literal), `port` (1-65535, default 22), `fast` (a label as `control`, default `"fast"`). Other keys are refused.
+When the peer is also a `[[machines]]` entry, use its machine id as the name. An IPv6 link-local address (`fe80::`)
+has no interface here, so it never connects: use an IPv4 or a routable IPv6 address for a direct cable. `mm settings
+show transport` lists the configured peers with their addresses (your own settings, shown on this machine only); a
+refused address is quoted, masked, in the settings problem text, as for every other setting.
+
 ### Schedules
 
 Every timing in the tool. The supervisor runs one tick every `schedule.tick_s`; each other job runs on the first tick
@@ -912,7 +1113,8 @@ queue is idle; `IDLE_WITH_WORK` free slots while ready work waits; `READY_WORK_S
 `CONTROL_FILE_BROKEN` `off.json` or `safe.json` cannot be used, so actions stay off; `PAUSED_FILE_BROKEN`
 `state/paused.json` cannot be used: no pause, no resume from it (from the watchdog, while the supervisor is stale or
 stopped: `PAUSED_FILE_BROKEN:paused-file`);
-`SELF_CHECK` a self-check fault in safe mode; `SLOT_STATE` the slot controller's saved state was invalid or unreadable and was repaired (`SLOT_STATE:pin`: the pin file is invalid and not used); `WATCHDOG_STALE` the watchdog does not run; `MAC_REBOOTED` the Mac
+`SELF_CHECK` a self-check fault in safe mode; `SLOT_STATE` the slot controller's saved state was invalid or unreadable and was repaired (`SLOT_STATE:pin`: the pin file is invalid and not used); `USER_YIELD` the user_yield probe failed 3 runs in a
+row (state `UNKNOWN`, the cap stays at the `USER_ACTIVE` cap); `WATCHDOG_STALE` the watchdog does not run; `MAC_REBOOTED` the Mac
 restarted; `STOPPED` stopped by hand; `GH_FAIL`, `GH_STUCK`, `GH_DONE`, `GH_PACE`
 the CI pool; `GUARD_NEAR`, `GUARD_STOP` the CI budget.
 

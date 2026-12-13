@@ -1,0 +1,2 @@
+1 1000 alice seat0 tty1
+2 1001 bob seat0 tty2

@@ -545,10 +545,10 @@ pub fn validate_status(value: &Value, cfg: &MachineConfig, now: f64) -> Result<V
     }
     // Keep the cached status bounded even when remote reason strings are much larger than displayed output.
     let secrets = endpoint_secrets(&cfg.status_url);
-    // Machine collection needs no arbitrary capacity/load dictionaries or custom reading names.
+    // Machine collection needs no arbitrary capacity/load/transport dictionaries or custom reading names.
     let mut selected: Map<String, Value> = doc
         .iter()
-        .filter(|(k, _)| !matches!(k.as_str(), "capacity" | "load"))
+        .filter(|(k, _)| !matches!(k.as_str(), "capacity" | "load" | "transport"))
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect();
     let mut kept = Map::new();

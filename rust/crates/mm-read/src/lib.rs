@@ -14,9 +14,12 @@ use serde_json::Value;
 
 mod files;
 mod parse;
+pub mod plist;
 mod procs;
 mod readings;
 mod run;
+mod transport;
+pub mod user_yield;
 
 pub use files::{
     FILE_READ_MAX, NOT_A_FILE, OpenError, Tail, UNREADABLE, flock_held, last_line, open_regular,
@@ -35,6 +38,17 @@ pub use readings::{
 };
 pub use run::{
     Bounded, Captured, kill_children, run, run_bounded, run_capture, run_capture_env, run_overlay,
+};
+pub use transport::{transport_probe, transport_probe_one, transport_probe_with};
+pub use user_yield::{
+    BoundedRunner, DRM_ROOT, DRM_STATUS_MAX_BYTES, DrmMonitors, IOREG_DEPTH_MAX, IOREG_MAX_BYTES,
+    IOREG_NODES_MAX, IOREG_PATHS, LINUX_COMM_BYTES, LOGINCTL_MAX_BYTES, LOGINCTL_PATHS,
+    MAX_SESSIONS, MacConsoleInfo, MacIdleProbe, SessionInfo, check_manual_flags,
+    first_fixed_program, is_active_person_bytes, match_yield_proc_names, match_yield_procs,
+    parse_loginctl_sessions, parse_loginctl_show_checked, parse_mac_console_plist,
+    parse_mac_hid_idle_plist, probe_linux_sessions_bytes, probe_linux_sessions_bytes_with_paths,
+    probe_mac_idle, probe_mac_idle_with_paths, read_drm_monitor_states, read_drm_monitors,
+    split_name_list,
 };
 
 /// `mmread.plat`: the platform backend of `MM_PLATFORM` / this system.

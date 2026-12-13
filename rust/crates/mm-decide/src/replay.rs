@@ -142,6 +142,8 @@ pub fn replay(
             override_: None,
             events: Vec::new(),
             free_pct: x.sample.free_pct.filter(|f| f.is_finite()),
+            yield_cap: None,
+            yield_why: None,
         };
         let r = slot_decide(Some(&ctl), &inp, s)?;
         ctl = r.state;

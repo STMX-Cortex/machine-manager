@@ -1,0 +1,194 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Machine capacity block: status.json capacity of a machine record (capacity.enabled)",
+ "type": "object",
+ "description": "[capacity] (machine, only when capacity.enabled): what this machine can take now, one host entry (its own) under hosts.<host>; <host> = capacity.host_name, or machine_id when that is empty. It only reports: no slot decision depends on it",
+ "required": [
+  "schema_version",
+  "time",
+  "hosts"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "time": {
+   "type": "number"
+  },
+  "hosts": {
+   "type": "object",
+   "minProperties": 1,
+   "maxProperties": 1,
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "host",
+     "user_yield",
+     "user_session_active",
+     "drain_eta_s",
+     "paused",
+     "available",
+     "free_p_pairs",
+     "free_e_pairs",
+     "max_fsync_slots",
+     "capabilities",
+     "slots",
+     "ram",
+     "reasons"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "host": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
+     },
+     "user_yield": {
+      "enum": [
+       "OFF",
+       "IDLE_FULL",
+       "USER_ACTIVE",
+       "MONITOR_DRAINING",
+       "MONITOR_READY",
+       "UNKNOWN"
+      ]
+     },
+     "user_session_active": {
+      "type": "boolean"
+     },
+     "drain_eta_s": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "paused": {
+      "type": "boolean"
+     },
+     "available": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "free_p_pairs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+       "type": "string",
+       "pattern": "^[0-9]{1,4},[0-9]{1,4}$"
+      }
+     },
+     "free_e_pairs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+       "type": "string",
+       "pattern": "^[0-9]{1,4},[0-9]{1,4}$"
+      }
+     },
+     "max_fsync_slots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+     },
+     "capabilities": {
+      "type": "object",
+      "required": [
+       "tags"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "tags": {
+        "type": "array",
+        "maxItems": 17,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9][a-z0-9._-]{0,31}$"
+        }
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "required": [
+       "configured_ceiling",
+       "effective_ceiling",
+       "busy",
+       "available"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "configured_ceiling": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "effective_ceiling": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "busy": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "available": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "ram": {
+      "type": "object",
+      "required": [
+       "available_gb",
+       "per_slot_gb",
+       "ram_ceiling"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "available_gb": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "per_slot_gb": {
+        "type": "number",
+        "minimum": 0
+       },
+       "ram_ceiling": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       }
+      }
+     },
+     "mem_avail_mb": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "reasons": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": false
+}

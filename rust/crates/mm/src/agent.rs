@@ -2,7 +2,7 @@
 //! The agent verbs of bin/mm: status, alerts, explain, ack, resources, settings show.
 
 use mm_alerts::{AlertStore, LINE_MAX, alert_line, display_id, find_alert, shown_alert};
-use mm_base::{MmError, paths, py, text};
+use mm_base::{MmError, Settings, paths, py, text};
 use serde_json::{Map, Value, json};
 
 use crate::cli::{
@@ -325,6 +325,51 @@ pub fn alerts(as_json: bool) -> Result<i32, MmError> {
     Ok(if recs.is_empty() { 1 } else { 0 })
 }
 
+/// A static `mm explain` entry for an alert name that is not active: what it means and what to check.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StaticExplain {
+    pub key: &'static str,
+    pub level: &'static str,
+    pub text: &'static str,
+    pub check: &'static str,
+}
+
+/// The static `mm explain` entries (Rust-only alerts; an active alert is shown from alerts-state.json as before).
+pub const STATIC_EXPLAIN: &[StaticExplain] = &[StaticExplain {
+    key: "USER_YIELD",
+    level: "ATTENTION",
+    text: "user_yield could not find out if a person uses the machine (probe loginctl on Linux, ioreg on macOS, \
+           procs for yield_procs, manual_flags for manual_flags) in 3 probe runs in a row. The state is UNKNOWN \
+           and the slot cap stays at the USER_ACTIVE cap until a probe run works again. More than 64 sessions \
+           (for example SSH or tmux sessions) also give UNKNOWN.",
+    check: "mm status; mm settings show user_yield; loginctl must be at /usr/bin/loginctl, /bin/loginctl or \
+            /run/current-system/sw/bin/loginctl (macOS: /usr/sbin/ioreg) and must end in \
+            user_yield.probe_timeout_s; procs: the process list (ps) must work; manual_flags: mm must be able to \
+            look up each path (search permission on its folders; a missing file is fine); to stop the feature, set user_yield.enabled = false",
+}];
+
+/// The static entry for `ident` (an exact alert name), or None.
+pub fn static_explain(ident: &str) -> Option<&'static StaticExplain> {
+    STATIC_EXPLAIN.iter().find(|e| e.key == ident)
+}
+
+/// `mm explain NAME` for a static entry: `id=NAME level=LEVEL active=no`, `text="..."`, `check="..."`; exit 0.
+fn explain_static(e: &StaticExplain, as_json: bool) -> i32 {
+    let lines = vec![
+        kv(&[
+            ("id", json!(e.key)),
+            ("level", json!(e.level)),
+            ("active", json!("no")),
+        ]),
+        format!("text={}", mm_base::pyjson::dumps_default(&json!(e.text))),
+        format!("check={}", mm_base::pyjson::dumps_default(&json!(e.check))),
+    ];
+    let obj = json!({"id": e.key, "key": e.key, "level": e.level, "active": false, "text": e.text,
+        "check": e.check});
+    emit(as_json, &obj, &lines);
+    0
+}
+
 /// `mm explain ID`.
 pub fn explain(args: &Args, as_json: bool, profile: &Map<String, Value>) -> Result<i32, MmError> {
     let Some(ident) = args.first() else {
@@ -336,6 +381,9 @@ pub fn explain(args: &Args, as_json: bool, profile: &Map<String, Value>) -> Resu
     };
     let (act, acks) = alert_state()?;
     let Some(a) = find_alert(&act, ident) else {
+        if let Some(entry) = static_explain(ident) {
+            return Ok(explain_static(entry, as_json));
+        }
         say(&kv(&[
             ("alert", json!("none")),
             ("id", json!(text::clean(ident, ""))),
@@ -522,16 +570,87 @@ pub fn resources(args: &Args, as_json: bool, profile: &Map<String, Value>) -> Re
         let row = mm_decide::resource_row(r, now, &s)?;
         rows.push(text::clean_obj(&text::mask_obj(&Value::Object(row))));
     }
-    let lines: Vec<String> = rows
+    let mut lines: Vec<String> = rows
         .iter()
         .map(|r| r.as_object().map(|m| kv_map(m, true)).unwrap_or_default())
         .collect();
-    emit(as_json, &json!({"resources": rows}), &lines);
+    let mut out = json!({"resources": rows});
+    // [capacity] (U2, contract 2.5): disabled = no key and no line (the output stays as it was)
+    match capacity_copy(&st, now, &s) {
+        Some(Ok(cap)) => {
+            lines.extend(mm_decide::capacity_line(&cap));
+            if let Value::Object(o) = &mut out {
+                o.insert("capacity".into(), cap);
+            }
+        }
+        Some(Err(why)) => lines.push(format!("capacity unknown: {why}")),
+        None => {}
+    }
+    // [transport] (U3, contract 3.4): disabled = no key and no line; one line per peer
+    match transport_copy(&st, now, &s) {
+        Some(Ok(tr)) => {
+            lines.extend(mm_decide::transport_lines(&tr, &local_time));
+            if let Value::Object(o) = &mut out {
+                o.insert("transport".into(), tr);
+            }
+        }
+        Some(Err(why)) => lines.push(format!("transport unknown: {why}")),
+        None => {}
+    }
+    emit(as_json, &out, &lines);
     Ok(if mm_decide::status_fresh(&st, now, &s)? {
         0
     } else {
         3
     })
+}
+
+/// `[capacity]` (contract 2.5): None when `capacity.enabled` is false; else the status.json `capacity` object when
+/// the status is fresh and the object passes the strict capacity schema, or why it is not copied.
+fn capacity_copy(st: &Value, now: f64, s: &Settings) -> Option<Result<Value, &'static str>> {
+    if !s.bool("capacity.enabled").unwrap_or(false) {
+        return None;
+    }
+    if !mm_decide::status_fresh(st, now, s).unwrap_or(false) {
+        return Some(Err("status.json is not fresh"));
+    }
+    let Some(cap) = st.get("capacity") else {
+        return Some(Err("status.json has no capacity"));
+    };
+    // pool records share the status schema and its free `capacity` object; the machine block has its own schema
+    let Ok(schema) = mm_alerts::schema::load("capacity") else {
+        return Some(Err("the capacity schema cannot be read"));
+    };
+    match mm_alerts::schema::validate_strict(cap, &schema) {
+        Ok(problems) if problems.is_empty() => Some(Ok(cap.clone())),
+        _ => Some(Err("the capacity in status.json does not pass the schema")),
+    }
+}
+
+/// `[transport]` (contract 3.4): None when `transport.enabled` is false; else the status.json `transport` object
+/// when the status is fresh and the object passes the strict transport schema, or why it is not copied.
+fn transport_copy(st: &Value, now: f64, s: &Settings) -> Option<Result<Value, &'static str>> {
+    if !s.bool("transport.enabled").unwrap_or(false) {
+        return None;
+    }
+    if !mm_decide::status_fresh(st, now, s).unwrap_or(false) {
+        return Some(Err("status.json is not fresh"));
+    }
+    let Some(tr) = st.get("transport") else {
+        return Some(Err("status.json has no transport"));
+    };
+    let Ok(schema) = mm_alerts::schema::load("transport") else {
+        return Some(Err("the transport schema cannot be read"));
+    };
+    match mm_alerts::schema::validate_strict(tr, &schema) {
+        Ok(problems) if problems.is_empty() => Some(Ok(tr.clone())),
+        _ => Some(Err("the transport in status.json does not pass the schema")),
+    }
+}
+
+/// A time in the plain lines: `%Y-%m-%d %H:%M:%S` local time, or the number when it cannot be shown so.
+fn local_time(t: f64) -> String {
+    mm_base::time::now_local_checked(Some(t)).unwrap_or_else(|_| py::float_repr(t))
 }
 
 /// `setting_value(key, v)`: a string masked and cleaned; heartbeat.url as `<scheme>://<host>/...` only.

@@ -1,0 +1,1 @@
+1 1000 alice seat0 tty1

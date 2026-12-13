@@ -59,6 +59,62 @@ pub fn write(target: &Path, text: &str) -> Result<(), MmError> {
     fs::write_atomic(target, text).map_err(|e| io_err(target, &e))
 }
 
+/// Write the `[user_yield]` banner line atomically inside `data_dir` with mode 0644 (contract 1.5).
+/// Refuses invalid names (empty, `.`, `..`, `/`, `\`, NUL), symlinks (`O_NOFOLLOW`), and non-regular targets.
+pub fn write_banner(data_dir: &Path, name: &str, line: &str) -> Result<(), MmError> {
+    if !mm_base::settings::is_valid_banner_name(name) {
+        return Err(MmError::new(
+            "E_BANNER",
+            format!("invalid banner_file name: {name}"),
+            "set user_yield.banner_file to a plain file name inside the data folder",
+        ));
+    }
+    let target = data_dir.join(name);
+    if let Ok(meta) = std::fs::symlink_metadata(&target)
+        && meta.file_type().is_symlink()
+    {
+        return Err(MmError::new(
+            "E_BANNER",
+            format!("banner_file target is a symlink: {}", target.display()),
+            "remove the symlink or choose a regular file inside the data folder",
+        ));
+    }
+    match rustix::fs::open(
+        &target,
+        rustix::fs::OFlags::RDONLY
+            | rustix::fs::OFlags::NOFOLLOW
+            | rustix::fs::OFlags::NONBLOCK
+            | rustix::fs::OFlags::CLOEXEC,
+        rustix::fs::Mode::empty(),
+    ) {
+        Ok(fd) => {
+            let st = rustix::fs::fstat(&fd).map_err(|e| io_err(&target, &e.into()))?;
+            if rustix::fs::FileType::from_raw_mode(st.st_mode) != rustix::fs::FileType::RegularFile
+            {
+                return Err(MmError::new(
+                    "E_BANNER",
+                    format!(
+                        "banner_file target is not a regular file: {}",
+                        target.display()
+                    ),
+                    "choose a regular file inside the data folder",
+                ));
+            }
+        }
+        Err(rustix::io::Errno::NOENT) => {}
+        Err(rustix::io::Errno::LOOP) => {
+            return Err(MmError::new(
+                "E_BANNER",
+                format!("banner_file target is a symlink: {}", target.display()),
+                "remove the symlink or choose a regular file inside the data folder",
+            ));
+        }
+        Err(e) => return Err(io_err(&target, &e.into())),
+    }
+    let body = format!("{}\n", line.trim_end_matches('\n'));
+    fs::write_atomic_mode(&target, &body, 0o644).map_err(|e| io_err(&target, &e))
+}
+
 /// `mmcore.append_line(path, line)` (cleaned; the log moves to `.1` over LOG_MAX_BYTES).
 pub fn append(path: &Path, line: &str) -> Result<(), MmError> {
     fs::append_line(path, line, fs::LOG_MAX_BYTES).map_err(|e| io_err(path, &e))

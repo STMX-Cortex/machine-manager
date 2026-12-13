@@ -215,6 +215,54 @@ pub fn cap_records(recs: &Value, t: &Value) -> Vec<Value> {
     out
 }
 
+/// Rebuild `user_yield` from the 6 known keys with strict type/range checks (R2-5 S4; `last_active_epoch` contract 5.3).
+/// Returns `None` (drop the object) when missing, not an object, or `state` is not one of the 6 known words.
+fn sanitize_user_yield(v: Option<&Value>) -> Option<Value> {
+    let m = v?.as_object()?;
+    let state = m.get("state").and_then(Value::as_str)?;
+    crate::user_yield::YieldState::parse(state)?;
+    let cap = match m.get("cap") {
+        Some(v) if pyjson::value_is_int(v) => v
+            .as_i64()
+            .filter(|n| (1..=16).contains(n))
+            .map_or(Value::Null, Value::from),
+        _ => Value::Null,
+    };
+    let reasons: Vec<Value> = match m.get("reasons") {
+        Some(Value::Array(arr)) => arr
+            .iter()
+            .filter_map(Value::as_str)
+            .take(8)
+            .map(|s| Value::from(cut(s, 200)))
+            .collect(),
+        _ => Vec::new(),
+    };
+    let drain_eta_s = match m.get("drain_eta_s") {
+        Some(v) if pyjson::value_is_int(v) => v
+            .as_i64()
+            .filter(|n| *n >= 0)
+            .map_or(Value::Null, Value::from),
+        _ => Value::Null,
+    };
+    let since = opt(num(m.get("since")));
+    let mut out = Map::new();
+    out.insert("state".into(), Value::String(state.to_string()));
+    out.insert("cap".into(), cap);
+    out.insert("reasons".into(), Value::Array(reasons));
+    out.insert("drain_eta_s".into(), drain_eta_s);
+    out.insert("since".into(), since);
+    // contract 5.3: integer Unix seconds >= 0, else null
+    let last_active = match m.get(crate::user_yield::LAST_ACTIVE_KEY) {
+        Some(v) if pyjson::value_is_int(v) => v
+            .as_i64()
+            .filter(|n| *n >= 0)
+            .map_or(Value::Null, Value::from),
+        _ => Value::Null,
+    };
+    out.insert(crate::user_yield::LAST_ACTIVE_KEY.into(), last_active);
+    Some(Value::Object(out))
+}
+
 /// `mmdecide.machine_resource`: the machine's resource record from status.json (`st`, or None) at read time; `mid`:
 /// the profile's machine id. idle and idle_min are None unless the status is fresh.
 pub fn machine_resource(
@@ -321,6 +369,9 @@ pub fn machine_resource(
         })
         .collect();
     out.insert("values".into(), Value::Array(vals));
+    if let Some(uy) = sanitize_user_yield(d.get("user_yield")) {
+        out.insert("user_yield".into(), uy);
+    }
     Ok(out)
 }
 
@@ -424,6 +475,11 @@ pub fn resource_row(rec: &Value, now: f64, s: &Settings) -> Result<Map<String, V
     let why = cut(&parts.join("; "), 200);
     if !why.is_empty() {
         row.insert("why".into(), why.into());
+    }
+    if d.get("resource").and_then(Value::as_str) == Some("machine")
+        && let Some(uy) = sanitize_user_yield(d.get("user_yield"))
+    {
+        row.insert("user_yield".into(), uy);
     }
     Ok(row)
 }

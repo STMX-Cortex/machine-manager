@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //! A small JSON Schema checker (core/mmschema.py): the subset the schemas/ files use: type, required, properties,
 //! additionalProperties (bool or schema), items, enum, const, minimum, maximum, minLength, pattern, minItems,
-//! $ref (#/$defs/<name>), anyOf. It returns one line per problem, with the JSON path, in Python's words.
+//! $ref (#/$defs/<name>), anyOf; and (Rust only) minProperties, maxProperties, propertyNames, and in strict mode
+//! maxItems and maxLength. It returns one line per problem, with the JSON path, in Python's words.
 //!
 //! A schema that Python would fail on (a missing $defs name, an unknown type, a bad pattern) is an error.
 
@@ -135,8 +136,17 @@ fn search(pattern: &str, v: &str) -> Result<bool, MmError> {
 }
 
 /// mmschema.validate(v, schema): the problems, one line each (empty: valid).
+///
+/// Rust-only keywords (no schema file used them before the `[capacity]` object): `minProperties`,
+/// `maxProperties` and `propertyNames` are checked here too. `maxItems` and `maxLength` are checked only by
+/// [`validate_strict`] (the profile and storage schemas carry them, and Python's checker did not check them).
 pub fn validate(v: &Value, schema: &Value) -> Result<Vec<String>, MmError> {
-    check(v, schema, schema, "$")
+    check(v, schema, schema, "$", false)
+}
+
+/// [`validate`] that also checks `maxItems` and `maxLength` (the strict `capacity` object of status.json).
+pub fn validate_strict(v: &Value, schema: &Value) -> Result<Vec<String>, MmError> {
+    check(v, schema, schema, "$", true)
 }
 
 fn obj(schema: &Value) -> Result<&Map<String, Value>, MmError> {
@@ -145,7 +155,13 @@ fn obj(schema: &Value) -> Result<&Map<String, Value>, MmError> {
         .ok_or_else(|| schema_err("a schema is not an object"))
 }
 
-fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String>, MmError> {
+fn check(
+    v: &Value,
+    schema: &Value,
+    root: &Value,
+    at: &str,
+    strict: bool,
+) -> Result<Vec<String>, MmError> {
     let sm = obj(schema)?;
     let mut out = Vec::new();
     if let Some(r) = sm.get("$ref") {
@@ -155,7 +171,7 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
             .get("$defs")
             .and_then(|d| d.get(name))
             .ok_or_else(|| schema_err(format!("KeyError: {name}")))?;
-        return check(v, def, root, at);
+        return check(v, def, root, at, strict);
     }
     if let Some(any) = sm.get("anyOf") {
         let subs = any
@@ -163,7 +179,7 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
             .ok_or_else(|| schema_err("anyOf is not a list"))?;
         let mut ok = false;
         for sub in subs {
-            if check(v, sub, root, at)?.is_empty() {
+            if check(v, sub, root, at, strict)?.is_empty() {
                 ok = true;
                 break;
             }
@@ -234,6 +250,12 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
                 out.push(format!("{at}: shorter than {}", pyfmt::d(ml)?));
             }
         }
+        if strict && let Some(ml) = sm.get("maxLength") {
+            let n = Value::from(sv.chars().count());
+            if bound_cmp(&n, ml, "maxLength")? == Ordering::Greater {
+                out.push(format!("{at}: longer than {}", pyfmt::d(ml)?));
+            }
+        }
         if let Some(p) = sm.get("pattern") {
             let p = p
                 .as_str()
@@ -253,9 +275,15 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
                 out.push(format!("{at}: fewer than {} items", pyfmt::d(mi)?));
             }
         }
+        if strict && let Some(mi) = sm.get("maxItems") {
+            let n = Value::from(items.len());
+            if bound_cmp(&n, mi, "maxItems")? == Ordering::Greater {
+                out.push(format!("{at}: more than {} items", pyfmt::d(mi)?));
+            }
+        }
         if let Some(is) = sm.get("items") {
             for (i, x) in items.iter().enumerate() {
-                out.extend(check(x, is, root, &format!("{at}[{i}]"))?);
+                out.extend(check(x, is, root, &format!("{at}[{i}]"), strict)?);
             }
         }
     }
@@ -273,6 +301,29 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
                 }
             }
         }
+        if let Some(mp) = sm.get("minProperties") {
+            let n = Value::from(m.len());
+            if bound_cmp(&n, mp, "minProperties")? == Ordering::Less {
+                out.push(format!("{at}: fewer than {} keys", pyfmt::d(mp)?));
+            }
+        }
+        if let Some(mp) = sm.get("maxProperties") {
+            let n = Value::from(m.len());
+            if bound_cmp(&n, mp, "maxProperties")? == Ordering::Greater {
+                out.push(format!("{at}: more than {} keys", pyfmt::d(mp)?));
+            }
+        }
+        if let Some(pn) = sm.get("propertyNames") {
+            for k in m.keys() {
+                out.extend(check(
+                    &Value::String(k.clone()),
+                    pn,
+                    root,
+                    &format!("{at}.{k}"),
+                    strict,
+                )?);
+            }
+        }
         let empty = Map::new();
         let props = match sm.get("properties") {
             None => &empty,
@@ -281,11 +332,11 @@ fn check(v: &Value, schema: &Value, root: &Value, at: &str) -> Result<Vec<String
         let extra = sm.get("additionalProperties");
         for (k, x) in m {
             if let Some(ps) = props.get(k) {
-                out.extend(check(x, ps, root, &format!("{at}.{k}"))?);
+                out.extend(check(x, ps, root, &format!("{at}.{k}"), strict)?);
             } else if extra == Some(&Value::Bool(false)) {
                 out.push(format!("{at}: unknown key {k}"));
             } else if let Some(es @ Value::Object(_)) = extra {
-                out.extend(check(x, es, root, &format!("{at}.{k}"))?);
+                out.extend(check(x, es, root, &format!("{at}.{k}"), strict)?);
             }
         }
     }
